@@ -95,6 +95,13 @@ body.reader {
   -webkit-user-select: none;
 }
 .fit { position: relative; }
+.stage.loading::after {
+  content: "책을 펼치는 중…";
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+:root[lang="en"] .stage.loading::after, :root[lang="tl"] .stage.loading::after { content: "Opening the book…"; }
+:root[data-design="b"] .stage.loading::after { color: #E6DDF3; }
 .book {
   position: absolute;
   left: 0;
@@ -294,6 +301,25 @@ body.reader {
 .page.work.text-only .kicker { margin-bottom: 14px; }
 .page.work.text-only .work-text p { margin: 0 0 0.7em; }
 
+/* 2장 작품의 첫 장: 그림 아래로 글이 이어집니다 */
+.page.work.first .work-text { margin-top: 2px; }
+/* 자리 맞춤용 빈 쪽: 포도송이 장식 */
+.page.fill { justify-content: center; align-items: center; }
+.fill-mark {
+  width: 64px;
+  height: 80px;
+  opacity: 0.35;
+  background:
+    radial-gradient(circle at 30% 20%, var(--pg-accent) 0 9px, transparent 10px),
+    radial-gradient(circle at 70% 20%, var(--pg-accent) 0 9px, transparent 10px),
+    radial-gradient(circle at 15% 45%, var(--pg-accent) 0 9px, transparent 10px),
+    radial-gradient(circle at 50% 45%, var(--pg-accent) 0 9px, transparent 10px),
+    radial-gradient(circle at 85% 45%, var(--pg-accent) 0 9px, transparent 10px),
+    radial-gradient(circle at 32% 70%, var(--pg-accent) 0 9px, transparent 10px),
+    radial-gradient(circle at 68% 70%, var(--pg-accent) 0 9px, transparent 10px),
+    radial-gradient(circle at 50% 92%, var(--pg-accent) 0 9px, transparent 10px);
+}
+
 /* 쪽 나누기를 재는 보이지 않는 자리 */
 .measure {
   position: fixed;
@@ -304,6 +330,7 @@ body.reader {
   visibility: hidden;
   pointer-events: none;
 }
+.measure.warm { height: auto; overflow: hidden; max-height: 600px; }
 
 /* 뒤표지 */
 .page.end { justify-content: center; align-items: center; text-align: center; background: var(--pg-tint); }

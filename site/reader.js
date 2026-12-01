@@ -60,6 +60,7 @@
         size = 'width:' + Math.floor(im.w * k) + 'px;height:' + Math.floor(im.h * k) + 'px;';
         if (n === 4) size = 'width:' + Math.floor(maxW) + 'px;height:' + Math.floor(maxH) + 'px;object-fit:cover;';
       }
+      if (MEASURE && size) return '<span class="img-ph" style="display:block;flex:none;' + size + '"></span>';
       return '<img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" width="' + im.w + '" height="' + im.h +
         '" style="aspect-ratio:' + im.w + '/' + im.h + ';' + size + '" decoding="async" draggable="false">';
     }).join('') + '</div>';
@@ -74,7 +75,9 @@
 
   function tocHtml(n) {
     var items = [], inPart3 = false;
-    SRC.forEach(function (p) {
+    var list = [];
+    SRC.forEach(function (p) { if (p.k !== 'work') { list.push(p); if (p.k === 'part') ORDER.forEach(function (w) { if (w.part === p.n) list.push(w); }); } });
+    list.forEach(function (p) {
       if (p.k === 'part' && p.n === 3) inPart3 = true;
       if ((n === 1) === inPart3) return;
       var vi = vIndexOf(p.id);
@@ -104,10 +107,11 @@
       case 'end':
         return '<div class="page end"><div><p class="kicker">' + esc(ui('book')) + '</p><p>' + esc(ui('end')) + '</p></div></div>';
       case 'work':
-        var w = workParts(p, item.part === 'full' ? (item.art || 260) : 0);
+        var w = workParts(p, item.part === 'text' ? 0 : (item.art || 260));
         var style = (item.fs ? 'font-size:' + item.fs + 'px;' : '') + (item.art ? '--art:' + item.art + 'px;' : '');
-        if (item.part === 'art') return '<div class="page work art-only">' + w.head + w.art + folio + '</div>';
+        if (item.part === 'first') return '<div class="page work first" style="' + style + '">' + w.head + w.art + '<div class="work-text">' + item.html + '</div>' + folio + '</div>';
         if (item.part === 'text') return '<div class="page work text-only" style="' + style + '"><p class="kicker">' + esc(tx(p.title)) + ' · ' + esc(ui('cont')) + '</p><div class="work-text">' + item.html + '</div>' + folio + '</div>';
+        if (item.part === 'fill') return '<div class="page fill"><div class="fill-mark" aria-hidden="true"></div>' + folio + '</div>';
         return '<div class="page work" style="' + style + '">' + w.head + w.art + '<div class="work-text">' + w.text + '</div>' + folio + '</div>';
     }
     return '<div class="page blank"></div>';
@@ -120,30 +124,148 @@
   document.body.appendChild(meas);
   function over(pg) { return pg.scrollHeight > pg.clientHeight + 1; }
 
-  // 그림을 2/5(240px) 아래로 줄여야만 들어가는 작품은 그림 쪽 + 글 쪽으로 나눕니다.
+  // 한 장에 들어가려면 그림이 2/5(240px) 아래로 작아져야 하는 작품은 2장으로 나눕니다.
+  // 2장일 때: 첫 장 = 제목 + 그림 + 글 앞부분, 둘째 장 = 글 나머지. 두 장의 글자 크기는 같고, 될 수 있는 한 크게.
   var FULL_STEPS = [[300, 13], [280, 12.5], [260, 12], [240, 11.5], [240, 11]];
-  var TEXT_FS = 13.5;
+  var FIRST_ART = [360, 320, 280, 240];
 
-  function paginateWork(p) {
-    for (var s = 0; s < FULL_STEPS.length; s++) {
-      var it = { p: p, part: 'full', art: FULL_STEPS[s][0], fs: FULL_STEPS[s][1] };
+  function withLang(l, fn) { var o = lang; lang = l; try { return fn(); } finally { lang = o; } }
+
+  function fitsFull(p) {
+    for (var k = 0; k < FULL_STEPS.length; k++) {
+      var it = { p: p, part: 'full', art: FULL_STEPS[k][0], fs: FULL_STEPS[k][1] };
       meas.innerHTML = itemHtml(it, 1);
-      if (!over(meas.firstChild)) return [it];
+      if (!over(meas.firstChild)) return it;
     }
-    // 그림 1장 + 글 1장. 글이 길면 글 쪽의 글자를 줄여서 한 장에 맞춥니다.
-    var t = { p: p, part: 'text', html: workParts(p, 0).text, fs: TEXT_FS };
-    meas.innerHTML = itemHtml(t, 1);
-    while (over(meas.firstChild) && t.fs > 6) { t.fs -= 0.25; meas.innerHTML = itemHtml(t, 1); }
-    return [{ p: p, part: 'art' }, t];
+    return null;
   }
 
-  function paginate() {
-    V = [];
+  // 글을 문장 단위 조각으로. 문단 번호(pi)를 기억해 두었다가 다시 문단으로 묶습니다.
+  function units(html) {
+    var tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    var out = [];
+    Array.prototype.forEach.call(tmp.children, function (el, pi) {
+      if (el.tagName !== 'P' || /<br/i.test(el.innerHTML)) { out.push({ pi: pi, html: el.outerHTML, whole: true }); return; }
+      var parts = el.innerHTML.split(/(?<=[.!?。]["”’']?)\s+/);
+      var ok = parts.every(function (x) { return (x.match(/</g) || []).length % 2 === 0; });
+      if (!ok) parts = [el.innerHTML];
+      parts.forEach(function (x) { if (x.trim()) out.push({ pi: pi, html: x }); });
+    });
+    return out;
+  }
+  function joinUnits(list) {
+    var html = '', cur = -1, buf = [];
+    function flush() { if (buf.length) html += '<p>' + buf.join(' ') + '</p>'; buf = []; }
+    list.forEach(function (u) {
+      if (u.whole) { flush(); cur = -1; html += u.html; return; }
+      if (u.pi !== cur) { flush(); cur = u.pi; }
+      buf.push(u.html);
+    });
+    flush();
+    return html;
+  }
+
+  function splitWork(p) {
+    var U = units(workParts(p, 0).text);
+    // 글자 크기 fs, 그림 높이 art로 2장이 되는지. 되면 첫 장에 넣을 조각 수를 돌려줍니다.
+    function tryFit(fs, art) {
+      var lo = 0, hi = U.length;
+      while (lo < hi) {
+        var mid = Math.ceil((lo + hi) / 2);
+        meas.innerHTML = itemHtml({ p: p, part: 'first', art: art, fs: fs, html: joinUnits(U.slice(0, mid)) }, 1);
+        if (over(meas.firstChild)) hi = mid - 1; else lo = mid;
+      }
+      meas.innerHTML = itemHtml({ p: p, part: 'first', art: art, fs: fs, html: joinUnits(U.slice(0, lo)) }, 1);
+      if (over(meas.firstChild)) return -1;
+      meas.innerHTML = itemHtml({ p: p, part: 'text', fs: fs, html: joinUnits(U.slice(lo)) }, 1);
+      return over(meas.firstChild) ? -1 : lo;
+    }
+    // 1) 그림을 가장 작게(240px) 했을 때 들어가는 가장 큰 글자 크기를 찾고
+    var minArt = FIRST_ART[FIRST_ART.length - 1];
+    var lo = 0, hi = 30, found = -1, cut = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1, k = tryFit(6 + mid * 0.25, minArt);
+      if (k >= 0) { found = mid; cut = k; lo = mid + 1; } else hi = mid - 1;
+    }
+    var best = found >= 0 ? { f: found, art: minArt, cut: cut } : null;
+    // 2) 그 글자 크기에서 그림을 가장 크게 할 수 있는 높이를 고릅니다.
+    if (best) for (var a = 0; a < FIRST_ART.length - 1; a++) {
+      var kk = tryFit(6 + best.f * 0.25, FIRST_ART[a]);
+      if (kk >= 0) { best.art = FIRST_ART[a]; best.cut = kk; break; }
+    }
+    if (!best) return [{ p: p, part: 'first', art: 240, fs: 6, html: '' }, { p: p, part: 'text', fs: 6, html: joinUnits(U) }];
+    var fs = 6 + best.f * 0.25;
+    return [{ p: p, part: 'first', art: best.art, fs: fs, html: joinUnits(U.slice(0, best.cut)) },
+            { p: p, part: 'text', fs: fs, html: joinUnits(U.slice(best.cut)) }];
+  }
+
+  // 어떤 작품을 2장으로 할지는 세 언어 중 하나라도 2장이 필요하면 2장. (언어를 바꿔도 쪽이 같도록)
+  var planCache = {}, fullCache = {};
+  function splitPlan() {
+    var key = root.dataset.design || 'a';
+    if (planCache[key]) return planCache[key];
+    var plan = {};
     SRC.forEach(function (p) {
-      if (p.k === 'work') V = V.concat(paginateWork(p));
-      else V.push({ p: p });
+      if (p.k !== 'work') return;
+      var need = false;
+      ['ko', 'en', 'tl'].forEach(function (l) {
+        var it = withLang(l, function () { return fitsFull(p); });
+        fullCache[key + '|' + l + '|' + p.id] = it;
+        if (!it) need = true;
+      });
+      plan[p.id] = need;
+    });
+    return (planCache[key] = plan);
+  }
+
+  // 각 부 안에서 순서를 바꿔, 2장짜리 작품이 펼친 면(왼쪽 그림·오른쪽 글)에 오도록 합니다.
+  // 1장짜리 작품으로 자리를 맞추고, 그래도 안 맞으면 빈 장식 쪽을 하나 넣습니다.
+  function arrange(plan) {
+    var seq = [], i = 0, fills = 0;
+    while (i < SRC.length) {
+      var p = SRC[i];
+      if (p.k !== 'work') { seq.push({ p: p }); i++; continue; }
+      var singles = [], doubles = [];
+      while (i < SRC.length && SRC[i].k === 'work') { (plan[SRC[i].id] ? doubles : singles).push(SRC[i]); i++; }
+      while (singles.length || doubles.length) {
+        var left = seq.length % 2 === 1;
+        if (left) {
+          if (doubles.length) { seq.push({ p: doubles.shift(), two: true }); }
+          else seq.push({ p: singles.shift() });
+        } else {
+          if (singles.length) seq.push({ p: singles.shift() });
+          else { seq.push({ p: { k: 'work', id: 'fill-' + (++fills) }, fill: true }); }
+        }
+        if (seq[seq.length - 1].two) seq.push(null);
+      }
+    }
+    return seq;
+  }
+
+  var ORDER = [];
+  var vCache = {};
+  var MEASURE = false;
+  function paginate() {
+    var key = (root.dataset.design || 'a') + '|' + lang;
+    if (vCache[key]) { V = vCache[key].V; ORDER = vCache[key].ORDER; return; }
+    MEASURE = true;
+    var plan = splitPlan();
+    var seq = arrange(plan);
+    ORDER = [];
+    V = [];
+    seq.forEach(function (e) {
+      if (!e) return;
+      var p = e.p;
+      if (e.fill) { V.push({ p: p, part: 'fill' }); return; }
+      if (p.k !== 'work') { V.push({ p: p }); return; }
+      ORDER.push(p);
+      if (plan[p.id]) V = V.concat(splitWork(p));
+      else V.push(fullCache[(root.dataset.design || 'a') + '|' + lang + '|' + p.id] || fitsFull(p) || { p: p, part: 'full', art: 240, fs: 11 });
     });
     meas.innerHTML = '';
+    MEASURE = false;
+    vCache[key] = { V: V, ORDER: ORDER };
   }
 
   // 작품이 아닌 쪽은 넘치면 글자를 줄입니다.
@@ -258,7 +380,7 @@
     if (go) { goPage(+go.dataset.go); return; }
     [L, R].some(function (el) {
       var r = el.getBoundingClientRect(), i = +el.dataset.i;
-      if (el.style.visibility === 'hidden' || !(i >= 0 && V[i])) return false;
+      if (el.style.visibility === 'hidden' || !(i >= 0 && V[i]) || V[i].part === 'fill') return false;
       if (e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom) {
         if (i === 0) turn(1); else openZoom(i);
         return true;
@@ -349,12 +471,42 @@
   document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.mode === mode)); });
   var startId = location.hash ? decodeURIComponent(location.hash.slice(1)) : (load('book-page') || 'cover');
   var l0 = load('book-lang');
-  setLang(l0 === 'en' || l0 === 'tl' ? l0 : 'ko', startId);
+  $('#num').textContent = '…';
+  stage.classList.add('loading');
+  // 세 언어의 글을 한 번 보이지 않게 그려서 필요한 글꼴을 모두 내려받은 뒤에 쪽을 나눕니다.
+  // (글꼴이 도착하기 전과 후에 쪽 나누기가 달라지지 않도록)
+  function warmFonts() {
+    var html = '';
+    ['ko', 'en', 'tl'].forEach(function (l) {
+      withLang(l, function () {
+        SRC.forEach(function (p) {
+          if (p.k === 'work') { var w = workParts(p, 0); html += '<div class="page work">' + w.head + '<div class="work-text">' + w.text + '</div><p class="kicker">' + esc(tx(p.title)) + ' · ' + esc(ui('cont')) + '</p></div>'; }
+          else if (p.k !== 'cover') html += itemHtml({ p: p }, 1);
+        });
+      });
+    });
+    var warm = document.createElement('div');
+    warm.className = 'measure warm';
+    warm.innerHTML = html;
+    document.body.appendChild(warm);
+    void warm.offsetHeight;
+    return warm;
+  }
+  setTimeout(function () {
+    var warm = warmFonts();
+    var start = function () {
+      warm.remove();
+      setLang(l0 === 'en' || l0 === 'tl' ? l0 : 'ko', startId);
+      stage.classList.remove('loading');
+    };
+    var timeout = new Promise(function (r) { setTimeout(r, 4000); });
+    if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, timeout]).then(start); else start();
+  }, 30);
   // 글꼴은 필요한 글자가 처음 쓰일 때 내려받아지므로, 글꼴이 도착할 때마다 쪽을 다시 나눕니다.
   var relayTimer;
   function relayLater() {
     clearTimeout(relayTimer);
-    relayTimer = setTimeout(function () { if (busy) relayLater(); else rebuild(currentId()); }, 120);
+    relayTimer = setTimeout(function () { if (busy) { relayLater(); return; } vCache = {}; planCache = {}; fullCache = {}; rebuild(currentId()); }, 120);
   }
   if (document.fonts) {
     if (document.fonts.ready) document.fonts.ready.then(relayLater);
