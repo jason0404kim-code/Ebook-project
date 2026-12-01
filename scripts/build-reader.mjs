@@ -107,6 +107,37 @@ function renderBlocks(blockLines) {
   return out.join('\n');
 }
 
+// ---------- 그림 ----------
+// JPEG 파일 머리에서 가로·세로 크기를 읽어, 그림이 늦게 떠도 화면이 밀리지 않게 합니다.
+function jpegSize(file) {
+  const b = readFileSync(file);
+  let i = 2;
+  while (i < b.length) {
+    if (b[i] !== 0xFF) { i++; continue; }
+    const marker = b[i + 1];
+    const len = b.readUInt16BE(i + 2);
+    if (marker >= 0xC0 && marker <= 0xC3) {
+      return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+    }
+    i += 2 + len;
+  }
+  return null;
+}
+
+function renderFigure(images, title) {
+  if (!images.length) return '';
+  const many = images.length > 1;
+  const items = images.map((im, k) => {
+    const size = jpegSize(join(root, 'site', im.src));
+    const dims = size ? ` width="${size.w}" height="${size.h}"` : '';
+    const label = `${title} 그림${many ? ` ${k + 1}` : ''} 크게 보기`;
+    return `<a class="art-link" href="${esc(im.src)}" target="_blank" rel="noopener" aria-label="${esc(label)}"><img src="${esc(im.src)}" alt="${esc(im.alt)}"${dims} loading="lazy" decoding="async"></a>`;
+  }).join('\n');
+  return `<figure class="art${many ? ` art-${images.length}` : ''}">
+${items}
+</figure>`;
+}
+
 // ---------- 3. 부(part) 안의 작품 나누기 ----------
 let workNo = 0;
 const toc = [];
@@ -150,11 +181,14 @@ function renderChapter(ch, i) {
     let note = '';
     const bi = body.findIndex((l) => /^\*\*.+\*\*\s·/.test(l));
     if (bi >= 0) { byline = body[bi]; body.splice(bi, 1); }
-    const ni = body.findIndex((l) => /^\*\[그림:/.test(l));
-    if (ni >= 0) {
-      const after = body[ni].match(/\]\s*·\s*(.+?)\*?$/);
-      if (after) note = after[1].replace(/\*$/, '');
-      body.splice(ni, 1);
+    const ni = body.findIndex((l) => /^\*원문:.+\*$/.test(l.trim()));
+    if (ni >= 0) { note = body[ni].trim().replace(/^\*|\*$/g, ''); body.splice(ni, 1); }
+
+    // 그림: ![설명](images/w01.jpg)
+    const images = [];
+    for (let k = body.length - 1; k >= 0; k--) {
+      const im = body[k].match(/^!\[(.*)\]\((.+)\)\s*$/);
+      if (im) { images.unshift({ alt: im[1], src: im[2] }); body.splice(k, 1); }
     }
     const bm = byline.match(/^\*\*(.+?)\*\*\s·\s(.+)$/);
     const name = bm ? bm[1] : '';
@@ -166,6 +200,7 @@ function renderChapter(ch, i) {
 <h3 id="${wid}-t">${inline(wk.title)}</h3>
 <p class="byline"><span class="by-name">${inline(name)}</span><span class="by-role">${inline(role)}</span>${note ? `<span class="by-note">${inline(note)}</span>` : ''}</p>
 </header>
+${renderFigure(images, wk.title)}
 <div class="prose">${renderBlocks(body)}</div>
 </article>`;
   }).join('\n');

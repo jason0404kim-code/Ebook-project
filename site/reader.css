@@ -283,6 +283,33 @@ tbody th { font-weight: 600; white-space: nowrap; }
 .by-name { color: var(--ink); font-weight: 600; }
 .by-note::before { content: "· "; }
 
+/* 작품 그림 */
+.art {
+  margin: 0 0 var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+}
+.art-link {
+  display: block;
+  border-radius: 2px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 80svh;
+  object-fit: contain;
+  background: var(--surface);
+}
+/* 사진이 네 장일 때는 두 줄로 */
+@media (min-width: 640px) {
+  .art-4 { grid-template-columns: 1fr 1fr; }
+  .art-4 img { aspect-ratio: 1; object-fit: cover; max-height: none; }
+}
+
 /* 장 이동 */
 .chapter-nav {
   display: flex;
