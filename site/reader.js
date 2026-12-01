@@ -130,25 +130,11 @@
       meas.innerHTML = itemHtml(it, 1);
       if (!over(meas.firstChild)) return [it];
     }
-    var out = [{ p: p, part: 'art' }];
-    var tmp = document.createElement('div');
-    tmp.innerHTML = workParts(p, 0).text;
-    var blocks = Array.prototype.map.call(tmp.children, function (el) { return el.outerHTML; });
-    var cur = [];
-    function flush() { if (cur.length) out.push(textItem(cur.join(''))); cur = []; }
-    function textItem(html) {
-      var it = { p: p, part: 'text', html: html, fs: TEXT_FS };
-      meas.innerHTML = itemHtml(it, 1);
-      while (over(meas.firstChild) && it.fs > 9) { it.fs -= 0.5; meas.innerHTML = itemHtml(it, 1); }
-      return it;
-    }
-    blocks.forEach(function (b) {
-      cur.push(b);
-      meas.innerHTML = itemHtml({ p: p, part: 'text', html: cur.join(''), fs: TEXT_FS }, 1);
-      if (over(meas.firstChild) && cur.length > 1) { cur.pop(); flush(); cur.push(b); }
-    });
-    flush();
-    return out;
+    // 그림 1장 + 글 1장. 글이 길면 글 쪽의 글자를 줄여서 한 장에 맞춥니다.
+    var t = { p: p, part: 'text', html: workParts(p, 0).text, fs: TEXT_FS };
+    meas.innerHTML = itemHtml(t, 1);
+    while (over(meas.firstChild) && t.fs > 6) { t.fs -= 0.25; meas.innerHTML = itemHtml(t, 1); }
+    return [{ p: p, part: 'art' }, t];
   }
 
   function paginate() {
