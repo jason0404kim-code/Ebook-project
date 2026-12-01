@@ -78,7 +78,8 @@
     </ol>
   </nav>
 
-  <main id="text" class="book" tabindex="-1">
+  <main id="text" class="pager" tabindex="-1" aria-roledescription="책" aria-label="본문">
+    <div class="pages" id="pages">
     <section class="title-page" id="top" data-label="가지에 맺힌 열매">
       <p class="title-kicker">2026 민도로 의료선교 작품집</p>
       <h1>가지에 맺힌 열매</h1>
@@ -89,11 +90,19 @@
     </section>
 
 <!-- content -->
+    </div>
   </main>
 
-  <footer class="progress" aria-hidden="true">
-    <div class="progress-bar"><span id="progress-fill"></span></div>
-    <p id="progress-text">처음</p>
+  <button class="turn turn-prev" type="button" id="prev-btn" aria-label="이전 쪽">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="turn turn-next" type="button" id="next-btn" aria-label="다음 쪽">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+
+  <footer class="progress">
+    <div class="progress-bar" aria-hidden="true"><span id="progress-fill"></span></div>
+    <p id="progress-text" aria-live="polite">처음</p>
   </footer>
 
   <script src="reader.js"></script>

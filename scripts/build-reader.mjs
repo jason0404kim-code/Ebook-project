@@ -127,11 +127,11 @@ function jpegSize(file) {
 function renderFigure(images, title) {
   if (!images.length) return '';
   const many = images.length > 1;
-  const items = images.map((im, k) => {
+  // 책장 넘기기 화면에서는 그림을 눌러도 쪽이 넘어가도록 링크를 달지 않습니다.
+  const items = images.map((im) => {
     const size = jpegSize(join(root, 'site', im.src));
     const dims = size ? ` width="${size.w}" height="${size.h}"` : '';
-    const label = `${title} 그림${many ? ` ${k + 1}` : ''} 크게 보기`;
-    return `<a class="art-link" href="${esc(im.src)}" target="_blank" rel="noopener" aria-label="${esc(label)}"><img src="${esc(im.src)}" alt="${esc(im.alt)}"${dims} loading="lazy" decoding="async"></a>`;
+    return `<img src="${esc(im.src)}" alt="${esc(im.alt)}"${dims} decoding="async">`;
   }).join('\n');
   return `<figure class="art${many ? ` art-${images.length}` : ''}">
 ${items}

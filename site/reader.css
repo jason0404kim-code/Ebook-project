@@ -1,9 +1,21 @@
-/* 읽기 화면 전용 — 글이 주인공 */
-:root { --reader-size: 18px; --bar-h: 56px; }
+/* 읽기 화면 — 책장을 넘기듯 한 쪽씩 보여 줍니다.
+   원리: 본문을 화면 높이의 '단(column)'으로 흘려 보내고, 한 단을 한 쪽으로 씁니다.
+   쪽 넘기기는 reader.js가 본문을 옆으로 한 쪽 너비만큼 옮겨서 합니다. */
+:root {
+  --reader-size: 18px;
+  --bar-h: 56px;
+  --foot-h: 40px;
+  --page-w: 100vw;      /* reader.js가 실제 값으로 바꿉니다 */
+  --page-h: 600px;      /* reader.js가 실제 값으로 바꿉니다 */
+  --page-pad: var(--gutter);
+}
 
-html { scroll-padding-top: calc(var(--bar-h) + 16px); scroll-behavior: smooth; }
-
-.reader { font-size: var(--reader-size); }
+html, body { height: 100%; }
+body.reader {
+  font-size: var(--reader-size);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 
 .skip {
   position: absolute;
@@ -21,8 +33,10 @@ html { scroll-padding-top: calc(var(--bar-h) + 16px); scroll-behavior: smooth; }
 
 /* 위 막대 */
 .topbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 20;
   height: var(--bar-h);
   display: grid;
@@ -58,7 +72,7 @@ html { scroll-padding-top: calc(var(--bar-h) + 16px); scroll-behavior: smooth; }
 }
 .icon-btn:hover { background: var(--surface); }
 .icon-btn[aria-expanded="true"] { background: var(--surface); color: var(--accent); }
-.icon-btn svg {
+.icon-btn svg, .turn svg {
   width: 22px;
   height: 22px;
   fill: none;
@@ -147,32 +161,85 @@ html { scroll-padding-top: calc(var(--bar-h) + 16px); scroll-behavior: smooth; }
 .toc-tree, .toc-tree ol { list-style: none; margin: 0; padding: 0; }
 .toc-tree > li { border-top: 1px solid var(--line); padding: var(--space-2) 0; }
 .toc-tree a {
-  display: block;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
   padding: 10px 8px;
   border-radius: var(--radius);
   color: var(--ink);
   text-decoration: none;
   line-height: 1.4;
 }
+.toc-tree a .toc-page { color: var(--ink-soft); font-variant-numeric: tabular-nums; flex-shrink: 0; }
 .toc-tree > li > a { font-weight: 600; }
 .toc-tree ol a { color: var(--ink-soft); padding-left: 20px; }
 .toc-tree a:hover { background: var(--paper); color: var(--accent); }
 .toc-tree a[aria-current="true"] { color: var(--accent); background: var(--paper); }
 
-/* 본문 */
-.book {
-  max-width: calc(var(--measure) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 0 var(--gutter) var(--space-7);
+/* ---------- 책 ---------- */
+.pager {
+  position: fixed;
+  top: var(--bar-h);
+  bottom: var(--foot-h);
+  left: 50%;
+  width: var(--page-w);
+  transform: translateX(-50%);
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  user-select: text;
 }
-.book:focus { outline: none; }
+.pager:focus { outline: none; }
+
+.pages {
+  height: 100%;
+  column-width: calc(var(--page-w) - 2 * var(--page-pad));
+  column-gap: calc(2 * var(--page-pad));
+  column-fill: auto;
+  padding: var(--space-4) var(--page-pad) var(--space-3);
+  box-sizing: border-box;
+  transition: transform 260ms ease-out;
+  will-change: transform;
+}
+.pages.no-anim { transition: none; }
+
+/* 쪽 넘김 버튼: 넓은 화면에서만 보입니다. 휴대폰에서는 화면 양쪽을 누르거나 밀어서 넘깁니다. */
+.turn {
+  display: none;
+  position: fixed;
+  top: 50%;
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 150ms ease-out, opacity 150ms ease-out;
+}
+.turn:hover { background: var(--surface); color: var(--accent); }
+.turn:disabled { opacity: 0.3; cursor: default; }
+.turn-prev { left: var(--gutter); }
+.turn-next { right: var(--gutter); }
+@media (min-width: 900px) {
+  .turn { display: inline-flex; }
+}
+
+/* 쪽 나누기 규칙 */
+.title-page, .chapter, .part-head, .work { break-before: column; }
+.title-page { break-before: auto; }
+.work-head, h2, h3, .part-no { break-after: avoid; }
+p { orphans: 2; widows: 2; }
+blockquote, figure, tr, .chapter-nav, .byline { break-inside: avoid; }
 
 .title-page {
-  min-height: calc(100svh - var(--bar-h) - 48px);
+  height: calc(var(--page-h) - var(--space-4) - var(--space-3));
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: var(--space-6) 0;
 }
 .title-kicker {
   font-family: var(--font-sans);
@@ -201,42 +268,41 @@ cite {
   margin-top: var(--space-2);
 }
 
-.chapter {
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--line);
-}
 .chapter-head h2 {
   font-size: var(--text-xl);
   margin-bottom: var(--space-4);
 }
 .prose h3 {
   font-size: 1.15em;
-  margin: 1.6em 0 0.6em;
+  margin: 1.4em 0 0.6em;
 }
 .prose ul, .prose ol { padding-left: 1.3em; margin: 0 0 1em; }
 .prose li { margin-bottom: 0.35em; }
 .prose strong { font-weight: 600; }
 
-.table-wrap { overflow-x: auto; margin: 0 0 1em; }
 table {
   width: 100%;
   border-collapse: collapse;
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   line-height: 1.6;
+  margin: 0 0 1em;
 }
 th, td {
   text-align: left;
   vertical-align: top;
-  padding: 10px 8px;
+  padding: 8px 6px;
   border-bottom: 1px solid var(--line);
 }
 thead th { color: var(--ink-soft); font-weight: 600; }
 tbody th { font-weight: 600; white-space: nowrap; }
 
-/* 부 머리 */
+/* 부 머리: 한 쪽을 다 씁니다 */
 .part-head {
-  padding: var(--space-6) 0 var(--space-5);
+  min-height: calc(var(--page-h) - var(--space-4) - var(--space-3));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 .part-no {
   font-family: var(--font-sans);
@@ -257,14 +323,8 @@ tbody th { font-weight: 600; white-space: nowrap; }
   margin-bottom: var(--space-4);
 }
 .part-verse em { font-style: normal; }
-.part-intro { color: var(--ink); }
 
 /* 작품 */
-.work {
-  padding-top: var(--space-5);
-  margin-top: var(--space-5);
-  border-top: 1px solid var(--line);
-}
 .work-head { margin-bottom: var(--space-4); }
 .work-head h3 {
   font-size: var(--text-lg);
@@ -283,31 +343,32 @@ tbody th { font-weight: 600; white-space: nowrap; }
 .by-name { color: var(--ink); font-weight: 600; }
 .by-note::before { content: "· "; }
 
-/* 작품 그림 */
+/* 작품 그림: 한 장이 한 쪽 안에 들어가게 높이를 제한합니다 */
 .art {
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-4);
   display: grid;
   gap: var(--space-3);
 }
-.art-link {
-  display: block;
-  border-radius: 2px;
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
-  overflow: hidden;
-}
 .art img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
-  max-height: 80svh;
-  object-fit: contain;
+  max-height: calc(var(--page-h) - 200px);
+  margin: 0 auto;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--line);
   background: var(--surface);
 }
-/* 사진이 네 장일 때는 두 줄로 */
-@media (min-width: 640px) {
-  .art-4 { grid-template-columns: 1fr 1fr; }
-  .art-4 img { aspect-ratio: 1; object-fit: cover; max-height: none; }
+/* 여러 장짜리 그림은 각각 한 쪽씩 */
+.art-2 img, .art-3 img { max-height: calc(var(--page-h) - 80px); }
+/* 사진 네 장은 두 줄 바둑판으로 한 쪽에 */
+.art-4 { grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.art-4 img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  max-height: calc((var(--page-h) - 220px) / 2);
 }
 
 /* 장 이동 */
@@ -316,18 +377,19 @@ tbody th { font-weight: 600; white-space: nowrap; }
   flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-3);
-  margin: var(--space-6) 0 var(--space-5);
+  margin: var(--space-5) 0 var(--space-4);
 }
 .chapter-nav .btn { max-width: 100%; }
 .chapter-nav .btn-primary { margin-left: auto; }
 
-/* 진행 표시 */
+/* 아래 진행 표시 */
 .progress {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 15;
+  height: var(--foot-h);
   background: var(--paper);
   border-top: 1px solid var(--line);
   font-family: var(--font-sans);
@@ -336,14 +398,16 @@ tbody th { font-weight: 600; white-space: nowrap; }
 }
 .progress p {
   margin: 0;
-  padding: 6px var(--gutter) 8px;
+  padding: 10px var(--gutter) 0;
   text-align: center;
   line-height: 1.4;
+  font-variant-numeric: tabular-nums;
 }
-.progress-bar { height: 2px; background: transparent; }
+.progress-bar { height: 2px; }
 .progress-bar span {
   display: block;
   height: 100%;
   width: 0;
   background: var(--accent);
+  transition: width 260ms ease-out;
 }
