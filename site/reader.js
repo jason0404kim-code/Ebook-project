@@ -1,267 +1,300 @@
 (function () {
-  var root = document.documentElement;
-  var pager = document.getElementById('text');
-  var pages = document.getElementById('pages');
+  var B = window.BOOK;
+  var P = B.pages;
+  var $ = function (s) { return document.querySelector(s); };
+  var book = $('#book'), fit = $('#fit'), stage = $('#stage'), L = $('#L'), R = $('#R');
+  var zoom = $('#zoom'), zin = $('#zoom-in');
 
-  function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
-  function save(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  var state = { page: 0, total: 1, pageW: 0, marks: [] };
+  /* ---------- 화면 글자 (한국어 / 영어) ---------- */
+  var UI = {
+    ko: { back: '‹ 소개', one: '1장', two: '2장', prev: '‹ 이전', next: '다음 ›', close: '닫기 ✕',
+      hint: '쪽을 누르면 크게 보기 · 옆으로 밀면 넘기기', cover: '표지', contents: '차례',
+      book: '가지에 맺힌 열매', sub: '2026 민도로 의료선교 작품집', end: '2026 민도로 의료선교 · 민도로 예원교회 · 라구나 예원교회',
+      trTl: '', origEn: '' , transcribed: '' },
+    en: { back: '‹ About', one: '1 page', two: '2 pages', prev: '‹ Prev', next: 'Next ›', close: 'Close ✕',
+      hint: 'Tap a page to enlarge · swipe to turn', cover: 'Cover', contents: 'Contents',
+      book: 'The Fruit on the Branches', sub: '2026 Mindoro Medical Mission · Works of the Next Generation',
+      end: '2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church',
+      trTl: 'Translated from Tagalog', origEn: '', transcribed: 'Transcribed from handwriting' },
+    tl: { trTl: '', origEn: 'Orihinal na nakasulat sa Ingles (walang bersyong Tagalog)', transcribed: 'Kinopya mula sa sulat-kamay' }
+  };
+  var lang = 'ko';
+  function ui(k) {
+    if (lang === 'tl' && UI.tl[k]) return UI.tl[k];
+    return UI[lang === 'ko' ? 'ko' : 'en'][k];
+  }
+  function tx(o) { if (!o) return ''; return lang === 'ko' ? o.ko : (o.en || o.ko); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-  /* ---------- 쪽 크기 계산 ---------- */
-  function measure() {
-    var css = getComputedStyle(root);
-    var bar = parseFloat(css.getPropertyValue('--bar-h')) || 56;
-    var foot = parseFloat(css.getPropertyValue('--foot-h')) || 40;
-    var gutter = window.innerWidth >= 640 ? 32 : 16;
-    // 넓은 화면에서도 한 쪽은 책 한 면 너비(본문 36em + 여백)로 제한합니다.
-    var fontPx = parseFloat(getComputedStyle(document.body).fontSize) || 18;
-    var maxW = Math.round(fontPx * 36 + gutter * 2);
-    var w = Math.min(window.innerWidth, maxW);
-    var h = window.innerHeight - bar - foot;
-    root.style.setProperty('--page-w', w + 'px');
-    root.style.setProperty('--page-h', h + 'px');
-    root.style.setProperty('--page-pad', gutter + 'px');
-    state.pageW = w;
+  /* ---------- 쪽 그리기 ---------- */
+  var VERSE_KO = '나는 포도나무요 너희는 가지라.<br>그가 내 안에, 내가 그 안에 거하면<br>사람이 열매를 많이 맺나니<br>나를 떠나서는 너희가 아무 것도 할 수 없음이라.';
+  var VERSE_EN = 'I am the vine; you are the branches.<br>If you remain in me and I in you,<br>you will bear much fruit;<br>apart from me you can do nothing.';
+
+  function indexOf(id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return i; return -1; }
+
+  function tocHtml(n) {
+    var items = [];
+    var inPart3 = false;
+    P.forEach(function (p, i) {
+      if (p.k === 'part' && p.n === 3) inPart3 = true;
+      var mine = n === 1 ? !inPart3 : inPart3;
+      if (!mine) return;
+      if (p.k === 'text' && p.title.ko) items.push('<li class="head"><a href="#' + p.id + '" data-go="' + i + '"><span>' + esc(tx(p.title)) + '</span><span class="pn">' + i + '</span></a></li>');
+      if (p.k === 'part') items.push('<li class="head"><a href="#' + p.id + '" data-go="' + i + '"><span>' + esc(tx(p.no)) + ' · ' + esc(tx(p.title)) + '</span><span class="pn">' + i + '</span></a></li>');
+      if (p.k === 'work') items.push('<li class="sub"><a href="#' + p.id + '" data-go="' + i + '"><span>' + esc(tx(p.title)) + '</span><span class="pn">' + i + '</span></a></li>');
+    });
+    return (n === 1 ? '<h2>' + esc(ui('contents')) + '</h2>' : '') + '<ol class="toc-list">' + items.join('') + '</ol>';
   }
 
-  // 요소가 몇 번째 쪽에 있는지: 본문 시작점에서 떨어진 거리 ÷ 쪽 너비
-  function pageOf(el) {
-    var base = pages.getBoundingClientRect().left;
-    var x = el.getBoundingClientRect().left - base;
-    return Math.max(0, Math.floor((x + 2) / state.pageW));
+  function workHtml(p) {
+    var useOrig = lang !== 'ko';
+    var imgs = useOrig ? p.img.orig : p.img.ko;
+    var text, note = '';
+    if (lang === 'ko') text = p.text.ko;
+    else if (lang === 'en') { text = p.text.en; if (p.orig === 'tl') note = ui('trTl'); }
+    else { text = p.text.orig; if (p.orig === 'en') note = ui('origEn'); else if (p.transcribed) note = ui('transcribed'); }
+    if (lang === 'en' && p.orig === 'tl' && p.transcribed) note += ' · ' + UI.en.transcribed;
+    var many = imgs.length > 1;
+    var art = '<div class="art' + (many ? ' many' : '') + '" style="--n:' + imgs.length + '">' + imgs.map(function (im) {
+      return '<img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" width="' + im.w + '" height="' + im.h + '" style="aspect-ratio:' + im.w + '/' + im.h + '" decoding="async" draggable="false">';
+    }).join('') + '</div>';
+    return '<header class="work-head"><h3>' + esc(tx(p.title)) + '</h3>' +
+      '<p class="byline"><b>' + esc(tx(p.name)) + '</b>' + esc(tx(p.role)) + '</p>' +
+      (note ? '<p class="lang-note">' + esc(note) + '</p>' : '') + '</header>' +
+      art + '<div class="work-text">' + text + '</div>';
   }
+
+  function pageHtml(i) {
+    if (i < 0) return '';
+    var p = P[i];
+    if (!p) return '<div class="page blank"></div>';
+    var folio = (i > 0 && p.k !== 'end') ? '<span class="folio">' + i + '</span>' : '';
+    var inner;
+    switch (p.k) {
+      case 'cover':
+        return '<div class="page pg-cover"><img src="images/cover.jpg" alt="표지: I am the vine, you are the branches. 나는 포도나무요, 너희는 가지라 (요15장 5절). 2026.9.24-28 예원 민도로 의료선교" draggable="false"></div>';
+      case 'title':
+        inner = '<p class="kicker">' + esc(ui('sub')) + '</p><h1>' + esc(ui('book')) + '</h1>' +
+          '<blockquote><p>' + (lang === 'ko' ? VERSE_KO : VERSE_EN) + '</p><cite>' + (lang === 'ko' ? '요한복음 15장 5절' : 'John 15:5') + '</cite></blockquote>';
+        return '<div class="page title">' + inner + folio + '</div>';
+      case 'toc':
+        return '<div class="page toc">' + tocHtml(p.n) + folio + '</div>';
+      case 'part':
+        inner = '<p class="kicker">' + esc(tx(p.no)) + '</p><h2>' + esc(tx(p.title)) + '</h2><p class="verse">' + esc(tx(p.verse)) + '</p>' + tx(p.html);
+        return '<div class="page part">' + inner + folio + '</div>';
+      case 'text':
+        inner = (p.title.ko ? '<h2>' + esc(tx(p.title)) + '</h2>' : '') + '<div class="flow">' + tx(p.html) + '</div>';
+        return '<div class="page text">' + inner + folio + '</div>';
+      case 'work':
+        return '<div class="page work">' + workHtml(p) + folio + '</div>';
+      case 'end':
+        return '<div class="page end"><div><p class="kicker">' + esc(ui('book')) + '</p><p>' + esc(ui('end')) + '</p></div></div>';
+    }
+    return '<div class="page blank"></div>';
+  }
+
+  // 넘치면 그림 높이를 줄이고, 그래도 넘치면 글자를 줄입니다.
+  function shrink(slot) {
+    var pg = slot.querySelector('.page');
+    if (!pg || pg.closest('.zoom')) return;
+    var over = function () { return pg.scrollHeight > pg.clientHeight + 1; };
+    pg.style.fontSize = '';
+    pg.style.removeProperty('--art');
+    var isWork = pg.classList.contains('work');
+    var f = isWork ? 14 : (pg.classList.contains('toc') ? 14 : 14);
+    var down = function (min) { while (over() && f > min) { f -= 0.25; pg.style.fontSize = f + 'px'; } };
+    if (!isWork) { down(7); return; }
+    var steps = [[280, 11], [250, 10], [220, 9.5], [190, 9], [165, 8], [140, 7], [120, 6], [100, 5]];
+    for (var s = 0; s < steps.length; s++) {
+      pg.style.setProperty('--art', steps[s][0] + 'px');
+      down(steps[s][1]);
+      if (!over()) break;
+    }
+  }
+
+  function fill(el, i) {
+    el.innerHTML = pageHtml(i);
+    el.dataset.i = i;
+    shrink(el);
+    var imgs = el.querySelectorAll('img');
+    for (var k = 0; k < imgs.length; k++) if (!imgs[k].complete) imgs[k].addEventListener('load', function () { shrink(el); }, { once: true });
+  }
+
+  /* ---------- 펼침과 쪽 번호 ---------- */
+  var mode = 2, s = 0, busy = false;
+  function count() { return mode === 1 ? P.length : Math.floor(P.length / 2) + 1; }
+  function idx(k) { return mode === 1 ? [-1, k] : (k ? [2 * k - 1, 2 * k] : [-1, 0]); }
+  function spreadOf(i) { return mode === 1 ? i : (i ? Math.floor((i + 1) / 2) : 0); }
 
   function layout() {
-    measure();
-    pages.classList.add('no-anim');
-    pages.style.transform = 'translateX(0)';
-    state.total = Math.max(1, Math.round(pages.scrollWidth / state.pageW));
-    state.marks = Array.prototype.map.call(document.querySelectorAll('#pages [id]'), function (el) {
-      return { id: el.id, page: pageOf(el), label: el.getAttribute('data-label'), work: el.classList.contains('work') };
-    });
-    // 목차에 쪽 번호 달기
-    tocLinks.forEach(function (a) {
-      var id = a.getAttribute('href').slice(1);
-      var m = find(id);
-      var span = a.querySelector('.toc-page');
-      if (!span) { span = document.createElement('span'); span.className = 'toc-page'; a.appendChild(span); }
-      span.textContent = m ? (m.page + 1) : '';
-    });
+    var w = stage.clientWidth - 12, h = stage.clientHeight - 12;
+    var single = mode === 1 || s === 0;
+    var bw = single ? 400 : 800;
+    var k = Math.max(0.1, Math.min(w / bw, h / 600));
+    fit.style.width = bw * k + 'px';
+    fit.style.height = 600 * k + 'px';
+    book.style.transform = 'scale(' + k + ') translateX(' + (single ? -400 : 0) + 'px)';
+    L.style.visibility = single ? 'hidden' : '';
   }
 
-  function find(id) {
-    for (var i = 0; i < state.marks.length; i++) if (state.marks[i].id === id) return state.marks[i];
-    return null;
-  }
-
-  /* ---------- 쪽 넘기기 ---------- */
-  var title = document.getElementById('topbar-title');
-  var fill = document.getElementById('progress-fill');
-  var text = document.getElementById('progress-text');
-  var prevBtn = document.getElementById('prev-btn');
-  var nextBtn = document.getElementById('next-btn');
-
-  function show(n, animate) {
-    n = Math.max(0, Math.min(state.total - 1, n));
-    state.page = n;
-    if (animate === false) pages.classList.add('no-anim');
-    else pages.classList.remove('no-anim');
-    pages.style.transform = 'translateX(' + (-n * state.pageW) + 'px)';
-
-    // 지금 쪽이 속한 장과 작품
-    var label = '', activeId = '';
-    for (var i = 0; i < state.marks.length; i++) {
-      var m = state.marks[i];
-      if (m.page > n) break;
-      if (m.label) label = m.label;
-      if (m.label || m.work) activeId = m.id;
-    }
-    title.textContent = label;
-    text.textContent = (label ? label + ' · ' : '') + (n + 1) + ' / ' + state.total + '쪽';
-    fill.style.width = ((n + 1) / state.total * 100) + '%';
-    prevBtn.disabled = n === 0;
-    nextBtn.disabled = n === state.total - 1;
-
-    tocLinks.forEach(function (a) {
-      if (a.getAttribute('href') === '#' + activeId) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    });
-    save('reader-page-anchor', anchorFor(n));
-  }
-
-  // 글자 크기나 화면이 바뀌어도 읽던 곳을 지키기 위해, 이 쪽의 첫 문단을 기억합니다.
-  var blocks = [];
-  function collectBlocks() {
-    blocks = Array.prototype.slice.call(pages.querySelectorAll('p, h1, h2, h3, li, figure, blockquote, tr'));
-    blocks.forEach(function (b, i) { b.setAttribute('data-b', i); });
-  }
-  function anchorFor(n) {
-    for (var i = 0; i < blocks.length; i++) {
-      var p = pageOf(blocks[i]);
-      if (p === n) return 'b' + i;
-      if (p > n) return 'b' + Math.max(0, i - 1);
-    }
-    return '';
-  }
-  function pageOfAnchor(a) {
-    if (!a) return 0;
-    if (a.charAt(0) === 'b') {
-      var el = blocks[parseInt(a.slice(1), 10)];
-      return el ? pageOf(el) : 0;
-    }
-    var el2 = document.getElementById(a);
-    return el2 ? pageOf(el2) : 0;
-  }
-
-  function relayout() {
-    var keep = anchorFor(state.page);
+  function status() {
+    var ab = idx(s), last = P.length - 1;
+    var num;
+    if (s === 0) num = ui('cover');
+    else if (mode === 1) num = s + ' / ' + last;
+    else num = (ab[1] > last ? ab[0] : ab[0] + '–' + ab[1]) + ' / ' + last;
+    $('#num').textContent = num;
+    $('#prev').disabled = s === 0;
+    $('#next').disabled = s === count() - 1;
+    var cur = idx(s)[mode === 1 ? 1 : 0];
+    var id = P[Math.max(0, cur)] ? P[Math.max(0, cur)].id : 'cover';
+    save('book-page', id);
+    // 바로가기 버튼 표시
+    var activeJump = null;
+    var here = Math.max(idx(s)[0], idx(s)[1]);
+    jumpBtns.forEach(function (b) { if (+b.dataset.i <= here) activeJump = b; });
+    jumpBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === activeJump)); });
     layout();
-    show(pageOfAnchor(keep), false);
   }
 
-  function goTo(id) {
-    var m = find(id);
-    if (m) show(m.page);
+  function draw() { var ab = idx(s); fill(L, ab[0]); fill(R, ab[1]); status(); }
+
+  function turn(n) {
+    if (busy || n < 0 || n >= count() || n === s) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || Math.abs(n - s) > 1) { s = n; draw(); return; }
+    busy = true;
+    var fwd = n > s, o = idx(s), nw = idx(n), one = mode === 1;
+    var leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.innerHTML = '<div class="face front"></div><div class="face back"></div>';
+    var fr = leaf.firstChild, bk = leaf.lastChild;
+    book.appendChild(leaf);
+    if (fwd) {
+      fill(fr, o[1]); fill(bk, one ? -2 : nw[0]);
+      fill(R, nw[1]); fill(L, o[0]);
+    } else {
+      fill(fr, nw[1]); fill(bk, one ? -2 : o[0]);
+      fill(L, nw[0]); fill(R, o[1]);
+      leaf.style.transition = 'none';
+      leaf.style.transform = 'rotateY(-180deg)';
+    }
+    if (one && bk.innerHTML === '') bk.innerHTML = '<div class="page blank"></div>';
+    s = n; status();
+    void leaf.offsetWidth;
+    leaf.style.transition = '';
+    leaf.style.transform = fwd ? 'rotateY(-180deg)' : 'rotateY(0deg)';
+    setTimeout(function () { leaf.remove(); draw(); busy = false; }, 720);
   }
 
-  prevBtn.addEventListener('click', function () { show(state.page - 1); });
-  nextBtn.addEventListener('click', function () { show(state.page + 1); });
+  function goPage(i) { if (i < 0) return; turn(spreadOf(i)); }
 
-  // 책(또는 PC 화면의 양옆 여백)을 누르면 넘깁니다. 책 왼쪽 1/3은 이전 쪽, 나머지는 다음 쪽.
-  document.addEventListener('click', function (e) {
-    if (e.target.closest('a, button, input, label, .topbar, .settings, .toc-panel, .scrim, .progress')) return;
-    if (!tocPanel.hidden || !settings.hidden) return;
-    if (window.getSelection && String(window.getSelection())) return;
-    var r = pager.getBoundingClientRect();
-    if (e.clientX < r.left + r.width / 3) show(state.page - 1);
-    else show(state.page + 1);
+  /* ---------- 크게 보기 ---------- */
+  function openZoom(i) {
+    zin.innerHTML = pageHtml(i);
+    zoom.hidden = false;
+    zoom.scrollTop = 0;
+    $('#zoom-close').focus();
+  }
+  function closeZoom() { zoom.hidden = true; }
+  $('#zoom-close').addEventListener('click', closeZoom);
+  zoom.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-go]');
+    if (a) { e.preventDefault(); closeZoom(); goPage(+a.dataset.go); return; }
+    if (e.target === zoom) closeZoom();
   });
 
-  // 밀어서 넘기기
-  var sx = null, sy = null;
-  pager.addEventListener('touchstart', function (e) {
-    if (e.touches.length !== 1) { sx = null; return; }
-    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
-  }, { passive: true });
-  pager.addEventListener('touchend', function (e) {
-    if (sx === null) return;
-    var dx = e.changedTouches[0].clientX - sx;
-    var dy = e.changedTouches[0].clientY - sy;
-    sx = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-      e.preventDefault();
-      show(state.page + (dx < 0 ? 1 : -1));
+  /* ---------- 조작 ---------- */
+  $('#prev').addEventListener('click', function () { turn(s - 1); });
+  $('#next').addEventListener('click', function () { turn(s + 1); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!zoom.hidden) { if (e.key === 'Escape') closeZoom(); return; }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); turn(s + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); turn(s - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); turn(0); }
+    else if (e.key === 'End') { e.preventDefault(); turn(count() - 1); }
+  });
+
+  // 밀면 넘기고, 누르면 크게 보기. 차례의 항목을 누르면 그 쪽으로.
+  var x0 = null, y0 = null;
+  stage.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
+  stage.addEventListener('pointerup', function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0, dy = e.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) { turn(s + (dx < 0 ? 1 : -1)); return; }
+    if (Math.abs(dx) > 8 || Math.abs(dy) > 8 || busy) return;
+    var go = e.target.closest('[data-go]');
+    if (go) { goPage(+go.dataset.go); return; }
+    var slots = [L, R];
+    for (var k = 0; k < slots.length; k++) {
+      var el = slots[k], r = el.getBoundingClientRect(), i = +el.dataset.i;
+      if (el.style.visibility === 'hidden') continue;
+      if (e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom && i >= 0 && P[i]) {
+        if (i === 0) { turn(1); return; }
+        openZoom(i);
+        return;
+      }
     }
   });
+  stage.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
 
-  document.addEventListener('keydown', function (e) {
-    if (e.target.closest && e.target.closest('input, textarea')) return;
-    if (!tocPanel.hidden || !settings.hidden) return;
-    var k = e.key;
-    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); show(state.page + 1); }
-    else if (k === 'ArrowLeft' || k === 'PageUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); show(state.page - 1); }
-    else if (k === 'Home') { e.preventDefault(); show(0); }
-    else if (k === 'End') { e.preventDefault(); show(state.total - 1); }
-  });
-
-  // 본문 안의 '다음 장' 같은 링크는 그 쪽으로 넘깁니다.
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    var id = a.getAttribute('href').slice(1);
-    if (!find(id)) return;
-    e.preventDefault();
-    closeToc(false);
-    goTo(id);
-    if (history.replaceState) history.replaceState(null, '', '#' + id);
-  });
-
-  // 혹시 브라우저가 안쪽을 스크롤해 버리면 되돌립니다(문단 찾기 등).
-  pager.addEventListener('scroll', function () { pager.scrollLeft = 0; pager.scrollTop = 0; });
-
-  /* ---------- 읽기 설정 ---------- */
-  var settingsBtn = document.getElementById('settings-btn');
-  var settings = document.getElementById('settings-panel');
-  var size = load('reader-size') || '18';
-  var theme = load('reader-theme') || 'auto';
-
-  settings.querySelectorAll('input[name="size"]').forEach(function (r) {
-    r.checked = r.value === size;
-    r.addEventListener('change', function () {
-      var keep = anchorFor(state.page);
-      root.style.setProperty('--reader-size', r.value + 'px');
-      save('reader-size', r.value);
-      layout();
-      show(pageOfAnchor(keep), false);
+  /* ---------- 바로가기, 언어, 펼침 ---------- */
+  var jumps = $('#jumps');
+  var jumpDefs = [{ id: 'cover', key: 'cover' }, { id: 'contents', key: 'contents' }].concat(B.jumps);
+  var jumpBtns = [];
+  function buildJumps() {
+    jumps.innerHTML = '';
+    jumpBtns = jumpDefs.map(function (j) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.dataset.i = indexOf(j.id);
+      b.textContent = j.key ? ui(j.key) : tx(j.label);
+      b.addEventListener('click', function () { goPage(+b.dataset.i); });
+      jumps.appendChild(b);
+      return b;
     });
-  });
-  settings.querySelectorAll('input[name="theme"]').forEach(function (r) {
-    r.checked = r.value === theme;
-    r.addEventListener('change', function () {
-      if (r.value === 'light' || r.value === 'dark') root.setAttribute('data-theme', r.value);
-      else root.removeAttribute('data-theme');
-      save('reader-theme', r.value);
-    });
-  });
-  function setSettings(open) {
-    settings.hidden = !open;
-    settingsBtn.setAttribute('aria-expanded', String(open));
   }
-  settingsBtn.addEventListener('click', function (e) { e.stopPropagation(); setSettings(settings.hidden); });
-  document.addEventListener('click', function (e) {
-    if (!settings.hidden && !settings.contains(e.target) && !settingsBtn.contains(e.target)) setSettings(false);
-  });
 
-  /* ---------- 목차 서랍 ---------- */
-  var tocBtn = document.getElementById('toc-btn');
-  var tocPanel = document.getElementById('toc-panel');
-  var tocClose = document.getElementById('toc-close');
-  var scrim = document.getElementById('scrim');
-  var tocLinks = Array.prototype.slice.call(tocPanel.querySelectorAll('a'));
-
-  function openToc() {
-    tocPanel.hidden = false;
-    scrim.hidden = false;
-    tocBtn.setAttribute('aria-expanded', 'true');
-    var cur = tocPanel.querySelector('[aria-current="true"]') || tocClose;
-    cur.focus();
-    if (cur.scrollIntoView) cur.scrollIntoView({ block: 'center' });
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l === 'ko' ? 'ko' : (l === 'tl' ? 'tl' : 'en');
+    document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
+    document.querySelectorAll('[data-ui]').forEach(function (el) { el.textContent = ui(el.dataset.ui); });
+    buildJumps();
+    save('book-lang', l);
+    draw();
   }
-  function closeToc(refocus) {
-    if (tocPanel.hidden) return;
-    tocPanel.hidden = true;
-    scrim.hidden = true;
-    tocBtn.setAttribute('aria-expanded', 'false');
-    if (refocus !== false) tocBtn.focus();
-  }
-  tocBtn.addEventListener('click', openToc);
-  tocClose.addEventListener('click', function () { closeToc(); });
-  scrim.addEventListener('click', function () { closeToc(); });
+  document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
 
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    if (!tocPanel.hidden) closeToc();
-    else if (!settings.hidden) { setSettings(false); settingsBtn.focus(); }
-  });
+  function setMode(m) {
+    if (busy) return;
+    var ab = idx(s);
+    var cur = s === 0 ? 0 : Math.max(0, ab[mode === 1 ? 1 : 0]);
+    mode = m;
+    s = spreadOf(cur);
+    document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.mode === m)); });
+    save('book-mode', m);
+    draw();
+  }
+  document.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { setMode(+b.dataset.mode); }); });
+
+  window.addEventListener('resize', layout);
+  window.addEventListener('hashchange', function () { var i = indexOf(decodeURIComponent(location.hash.slice(1))); if (i >= 0) goPage(i); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!busy) draw(); });
 
   /* ---------- 시작 ---------- */
-  collectBlocks();
-  layout();
-  var start = location.hash ? decodeURIComponent(location.hash.slice(1)) : load('reader-page-anchor');
-  show(pageOfAnchor(start), false);
-
-  var timer;
-  window.addEventListener('resize', function () {
-    clearTimeout(timer);
-    timer = setTimeout(relayout, 150);
-  });
-  window.addEventListener('hashchange', function () {
-    goTo(decodeURIComponent(location.hash.slice(1)));
-  });
-  // 글꼴과 그림이 늦게 도착하면 쪽 수가 달라지므로 다시 나눕니다.
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
-  Array.prototype.forEach.call(pages.querySelectorAll('img'), function (img) {
-    if (!img.complete) img.addEventListener('load', function () { clearTimeout(timer); timer = setTimeout(relayout, 100); });
-  });
+  var savedMode = +load('book-mode');
+  mode = savedMode === 1 || savedMode === 2 ? savedMode : (window.innerWidth < 760 ? 1 : 2);
+  document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.mode === mode)); });
+  var startId = location.hash ? decodeURIComponent(location.hash.slice(1)) : load('book-page');
+  var startI = Math.max(0, indexOf(startId));
+  s = spreadOf(startI);
+  var l0 = load('book-lang');
+  setLang(l0 === 'en' || l0 === 'tl' ? l0 : 'ko');
 })();
