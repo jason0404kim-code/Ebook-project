@@ -96,8 +96,25 @@
       case 'cover':
         return '<div class="page pg-cover"><img src="images/cover.jpg" alt="표지: I am the vine, you are the branches. 나는 포도나무요, 너희는 가지라 (요15장 5절). 2026.9.24-28 예원 민도로 의료선교" draggable="false"></div>';
       case 'title':
-        return '<div class="page title"><p class="kicker">' + esc(ui('sub')) + '</p><h1>' + esc(ui('book')) + '</h1>' +
-          '<blockquote><p>' + (lang === 'ko' ? VERSE_KO : VERSE_EN) + '</p><cite>' + (lang === 'ko' ? '요한복음 15장 5절' : 'John 15:5') + '</cite></blockquote>' + folio + '</div>';
+        return '<div class="page title"><div class="title-mark" aria-hidden="true"></div><p class="kicker">' + esc(ui('sub')) + '</p><h1>' + esc(ui('book')) + '</h1>' +
+          '<blockquote><p>' + (lang === 'ko' ? VERSE_KO : VERSE_EN) + '</p><cite>' + (lang === 'ko' ? '요한복음 15장 5절' : 'John 15:5') + '</cite></blockquote>' +
+          '<p class="title-foot">' + esc(ui('end')) + '</p>' + folio + '</div>';
+      case 'mission':
+        var m = p.data;
+        return '<div class="page mission"><div class="fitbox"><p class="kicker">' + esc(tx(m.kicker)) + '</p><h2>' + esc(tx(m.title)) + '</h2>' +
+          '<div class="facts">' + m.facts.map(function (f) {
+            return '<div class="fact"><span class="fact-label">' + esc(tx(f.label)) + '</span><b>' + esc(tx(f.value)) + '</b><span class="fact-note">' + esc(tx(f.note)) + '</span></div>';
+          }).join('') + '</div>' +
+          '<ol class="days">' + m.days.map(function (d) {
+            return '<li><span class="day-date"><b>' + esc(d.date) + '</b>' + esc(tx(d.dow)) + '</span><span class="day-body"><b>' + esc(tx(d.title)) + '</b>' + esc(tx(d.text)) + '</span></li>';
+          }).join('') + '</ol></div>' + folio + '</div>';
+      case 'messages':
+        var g = p.data;
+        return '<div class="page messages"><div class="fitbox"><p class="kicker">' + esc(tx(g.kicker)) + '</p><h2>' + esc(tx(g.title)) + '</h2><p class="lead">' + esc(tx(g.lead)) + '</p>' +
+          '<ol class="msgs">' + g.items.map(function (it) {
+            return '<li class="msg msg-' + it.no + '"><span class="msg-no" aria-hidden="true"><i></i></span><div><p class="msg-title"><span>' +
+              (lang === 'ko' ? it.no + '강' : 'Message ' + it.no) + '</span>' + esc(tx(it.title)) + '</p><p class="msg-verse">“' + esc(tx(it.verse)) + '” <span>' + esc(tx(it.ref)) + '</span></p><p class="msg-key">' + esc(tx(it.key)) + '</p></div></li>';
+          }).join('') + '</ol></div>' + folio + '</div>';
       case 'toc':
         return '<div class="page toc">' + tocHtml(p.n) + folio + '</div>';
       case 'part':
@@ -105,7 +122,10 @@
       case 'text':
         return '<div class="page text">' + (p.title.ko ? '<h2>' + esc(tx(p.title)) + '</h2>' : '') + '<div class="flow">' + tx(p.html) + '</div>' + folio + '</div>';
       case 'end':
-        return '<div class="page end"><div><p class="kicker">' + esc(ui('book')) + '</p><p>' + esc(ui('end')) + '</p></div></div>';
+        var e = p.data, el = lang;
+        var pick = function (o) { return o[el] || o.en || o.ko; };
+        return '<div class="page end"><div class="end-mark" aria-hidden="true"></div><p class="end-verse">' + pick(e.verse) + '</p><p class="end-ref">' + esc(pick(e.ref)) + '</p>' +
+          '<p class="end-glory">' + esc(pick(e.glory)) + '</p><p class="end-credit">' + esc(tx(e.credit)) + '</p></div>';
       case 'work':
         var w = workParts(p, item.part === 'text' ? 0 : (item.art || 260));
         var style = (item.fs ? 'font-size:' + item.fs + 'px;' : '') + (item.art ? '--art:' + item.art + 'px;' : '');
@@ -272,6 +292,22 @@
   function shrink(slot) {
     var pg = slot.querySelector('.page');
     if (!pg || pg.classList.contains('work')) return;
+    var box = pg.querySelector('.fitbox');
+    if (box) {
+      // 선교 이야기 쪽: 글자를 줄이는 대신 내용 전체를 같은 비율로 조금 줄여 한 쪽에 맞춥니다.
+      box.style.transform = ''; box.style.width = ''; box.style.marginBottom = '';
+      var cs = getComputedStyle(pg);
+      var avail = pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var h = box.scrollHeight;
+      if (h > avail) {
+        var k = avail / h;
+        box.style.transformOrigin = '0 0';
+        box.style.transform = 'scale(' + k + ')';
+        box.style.width = (100 / k) + '%';
+        box.style.marginBottom = (avail - h) + 'px';
+      }
+      return;
+    }
     var f = 14;
     pg.style.fontSize = '';
     while (over(pg) && f > 7) { f -= 0.25; pg.style.fontSize = f + 'px'; }
@@ -286,13 +322,18 @@
   /* ---------- 펼침 ---------- */
   var mode = 2, s = 0, busy = false;
   function count() { return mode === 1 ? V.length : Math.floor(V.length / 2) + 1; }
-  function idx(k) { return mode === 1 ? [-1, k] : (k ? [2 * k - 1, 2 * k] : [-1, 0]); }
+  function idx(k) {
+    if (mode === 1) return [-1, k];
+    if (!k) return [-1, 0];
+    if (2 * k - 1 === V.length - 1) return [-1, 2 * k - 1];
+    return [2 * k - 1, 2 * k];
+  }
   function spreadOf(i) { return mode === 1 ? i : (i ? Math.floor((i + 1) / 2) : 0); }
-  function curIndex() { var ab = idx(s); return s === 0 ? 0 : Math.max(0, ab[mode === 1 ? 1 : 0]); }
+  function curIndex() { var ab = idx(s); return ab[0] >= 0 ? ab[0] : ab[1]; }
 
   function layout() {
     var w = stage.clientWidth - 12, h = stage.clientHeight - 12;
-    var single = mode === 1 || s === 0;
+    var single = mode === 1 || idx(s)[0] < 0;
     var bw = single ? 400 : 800;
     var k = Math.max(0.1, Math.min(w / bw, h / 600));
     fit.style.width = bw * k + 'px';
@@ -304,7 +345,7 @@
   var jumpBtns = [];
   function status() {
     var ab = idx(s), last = V.length - 1;
-    $('#num').textContent = s === 0 ? ui('cover') : mode === 1 ? s + ' / ' + last : (ab[1] > last ? ab[0] : ab[0] + '–' + ab[1]) + ' / ' + last;
+    $('#num').textContent = s === 0 ? ui('cover') : (ab[0] < 0 ? ab[1] : ab[0] + '–' + ab[1]) + ' / ' + last;
     $('#prev').disabled = s === 0;
     $('#next').disabled = s === count() - 1;
     var ci = curIndex();
@@ -392,7 +433,7 @@
 
   /* ---------- 바로가기, 언어, 펼침, 시안 ---------- */
   var jumps = $('#jumps');
-  var jumpDefs = [{ id: 'cover', key: 'cover' }, { id: 'contents', key: 'contents' }].concat(B.jumps);
+  var jumpDefs = [{ id: 'cover', key: 'cover' }].concat(B.jumps);
   function buildJumps() {
     jumps.innerHTML = '';
     jumpBtns = jumpDefs.map(function (j) {

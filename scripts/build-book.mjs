@@ -139,8 +139,16 @@ if (ko.length !== en.length) throw new Error(`장 수가 다릅니다: 한글 ${
 const paras = (arr) => arr.map((p) => `<p>${inline(p)}</p>`).join('');
 const poem = (arr) => `<p>${arr.map(inline).join('<br>')}</p>`;
 
-const pages = [{ k: 'cover', id: 'cover' }, { k: 'title', id: 'top' }, { k: 'toc', id: 'contents', n: 1 }, { k: 'toc', id: 'contents-2', n: 2 }];
-const jumps = [];
+// 책 구성: 표지 → 속표지 → 선교 이야기(2쪽, mission.json) → 1·2·3부 → 뒤표지
+// 원고의 여는 글·선교 이야기·닫는 글·함께한 가지들은 책에 넣지 않습니다.
+const mission = JSON.parse(read('manuscript/mission.json'));
+const pages = [
+  { k: 'cover', id: 'cover' },
+  { k: 'title', id: 'top' },
+  { k: 'mission', id: 'mission', data: mission.mission },
+  { k: 'messages', id: 'messages', data: mission.messages },
+];
+const jumps = [{ id: 'mission', label: { ko: '선교 이야기', en: 'The Mission' } }];
 let workNo = 0;
 
 ko.forEach((ch, ci) => {
@@ -199,22 +207,9 @@ ko.forEach((ch, ci) => {
       };
       pages.push(page);
     }
-  } else {
-    const t = ch.title;
-    const id = t.startsWith('여는 글') ? 'opening' : t.startsWith('선교 이야기') ? 'story'
-      : t.startsWith('닫는 글') ? 'closing' : t.startsWith('함께한') ? 'people' : `ch-${ci}`;
-    const ks = splitSections(ch.lines), es = splitSections(ech.lines);
-    ks.forEach((sec, si) => {
-      pages.push({
-        k: 'text', id: si === 0 ? id : `${id}-${si + 1}`,
-        title: { ko: si === 0 ? t.replace(/\s—.*$/, '') : '', en: si === 0 ? ech.title : '' },
-        html: { ko: blocks(sec), en: blocks(es[si] || []) },
-      });
-    });
-    if (id !== 'people') jumps.push({ id, label: { ko: t.replace(/\s—.*$/, ''), en: ech.title } });
   }
 });
-pages.push({ k: 'end', id: 'end' });
+pages.push({ k: 'end', id: 'end', data: mission.end });
 
 const book = { pages, jumps };
 writeFileSync(join(root, 'site/book-data.js'),

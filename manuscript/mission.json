@@ -1,0 +1,34 @@
+{
+ "mission": {
+  "kicker": { "ko": "2026 민도로 의료선교", "en": "2026 Mindoro Medical Mission" },
+  "title": { "ko": "선교 이야기", "en": "The Mission" },
+  "facts": [
+   { "label": { "ko": "기간", "en": "When" }, "value": { "ko": "9.24 – 9.28", "en": "Sep 24 – 28" }, "note": { "ko": "4박 5일", "en": "5 days" } },
+   { "label": { "ko": "장소", "en": "Where" }, "value": { "ko": "필리핀 민도로", "en": "Mindoro, Philippines" }, "note": { "ko": "깔라판 · 피나말라얀 · 깔링가그", "en": "Calapan · Pinamalayan · Calingag" } },
+   { "label": { "ko": "함께", "en": "Together" }, "value": { "ko": "세 교회", "en": "Three churches" }, "note": { "ko": "한국 · 민도로 · 라구나 예원교회", "en": "Yewon Church in Korea, Mindoro, Laguna" } }
+  ],
+  "days": [
+   { "date": "9.24", "dow": { "ko": "목", "en": "Thu" }, "title": { "ko": "출발", "en": "Departure" }, "text": { "ko": "인천 → 마닐라 → 배를 타고 깔라판", "en": "Incheon → Manila → ferry to Calapan" } },
+   { "date": "9.25", "dow": { "ko": "금", "en": "Fri" }, "title": { "ko": "지역전도 · 성경학교", "en": "Evangelism · Bible class" }, "text": { "ko": "가가호호 전도, 포도나무 교육관 개관, 일일 성경학교", "en": "House-to-house evangelism, Vine Education Center opening, one-day Bible class" } },
+   { "date": "9.26", "dow": { "ko": "토", "en": "Sat" }, "title": { "ko": "의료선교 · 찬양축제", "en": "Medical mission · Praise Festival" }, "text": { "ko": "학생 검진, 진료·치과·약국·물리치료, 저녁 찬양축제", "en": "Student check-ups, medical, dental, pharmacy, therapy; evening Praise Festival" } },
+   { "date": "9.27", "dow": { "ko": "주일", "en": "Sun" }, "title": { "ko": "주일예배 · 세례식", "en": "Worship · Baptism" }, "text": { "ko": "망얀교회와 민도로 예원교회 예배, 세례식", "en": "Worship at Mangyan church and Mindoro Yewon Church, baptism" } },
+   { "date": "9.28", "dow": { "ko": "월", "en": "Mon" }, "title": { "ko": "귀국", "en": "Return" }, "text": { "ko": "마닐라 → 인천", "en": "Manila → Incheon" } }
+  ]
+ },
+ "messages": {
+  "kicker": { "ko": "요한복음 15장", "en": "John 15" },
+  "title": { "ko": "세 편의 말씀", "en": "Three Messages" },
+  "lead": { "ko": "저녁마다 요한복음 15장을 세 번에 나누어 들었습니다. 이 책의 세 부분은 이 말씀의 순서를 따릅니다.", "en": "Each evening we heard John 15 in three parts. The three parts of this book follow them." },
+  "items": [
+   { "no": "1", "title": { "ko": "생명의 열매", "en": "The Fruit of Life" }, "verse": { "ko": "나는 참포도나무요 내 아버지는 농부라", "en": "I am the true vine, and my Father is the gardener" }, "ref": { "ko": "요 15:1–4", "en": "John 15:1–4" }, "key": { "ko": "내 안에 거하라", "en": "Remain in me" } },
+   { "no": "2", "title": { "ko": "제자의 열매", "en": "The Fruit of Discipleship" }, "verse": { "ko": "나는 포도나무요 너희는 가지라", "en": "I am the vine; you are the branches" }, "ref": { "ko": "요 15:5–8", "en": "John 15:5–8" }, "key": { "ko": "내 제자가 되리라", "en": "So prove to be my disciples" } },
+   { "no": "3", "title": { "ko": "선교의 열매", "en": "The Fruit of Mission" }, "verse": { "ko": "내가 너희를 택하여 세웠노라", "en": "I chose you and appointed you" }, "ref": { "ko": "요 15:9–17", "en": "John 15:9–17" }, "key": { "ko": "서로 사랑하라", "en": "Love one another" } }
+  ]
+ },
+ "end": {
+  "verse": { "ko": "나는 포도나무요<br>너희는 가지라", "en": "I am the vine,<br>you are the branches", "tl": "Ako ang puno ng ubas,<br>kayo ang mga sanga" },
+  "ref": { "ko": "요한복음 15장 5절", "en": "John 15:5", "tl": "Juan 15:5" },
+  "glory": { "ko": "모든 영광을 하나님께", "en": "All glory to God", "tl": "Sa Diyos ang lahat ng kaluwalhatian" },
+  "credit": { "ko": "2026 민도로 의료선교 · 민도로 예원교회 · 라구나 예원교회", "en": "2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church" }
+ }
+}
