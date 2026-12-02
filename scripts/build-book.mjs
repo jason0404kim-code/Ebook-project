@@ -242,6 +242,28 @@ for (const sec of c2.sections) {
       pages.push({ k: 'pending', id: it.id, title: it.title, by: it.by, file: it.file });
     } else if (it.k === 'video') {
       pages.push({ k: 'video', id: it.id, title: it.title, name: it.name, role: it.role, src: it.src, poster: it.poster, w: it.w, h: it.h, text: it.text });
+    } else if (it.k === 'essay') {
+      // 긴 글: 문단·소제목·인용·사진을 차례대로. 쪽 나누기는 읽기 화면이 합니다.
+      const e = JSON.parse(read(it.src));
+      const CW = 352, GAP = 6;
+      const html = [];
+      let row = [];
+      const flushRow = () => {
+        if (!row.length) return;
+        const n = row.length, w = (CW - GAP * (n - 1)) / n;
+        html.push(`<div class="ess-imgs">${row.map((f) => { const m = img('images/' + f, ''); const h = Math.round(w * m.h / m.w); return `<img src="${m.src}" alt="" width="${m.w}" height="${m.h}" style="width:${Math.floor(w)}px;height:${h}px">`; }).join('')}</div>`);
+        row = [];
+      };
+      for (const bl of e.blocks) {
+        if (bl.img) { row.push(bl.img); if (row.length === 2) flushRow(); continue; }
+        flushRow();
+        if (bl.h) html.push(`<h4>${esc(bl.h)}</h4>`);
+        else if (bl.q) html.push(`<blockquote><p>${esc(bl.q)}</p></blockquote>`);
+        else html.push(`<p>${esc(bl.p)}</p>`);
+      }
+      flushRow();
+      const title = it.title || { ko: e.title, en: it.titleEn };
+      pages.push({ k: 'essay', id: it.id, title, name: it.name, role: it.role, html: html.join('') });
     } else if (it.k === 'work') {
       const ims = it.images.map((im) => ({ ko: img('images/' + im.src, im.alt.ko), en: img('images/' + im.src, im.alt.en) }));
       pages.push({
