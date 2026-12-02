@@ -12,18 +12,18 @@
 
   /* ---------- 화면 글자 ---------- */
   var UI = {
-    ko: { back: '‹ 소개', one: '1장', two: '2장', prev: '‹ 이전', next: '다음 ›', close: '닫기 ✕',
+    ko: { back: '‹ 소개', one: '한 쪽', two: '두 쪽', gDesign: '테마', gLang: '언어', gMode: '보기', gJump: '바로가기', prev: '‹ 이전', next: '다음 ›', close: '닫기 ✕',
       hint: '쪽을 누르면 크게 보기 · 옆으로 밀면 넘기기', cover: '표지', contents: '차례', cont: '이어서',
       book: '가지에 맺힌 열매', sub: '2026 민도로 의료선교 작품집', end: '2026 민도로 의료선교 · 민도로 예원교회 · 라구나 예원교회',
       design: '시안', pending: '원본 파일이 커서 아직 싣지 못했습니다. 10MB 이하로 줄인 파일을 올려 주시면 이 자리에 넣겠습니다.', koOnly: '', essayKo: '' },
-    en: { back: '‹ About', one: '1 page', two: '2 pages', prev: '‹ Prev', next: 'Next ›', close: 'Close ✕',
+    en: { back: '‹ About', one: '1 page', two: '2 pages', gDesign: 'Theme', gLang: 'Language', gMode: 'View', gJump: 'Go to', prev: '‹ Prev', next: 'Next ›', close: 'Close ✕',
       hint: 'Tap a page to enlarge · swipe to turn', cover: 'Cover', contents: 'Contents', cont: 'continued',
       book: 'The Fruit on the Branches', sub: '2026 Mindoro Medical Mission · Works of the Next Generation',
       end: '2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church',
       trTl: 'Translated from Tagalog', transcribed: 'Transcribed from handwriting', design: 'Design',
       trKo: 'Translated from Korean', koOnly: 'Tap the page to read this team record in English.', essayKo: 'Translated from Korean', pending: 'This work is coming soon.',
       msg: 'Message', verseRef: 'John 15:5', transTitle: 'English translation' },
-    tl: { back: '‹ Tungkol', one: '1 pahina', two: '2 pahina', prev: '‹ Bumalik', next: 'Susunod ›', close: 'Isara ✕',
+    tl: { back: '‹ Tungkol', one: '1 pahina', two: '2 pahina', gDesign: 'Tema', gLang: 'Wika', gMode: 'Tingnan', gJump: 'Pumunta sa', prev: '‹ Bumalik', next: 'Susunod ›', close: 'Isara ✕',
       hint: 'Pindutin ang pahina para lumaki · i-swipe para lumipat', cover: 'Pabalat', contents: 'Nilalaman', cont: 'karugtong',
       book: 'Ang Bunga sa mga Sanga', sub: '2026 Mindoro Medical Mission · Mga Gawa ng Next Generation',
       end: '2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church',
@@ -423,6 +423,15 @@
     var here = Math.max(ab[0], ab[1]), active = null;
     jumpBtns.forEach(function (b) { if (+b.dataset.i <= here) active = b; });
     jumpBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === active)); });
+    // 장 안에 있으면 그 장의 부·섹션 바로가기를 아래 줄에 보여 줍니다.
+    var subs = active && active._subs;
+    subBar.hidden = !(subs && subs.length);
+    if (subs && subs.length) {
+      if (subBar._owner !== active) { subBar.innerHTML = ''; subs.forEach(function (c) { subBar.appendChild(c); }); subBar._owner = active; }
+      var sa = null;
+      subs.forEach(function (c) { if (+c.dataset.i <= here) sa = c; });
+      subs.forEach(function (c) { c.setAttribute('aria-pressed', String(c === sa)); });
+    }
     layout();
   }
   function draw() { var ab = idx(s); fill(L, ab[0]); fill(R, ab[1]); status(); }
@@ -507,15 +516,22 @@
   /* ---------- 바로가기, 언어, 펼침, 시안 ---------- */
   var jumps = $('#jumps');
   var jumpDefs = [{ id: 'cover', key: 'cover' }].concat(B.jumps);
+  var subBar = $('#subjumps');
+  function jumpChip(j) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.dataset.i = vIndexOf(j.id);
+    b.textContent = j.key ? ui(j.key) : tx(j.label);
+    b.addEventListener('click', function () { goPage(+b.dataset.i); });
+    return b;
+  }
   function buildJumps() {
     jumps.innerHTML = '';
+    subBar.innerHTML = ''; subBar._owner = null;
     jumpBtns = jumpDefs.map(function (j) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'chip';
-      b.dataset.i = vIndexOf(j.id);
-      b.textContent = j.key ? ui(j.key) : tx(j.label);
-      b.addEventListener('click', function () { goPage(+b.dataset.i); });
+      var b = jumpChip(j);
+      if (j.children) { b.classList.add('has-sub'); b._subs = j.children.map(jumpChip); }
       jumps.appendChild(b);
       return b;
     });
@@ -546,7 +562,6 @@
     root.lang = l === 'ko' ? 'ko' : (l === 'tl' ? 'tl' : 'en');
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
     document.querySelectorAll('[data-ui]').forEach(function (el) { el.textContent = ui(el.dataset.ui); });
-    document.querySelectorAll('[data-design-btn]').forEach(function (b) { b.textContent = ui('design') + ' ' + b.dataset.designBtn.toUpperCase(); });
     save('book-lang', l);
     rebuild(keepId || currentId());
   }

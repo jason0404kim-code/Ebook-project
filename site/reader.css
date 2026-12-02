@@ -66,8 +66,15 @@ body.reader {
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .chip:disabled { opacity: 0.4; cursor: default; }
 .chip.back { margin-right: 4px; }
+.bar > .group + .group { margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--chip-line); }
+.group-label { align-self: center; margin-right: 2px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--stage-ink, var(--chip-ink)); opacity: 0.75; white-space: nowrap; }
+[data-design-btn] { min-width: 34px; justify-content: center; }
 .jumps { padding-top: 0; }
-.jumps .chip { min-height: 30px; font-size: 12.5px; padding: 3px 11px; }
+.jumps .chip, .subjumps .chip { min-height: 30px; font-size: 12.5px; padding: 3px 11px; }
+.jumps .chip.has-sub::after { content: '▾'; margin-left: 4px; font-size: 10px; opacity: 0.7; }
+.subjumps { padding-top: 0; }
+.subjumps[hidden] { display: none; }
+.subjumps .chip { font-size: 12px; min-height: 28px; }
 
 .hint {
   flex: none;
@@ -653,3 +660,11 @@ body.reader {
 .zoom-in .page.essay .ess-imgs img { width: auto !important; height: auto !important; flex: 1; min-width: 0; }
 :root[data-design="c"] .page.essay .work-text h4 { font-family: var(--hand); font-weight: 400; font-size: 1.5em; }
 .video-box.wide video { width: 100%; height: auto; }
+
+/* 좁은 화면: 테마·언어·보기 묶음을 여러 줄로 */
+@media (max-width: 640px) {
+  .bars > .bar:first-child { flex-wrap: wrap; row-gap: 4px; overflow: visible; }
+  .bars > .bar:first-child > .group + .group { margin-left: 4px; padding-left: 8px; }
+  .bars > .bar:first-child > .group:nth-child(2) { order: 3; border-left: 0; margin-left: 0; padding-left: 0; }
+  .bars > .bar:first-child > .group:nth-child(3) { order: 2; }
+}

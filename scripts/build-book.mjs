@@ -162,7 +162,7 @@ const chPage = (c) => ({ k: 'chapter', id: c.id, no: c.no, title: c.title, sub: 
 pages.push(chPage(book2.ch1));
 const jumps = [
   { id: 'mission', label: { ko: '선교 이야기', en: 'The Mission', tl: 'Ang Misyon' } },
-  { id: book2.ch1.id, label: book2.ch1.no },
+  { id: book2.ch1.id, label: book2.ch1.no, children: [] },
 ];
 let workNo = 0;
 
@@ -182,7 +182,7 @@ ko.forEach((ch, ci) => {
       verse: { ko: kp.verse, en: ep.verse, tl: tp.verse },
       html: { ko: blocks(kp.intro), en: blocks(ep.intro), tl: `<p>${esc(tp.intro)}</p>` },
     });
-    jumps.push({ id, label: { ko: `${n}부`, en: `Part ${n}`, tl: tp.no } });
+    jumps[1].children.push({ id, label: { ko: `${n}. ${part[2]}`, en: `${n}. ${emName}`, tl: `${n}. ${tp.title}` } });
     for (const wk of kp.works) {
       workNo++;
       const wid = `w${String(workNo).padStart(2, '0')}`;
@@ -231,9 +231,12 @@ ko.forEach((ch, ci) => {
 // ---------- 2장 ----------
 const c2 = book2.ch2;
 pages.push(chPage(c2));
-jumps.push({ id: c2.id, label: c2.no });
+const ch2Jump = { id: c2.id, label: c2.no, children: [] };
+jumps.push(ch2Jump);
 const pick = (o, l) => (o && (o[l] || o.ko)) || '';
 for (const sec of c2.sections) {
+  const sn = ch2Jump.children.length + 1;
+  ch2Jump.children.push({ id: sec.id, label: { ko: `${sn}. ${sec.no.ko}`, en: `${sn}. ${sec.no.en}`, tl: `${sn}. ${sec.no.tl}` } });
   pages.push({
     k: 'part', id: sec.id, n: sec.id,
     no: sec.no, title: sec.title, verse: sec.verse,
