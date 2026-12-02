@@ -595,7 +595,8 @@
 
   /* ---------- 시작 ---------- */
   var d0 = load('book-design');
-  setDesign(d0 === 'b' || d0 === 'c' ? d0 : 'a', true);
+  // 버튼 이름: A = 'c', B = 'a', C = 'b' (처음 열면 A)
+  setDesign(d0 === 'a' || d0 === 'b' || d0 === 'c' ? d0 : 'c', true);
   var m0 = +load('book-mode');
   mode = m0 === 1 || m0 === 2 ? m0 : (window.innerWidth < 760 ? 1 : 2);
   document.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.mode === mode)); });
