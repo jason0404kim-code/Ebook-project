@@ -2,35 +2,42 @@
  "mission": {
   "kicker": {
    "ko": "2026 민도로 의료선교",
-   "en": "2026 Mindoro Medical Mission"
+   "en": "2026 Mindoro Medical Mission",
+   "tl": "2026 Mindoro Medical Mission"
   },
   "title": {
    "ko": "선교 이야기",
-   "en": "The Mission"
+   "en": "The Mission",
+   "tl": "Ang Misyon"
   },
   "facts": [
    {
     "label": {
      "ko": "기간",
-     "en": "When"
+     "en": "When",
+     "tl": "Kailan"
     },
     "value": {
      "ko": "9.24 – 9.28",
-     "en": "Sep 24 – 28"
+     "en": "Sep 24 – 28",
+     "tl": "Set 24 – 28"
     },
     "note": {
      "ko": "4박 5일",
-     "en": "5 days"
+     "en": "5 days",
+     "tl": "5 araw"
     }
    },
    {
     "label": {
      "ko": "장소",
-     "en": "Where"
+     "en": "Where",
+     "tl": "Saan"
     },
     "value": {
      "ko": "필리핀 민도로",
-     "en": "Mindoro, Philippines"
+     "en": "Mindoro, Philippines",
+     "tl": "Mindoro, Pilipinas"
     },
     "note": {
      "ko": "민도로교회 · 망얀교회 · 히라야 리조트",
@@ -41,15 +48,18 @@
    {
     "label": {
      "ko": "함께",
-     "en": "Together"
+     "en": "Together",
+     "tl": "Kasama"
     },
     "value": {
      "ko": "세 교회",
-     "en": "Three churches"
+     "en": "Three churches",
+     "tl": "Tatlong simbahan"
     },
     "note": {
      "ko": "한국 · 민도로 · 라구나 예원교회",
-     "en": "Yewon Church in Korea, Mindoro, Laguna"
+     "en": "Yewon Church in Korea, Mindoro, Laguna",
+     "tl": "Yewon Church sa Korea, Mindoro, Laguna"
     }
    }
   ],
@@ -58,75 +68,90 @@
     "date": "9.24",
     "dow": {
      "ko": "목",
-     "en": "Thu"
+     "en": "Thu",
+     "tl": "Huw"
     },
     "title": {
      "ko": "출발",
-     "en": "Departure"
+     "en": "Departure",
+     "tl": "Pag-alis"
     },
     "text": {
      "ko": "인천 → 마닐라 → 배를 타고 깔라판",
-     "en": "Incheon → Manila → ferry to Calapan"
+     "en": "Incheon → Manila → ferry to Calapan",
+     "tl": "Incheon → Manila → barko papuntang Calapan"
     }
    },
    {
     "date": "9.25",
     "dow": {
      "ko": "금",
-     "en": "Fri"
+     "en": "Fri",
+     "tl": "Biy"
     },
     "title": {
      "ko": "지역전도 · 성경학교",
-     "en": "Evangelism · Bible class"
+     "en": "Evangelism · Bible class",
+     "tl": "Ebanghelismo · Bible class"
     },
     "text": {
      "ko": "가가호호 전도, 포도나무 교육관 개관, 일일 성경학교",
-     "en": "House-to-house evangelism, Vine Education Center opening, one-day Bible class"
+     "en": "House-to-house evangelism, Vine Education Center opening, one-day Bible class",
+     "tl": "Bahay-bahay na ebanghelismo, pagbubukas ng Vine Education Center, one-day Bible class"
     }
    },
    {
     "date": "9.26",
     "dow": {
      "ko": "토",
-     "en": "Sat"
+     "en": "Sat",
+     "tl": "Sab"
     },
     "title": {
      "ko": "의료선교 · 찬양축제",
-     "en": "Medical mission · Praise Festival"
+     "en": "Medical mission · Praise Festival",
+     "tl": "Medical mission · Praise Festival"
     },
     "text": {
      "ko": "학생 검진, 진료·치과·약국·물리치료, 저녁 찬양축제",
-     "en": "Student check-ups, medical, dental, pharmacy, therapy; evening Praise Festival"
+     "en": "Student check-ups, medical, dental, pharmacy, therapy; evening Praise Festival",
+     "tl": "Check-up ng mga estudyante, medical, dental, pharmacy, therapy; Praise Festival sa gabi"
     }
    },
    {
     "date": "9.27",
     "dow": {
      "ko": "주일",
-     "en": "Sun"
+     "en": "Sun",
+     "tl": "Lin"
     },
     "title": {
      "ko": "주일예배 · 세례식",
-     "en": "Worship · Baptism"
+     "en": "Worship · Baptism",
+     "tl": "Pagsamba · Bautismo"
     },
     "text": {
      "ko": "망얀교회와 민도로 예원교회 예배, 세례식",
-     "en": "Worship at Mangyan church and Mindoro Yewon Church, baptism"
+     "en": "Worship at Mangyan church and Mindoro Yewon Church, baptism",
+     "tl": "Pagsamba sa Mangyan church at Mindoro Yewon Church, bautismo"
     }
    },
    {
     "date": "9.28",
     "dow": {
      "ko": "월",
-     "en": "Mon"
+     "en": "Mon",
+     "tl": "Lun"
     },
     "title": {
      "ko": "귀국",
-     "en": "Return"
+     "en": "Return",
+     "tl": "Pag-uwi"
     },
     "text": {
      "ko": "마닐라 → 인천",
-     "en": "Manila → Incheon"
+     "en": "Manila → Incheon",
+     "tl": "Manila → Incheon"
     }
    }
   ]
@@ -134,72 +159,87 @@
  "messages": {
   "kicker": {
    "ko": "요한복음 15장",
-   "en": "John 15"
+   "en": "John 15",
+   "tl": "Juan 15"
   },
   "title": {
    "ko": "세 편의 말씀",
-   "en": "Three Messages"
+   "en": "Three Messages",
+   "tl": "Tatlong Mensahe"
   },
   "lead": {
    "ko": "저녁마다 요한복음 15장을 세 번에 나누어 들었습니다. 이 책의 세 부분은 이 말씀의 순서를 따릅니다.",
-   "en": "Each evening we heard John 15 in three parts. The three parts of this book follow them."
+   "en": "Each evening we heard John 15 in three parts. The three parts of this book follow them.",
+   "tl": "Tuwing gabi ay pinakinggan namin ang Juan 15 sa tatlong bahagi. Sinusundan ng tatlong bahagi ng aklat na ito ang mga mensaheng iyon."
   },
   "items": [
    {
     "no": "1",
     "title": {
      "ko": "생명의 열매",
-     "en": "The Fruit of Life"
+     "en": "The Fruit of Life",
+     "tl": "Ang Bunga ng Buhay"
     },
     "verse": {
      "ko": "나는 참포도나무요 내 아버지는 농부라",
-     "en": "I am the true vine, and my Father is the gardener"
+     "en": "I am the true vine, and my Father is the gardener",
+     "tl": "Ako ang tunay na puno ng ubas, at ang aking Ama ang tagapag-alaga"
     },
     "ref": {
      "ko": "요 15:1–4",
-     "en": "John 15:1–4"
+     "en": "John 15:1–4",
+     "tl": "Juan 15:1–4"
     },
     "key": {
      "ko": "내 안에 거하라",
-     "en": "Remain in me"
+     "en": "Remain in me",
+     "tl": "Manatili kayo sa akin"
     }
    },
    {
     "no": "2",
     "title": {
      "ko": "제자의 열매",
-     "en": "The Fruit of Discipleship"
+     "en": "The Fruit of Discipleship",
+     "tl": "Ang Bunga ng Pagiging Alagad"
     },
     "verse": {
      "ko": "나는 포도나무요 너희는 가지라",
-     "en": "I am the vine; you are the branches"
+     "en": "I am the vine; you are the branches",
+     "tl": "Ako ang puno ng ubas; kayo ang mga sanga"
     },
     "ref": {
      "ko": "요 15:5–8",
-     "en": "John 15:5–8"
+     "en": "John 15:5–8",
+     "tl": "Juan 15:5–8"
     },
     "key": {
      "ko": "내 제자가 되리라",
-     "en": "So prove to be my disciples"
+     "en": "So prove to be my disciples",
+     "tl": "Mapapatunayan ninyong kayo'y mga alagad ko"
     }
    },
    {
     "no": "3",
     "title": {
      "ko": "선교의 열매",
-     "en": "The Fruit of Mission"
+     "en": "The Fruit of Mission",
+     "tl": "Ang Bunga ng Misyon"
     },
     "verse": {
      "ko": "내가 너희를 택하여 세웠노라",
-     "en": "I chose you and appointed you"
+     "en": "I chose you and appointed you",
+     "tl": "Kayo'y aking pinili at hinirang"
     },
     "ref": {
      "ko": "요 15:9–17",
-     "en": "John 15:9–17"
+     "en": "John 15:9–17",
+     "tl": "Juan 15:9–17"
     },
     "key": {
      "ko": "서로 사랑하라",
-     "en": "Love one another"
+     "en": "Love one another",
+     "tl": "Mag-ibigan kayo"
     }
    }
   ]
@@ -222,7 +262,8 @@
   },
   "credit": {
    "ko": "2026 민도로 의료선교 · 민도로 예원교회 · 라구나 예원교회",
-   "en": "2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church"
+   "en": "2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church",
+   "tl": "2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church"
   }
  }
 }

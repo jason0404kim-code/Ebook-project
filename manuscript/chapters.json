@@ -3,49 +3,59 @@
   "id": "ch-1",
   "no": {
    "ko": "1장",
-   "en": "Chapter 1"
+   "en": "Chapter 1",
+   "tl": "Kabanata 1"
   },
   "title": {
    "ko": "민도로·라구나 예원교회",
-   "en": "Mindoro & Laguna Yewon Church"
+   "en": "Mindoro & Laguna Yewon Church",
+   "tl": "Mindoro at Laguna Yewon Church"
   },
   "sub": {
    "ko": "현지 다음 세대 스물여덟 명이 그리고 쓴 이야기",
-   "en": "Drawings and words of twenty-eight young people in the Philippines"
+   "en": "Drawings and words of twenty-eight young people in the Philippines",
+   "tl": "Mga guhit at salita ng dalawampu't walong kabataan sa Pilipinas"
   }
  },
  "ch2": {
   "id": "ch-2",
   "no": {
    "ko": "2장",
-   "en": "Chapter 2"
+   "en": "Chapter 2",
+   "tl": "Kabanata 2"
   },
   "title": {
    "ko": "예원교회 의료선교국",
-   "en": "Yewon Church Medical Mission"
+   "en": "Yewon Church Medical Mission",
+   "tl": "Yewon Church Medical Mission"
   },
   "sub": {
    "ko": "한국에서 함께 간 팀과 다음 세대의 기록",
-   "en": "Records of the teams and children who went from Korea"
+   "en": "Records of the teams and children who went from Korea",
+   "tl": "Mga tala ng mga team at mga batang nanggaling sa Korea"
   },
   "sections": [
    {
     "id": "ch2-teams",
     "no": {
      "ko": "팀",
-     "en": "Teams"
+     "en": "Teams",
+     "tl": "Mga Team"
     },
     "title": {
      "ko": "한 줄기로 섬긴 팀",
-     "en": "Teams on One Vine"
+     "en": "Teams on One Vine",
+     "tl": "Mga Team sa Iisang Puno ng Ubas"
     },
     "verse": {
      "ko": "너희는 서로 사랑하라 (요 15:12)",
-     "en": "Love one another (John 15:12)"
+     "en": "Love one another (John 15:12)",
+     "tl": "Mag-ibigan kayo (Juan 15:12)"
     },
     "intro": {
      "ko": "접수대에서, 무대 위에서, 진료실에서. 각 팀이 선교를 준비하고 섬긴 과정을 직접 엮은 기록입니다.",
-     "en": "At the reception desk, on stage, in the clinic: each team's own record of preparing and serving."
+     "en": "At the reception desk, on stage, in the clinic: each team's own record of preparing and serving.",
+     "tl": "Sa reception desk, sa entablado, sa clinic: ang sariling tala ng bawat team sa paghahanda at paglilingkod."
     },
     "items": [
      {
@@ -53,11 +63,13 @@
       "id": "t-reception",
       "title": {
        "ko": "접수팀 선교 작품집",
-       "en": "Reception Desk"
+       "en": "Reception Desk",
+       "tl": "Reception Desk"
       },
       "by": {
        "ko": "예원의료선교회 접수팀",
-       "en": "Yewon Medical Mission · Reception team"
+       "en": "Yewon Medical Mission · Reception team",
+       "tl": "Yewon Medical Mission · Reception team"
       },
       "layout": "one",
       "images": [
@@ -76,11 +88,13 @@
       "id": "t-praise",
       "title": {
        "ko": "말씀과 기도로 채워진 선교 찬양팀",
-       "en": "The Praise Team"
+       "en": "The Praise Team",
+       "tl": "Ang Praise Team"
       },
       "by": {
        "ko": "예원의료선교회 선교찬양팀",
-       "en": "Yewon Medical Mission · Praise team"
+       "en": "Yewon Medical Mission · Praise team",
+       "tl": "Yewon Medical Mission · Praise team"
       },
       "layout": "two",
       "images": [
@@ -107,11 +121,13 @@
       "id": "t-pediatrics",
       "title": {
        "ko": "2026년 민도로 의료선교 소아과팀",
-       "en": "Pediatrics team"
+       "en": "Pediatrics team",
+       "tl": "Pediatrics team"
       },
       "by": {
        "ko": "예원의료선교회 소아과팀",
-       "en": "Yewon Medical Mission · Pediatrics team"
+       "en": "Yewon Medical Mission · Pediatrics team",
+       "tl": "Yewon Medical Mission · Pediatrics team"
       },
       "layout": "one",
       "images": [
@@ -126,15 +142,18 @@
       "id": "t-manna",
       "title": {
        "ko": "만나팀 영상",
-       "en": "Manna team video"
+       "en": "Manna team video",
+       "tl": "Video ng Manna team"
       },
       "name": {
        "ko": "만나팀",
-       "en": "Manna team"
+       "en": "Manna team",
+       "tl": "Manna team"
       },
       "role": {
        "ko": "예원의료선교회",
-       "en": "Yewon Medical Mission"
+       "en": "Yewon Medical Mission",
+       "tl": "Yewon Medical Mission"
       },
       "src": "videos/manna.mp4",
       "poster": "images/ch2/manna-poster.jpg",
@@ -142,7 +161,8 @@
       "h": 540,
       "text": {
        "ko": "<p>만나팀이 선교 현장을 담은 3분짜리 영상입니다.</p>",
-       "en": "<p>A three-minute video of the mission by the Manna team.</p>"
+       "en": "<p>A three-minute video of the mission by the Manna team.</p>",
+       "tl": "<p>Tatlong-minutong video ng misyon na gawa ng Manna team.</p>"
       }
      }
     ]
@@ -151,19 +171,23 @@
     "id": "ch2-kids",
     "no": {
      "ko": "다음세대",
-     "en": "Next generation"
+     "en": "Next generation",
+     "tl": "Next generation"
     },
     "title": {
      "ko": "가장 작은 가지들",
-     "en": "The Smallest Branches"
+     "en": "The Smallest Branches",
+     "tl": "Ang Pinakamaliliit na Sanga"
     },
     "verse": {
      "ko": "나는 포도나무요 너희는 가지라 (요 15:5)",
-     "en": "I am the vine; you are the branches (John 15:5)"
+     "en": "I am the vine; you are the branches (John 15:5)",
+     "tl": "Ako ang puno ng ubas; kayo ang mga sanga (Juan 15:5)"
     },
     "intro": {
      "ko": "접수팀에서 차트를 들고 환자를 진료실까지 안내한 예원교회 다음 세대 선교사들의 그림입니다.",
-     "en": "Drawings by the youngest missionaries of Yewon Church, who carried charts and guided patients to the clinic rooms."
+     "en": "Drawings by the youngest missionaries of Yewon Church, who carried charts and guided patients to the clinic rooms.",
+     "tl": "Mga guhit ng pinakabatang misyonero ng Yewon Church, na nagdala ng mga chart at umakay sa mga pasyente papunta sa mga clinic room."
     },
     "items": [
      {
@@ -171,28 +195,33 @@
       "id": "k-doyun",
       "title": {
        "ko": "하나님 포도나무 농장",
-       "en": "God's Vineyard"
+       "en": "God's Vineyard",
+       "tl": "Ubasan ng Diyos"
       },
       "name": {
        "ko": "채도윤",
-       "en": "Chae Doyun"
+       "en": "Chae Doyun",
+       "tl": "Chae Doyun"
       },
       "role": {
        "ko": "예원교회 다음 세대 · 접수팀",
-       "en": "Yewon Church next generation · Reception team"
+       "en": "Yewon Church next generation · Reception team",
+       "tl": "Next generation ng Yewon Church · Reception team"
       },
       "images": [
        {
         "src": "ch2/doyun.jpg",
         "alt": {
          "ko": "밀짚모자를 쓴 농부가 물뿌리개로 포도나무에 물을 주는 그림. 농부 옆에 '하나님', 작은 나무에 '나'라고 적혀 있다",
-         "en": "A farmer in a straw hat waters a small vine. The farmer is labeled 'God' and the vine 'me'"
+         "en": "A farmer in a straw hat waters a small vine. The farmer is labeled 'God' and the vine 'me'",
+         "tl": "Isang magsasakang naka-straw hat na dinidilig ang maliit na puno ng ubas. Nakasulat ang 'Diyos' sa magsasaka at 'ako' sa puno"
         }
        }
       ],
       "text": {
        "ko": "<p>요한복음 15장 5절<br>나는 포도나무요 너희는 가지라<br>그가 내 안에, 내가 그 안에 거하면<br>사람이 열매를 많이 맺나니<br>나를 떠나서는 너희가 아무 것도 할 수 없음이라</p>",
-       "en": "<p>John 15:5<br>I am the vine; you are the branches.<br>If you remain in me and I in you,<br>you will bear much fruit;<br>apart from me you can do nothing.</p><p>In the drawing, the farmer is labeled \"God\" and the young vine \"me.\"</p>"
+       "en": "<p>John 15:5<br>I am the vine; you are the branches.<br>If you remain in me and I in you,<br>you will bear much fruit;<br>apart from me you can do nothing.</p><p>In the drawing, the farmer is labeled \"God\" and the young vine \"me.\"</p>",
+       "tl": "<p>Juan 15:5<br>Ako ang puno ng ubas, kayo ang mga sanga.<br>Ang nananatili sa akin at ako sa kanya<br>ay mamumunga nang sagana,<br>sapagkat hindi kayo makagagawa ng anuman kung kayo'y hiwalay sa akin.</p><p>Sa guhit, ang magsasaka ay may nakasulat na \"Diyos\" at ang batang puno ng ubas ay \"ako.\"</p>"
       }
      },
      {
@@ -200,28 +229,33 @@
       "id": "k-rahee",
       "title": {
        "ko": "나는 포도나무요 너희는 가지라",
-       "en": "I Am the Vine, You Are the Branches"
+       "en": "I Am the Vine, You Are the Branches",
+       "tl": "Ako ang Puno ng Ubas, Kayo ang mga Sanga"
       },
       "name": {
        "ko": "문라희",
-       "en": "Moon Rahee"
+       "en": "Moon Rahee",
+       "tl": "Moon Rahee"
       },
       "role": {
        "ko": "예원교회 다음 세대 · 접수팀",
-       "en": "Yewon Church next generation · Reception team"
+       "en": "Yewon Church next generation · Reception team",
+       "tl": "Next generation ng Yewon Church · Reception team"
       },
       "images": [
        {
         "src": "ch2/rahee.jpg",
         "alt": {
          "ko": "하늘색 바탕에 구름 글씨로 'I AM THE VINE, YOU ARE THE BRANCHES'를 쓴 그림. 위에 'YEWON MEDICAL MISSION FESTIVAL 2026 IN MINDORO'라고 적혀 있다",
-         "en": "Cloud letters on a sky-blue background spell 'I AM THE VINE, YOU ARE THE BRANCHES', under the label 'YEWON MEDICAL MISSION FESTIVAL 2026 IN MINDORO'"
+         "en": "Cloud letters on a sky-blue background spell 'I AM THE VINE, YOU ARE THE BRANCHES', under the label 'YEWON MEDICAL MISSION FESTIVAL 2026 IN MINDORO'",
+         "tl": "Mga letrang ulap sa asul na langit na bumubuo ng 'I AM THE VINE, YOU ARE THE BRANCHES', sa ilalim ng 'YEWON MEDICAL MISSION FESTIVAL 2026 IN MINDORO'"
         }
        }
       ],
       "text": {
        "ko": "<p>선교 티셔츠의 그림 글씨를 하늘과 구름으로 다시 그렸습니다.</p>",
-       "en": "<p>The lettering from the mission T-shirt, redrawn as sky and clouds.</p>"
+       "en": "<p>The lettering from the mission T-shirt, redrawn as sky and clouds.</p>",
+       "tl": "<p>Ang sulat sa T-shirt ng misyon, iginuhit muli bilang langit at mga ulap.</p>"
       }
      },
      {
@@ -229,35 +263,41 @@
       "id": "k-eunseo",
       "title": {
        "ko": "가지는 은서",
-       "en": "Eunseo, a Branch"
+       "en": "Eunseo, a Branch",
+       "tl": "Si Eunseo, Isang Sanga"
       },
       "name": {
        "ko": "김은서",
-       "en": "Kim Eunseo"
+       "en": "Kim Eunseo",
+       "tl": "Kim Eunseo"
       },
       "role": {
        "ko": "예원교회 다음 세대 · 접수팀",
-       "en": "Yewon Church next generation · Reception team"
+       "en": "Yewon Church next generation · Reception team",
+       "tl": "Next generation ng Yewon Church · Reception team"
       },
       "images": [
        {
         "src": "ch2/eunseo-1.jpg",
         "alt": {
          "ko": "선교 기간에 한 일과 느낀 점을 번호를 붙여 적은 손글씨 일기와 포도송이 그림",
-         "en": "A handwritten diary listing what she did and felt each day, with grape drawings"
+         "en": "A handwritten diary listing what she did and felt each day, with grape drawings",
+         "tl": "Isang sulat-kamay na diary ng mga ginawa at naramdaman niya bawat araw, may mga guhit na ubas"
         }
        },
        {
         "src": "ch2/eunseo-2.jpg",
         "alt": {
          "ko": "'의료선교 제목: 나는 포도나무요 너희는 가지라' 아래 포도알마다 접수, 내과, 소아과, 치과 같은 팀 이름을 적은 포도송이와 '나 주님 선교사야!'라고 말하는 아이 그림",
-         "en": "A grape cluster with a team name on each grape (reception, internal medicine, pediatrics, dental...) and a girl saying 'I'm the Lord's missionary!'"
+         "en": "A grape cluster with a team name on each grape (reception, internal medicine, pediatrics, dental...) and a girl saying 'I'm the Lord's missionary!'",
+         "tl": "Isang kumpol ng ubas na may pangalan ng team sa bawat ubas (reception, internal medicine, pediatrics, dental...) at batang babaeng nagsasabing 'Misyonero ako ng Panginoon!'"
         }
        }
       ],
       "text": {
        "ko": "<p>1. 첫째 날 새벽에 예배드리고 출발했어요.<br>2. 짐을 챙기고 정리했어요.<br>3. 예배드리고 환자를 데려다 줬어요.<br>4. 성경학교를 하고 예배를 드리려고 버스 타고 예원교회로 갔어요.</p><p>1. 나는 첫째 날에는 새벽에 예배드리는 것을 느꼈어요.<br>2. 정리하는 게 재밌었어요.<br>3. 환자를 데려다 주는 게 뿌듯했어요.<br>4. 성경학교 할 때 기대했어요.</p><p>민도로 친구 ATHENA도 생겼어요!</p>",
-       "en": "<p>1. On the first day we worshiped at dawn and left.<br>2. I packed and tidied up.<br>3. We worshiped and I took patients to the doctors.<br>4. After Bible school we took the bus to Yewon Church for worship.</p><p>1. On the first day I felt the dawn worship.<br>2. Tidying up was fun.<br>3. Taking patients to the doctors made me proud.<br>4. I was excited during Bible school.</p><p>I made a new friend in Mindoro, ATHENA!</p>"
+       "en": "<p>1. On the first day we worshiped at dawn and left.<br>2. I packed and tidied up.<br>3. We worshiped and I took patients to the doctors.<br>4. After Bible school we took the bus to Yewon Church for worship.</p><p>1. On the first day I felt the dawn worship.<br>2. Tidying up was fun.<br>3. Taking patients to the doctors made me proud.<br>4. I was excited during Bible school.</p><p>I made a new friend in Mindoro, ATHENA!</p>",
+       "tl": "<p>1. Sa unang araw, sumamba kami sa madaling-araw at umalis.<br>2. Nag-impake ako at nag-ayos.<br>3. Sumamba kami at inihatid ko ang mga pasyente sa mga doktor.<br>4. Pagkatapos ng Bible school, sumakay kami ng bus papuntang Yewon Church para sumamba.</p><p>1. Sa unang araw, naramdaman ko ang pagsamba sa madaling-araw.<br>2. Masaya ang mag-ayos.<br>3. Ipinagmalaki ko ang paghahatid ng mga pasyente sa mga doktor.<br>4. Sabik ako noong Bible school.</p><p>Nagkaroon ako ng bagong kaibigan sa Mindoro, si ATHENA!</p>"
       }
      },
      {
@@ -265,28 +305,33 @@
       "id": "k-yunsu",
       "title": {
        "ko": "생명의 열매",
-       "en": "A Fruit of Life"
+       "en": "A Fruit of Life",
+       "tl": "Isang Bunga ng Buhay"
       },
       "name": {
        "ko": "김윤수",
-       "en": "Kim Yunsu"
+       "en": "Kim Yunsu",
+       "tl": "Kim Yunsu"
       },
       "role": {
        "ko": "예원교회 다음 세대 · 접수팀",
-       "en": "Yewon Church next generation · Reception team"
+       "en": "Yewon Church next generation · Reception team",
+       "tl": "Next generation ng Yewon Church · Reception team"
       },
       "images": [
        {
         "src": "ch2/yunsu.jpg",
         "alt": {
          "ko": "포도나무로 둘러싸인 민도로 예원교회 그림. 'Puno ng ubas', 'I'm the vine you are the branches. John 15:5', '생명의 열매 A fruits of life'라고 적혀 있다",
-         "en": "Mindoro Yewon Church surrounded by grapevines, labeled 'Puno ng ubas', 'I'm the vine you are the branches. John 15:5' and 'A fruits of life'"
+         "en": "Mindoro Yewon Church surrounded by grapevines, labeled 'Puno ng ubas', 'I'm the vine you are the branches. John 15:5' and 'A fruits of life'",
+         "tl": "Ang Mindoro Yewon Church na napapalibutan ng mga puno ng ubas, may nakasulat na 'Puno ng ubas', 'I'm the vine you are the branches. John 15:5' at 'A fruits of life'"
         }
        }
       ],
       "text": {
        "ko": "<p>포도나무가 둘러싼 민도로 예원교회. 아래에는 손가락이 '천국'을 가리키며 묻습니다. \"천국을 선택하시겠습니까??\"</p>",
-       "en": "<p>Mindoro Yewon Church wrapped in grapevines. Below, a finger points to \"heaven\" and asks: \"Will you choose heaven??\"</p>"
+       "en": "<p>Mindoro Yewon Church wrapped in grapevines. Below, a finger points to \"heaven\" and asks: \"Will you choose heaven??\"</p>",
+       "tl": "<p>Ang Mindoro Yewon Church na binalot ng mga puno ng ubas. Sa ibaba, may daliring nakaturo sa \"langit\" at nagtatanong: \"Pipiliin mo ba ang langit??\"</p>"
       }
      }
     ]
@@ -295,19 +340,23 @@
     "id": "ch2-people",
     "no": {
      "ko": "개인",
-     "en": "Personal"
+     "en": "Personal",
+     "tl": "Personal"
     },
     "title": {
      "ko": "가지마다 맺힌 기록",
-     "en": "Records from Each Branch"
+     "en": "Records from Each Branch",
+     "tl": "Mga Tala mula sa Bawat Sanga"
     },
     "verse": {
      "ko": "내가 너희를 택하여 세웠노라 (요 15:16)",
-     "en": "I chose you and appointed you (John 15:16)"
+     "en": "I chose you and appointed you (John 15:16)",
+     "tl": "Kayo'y aking pinili at hinirang (Juan 15:16)"
     },
     "intro": {
      "ko": "통역으로, 검진으로, 진료로 섬긴 한 사람 한 사람의 고백입니다.",
-     "en": "Personal testimonies from those who served as interpreters, at the school check-ups, and in the clinic."
+     "en": "Personal testimonies from those who served as interpreters, at the school check-ups, and in the clinic.",
+     "tl": "Mga personal na patotoo ng mga naglingkod bilang interpreter, sa check-up ng mga estudyante, at sa clinic."
     },
     "items": [
      {
@@ -315,15 +364,18 @@
       "id": "p-munjinseo",
       "title": {
        "ko": "최고의 순간들",
-       "en": "The Best Moments"
+       "en": "The Best Moments",
+       "tl": "Ang Pinakamagagandang Sandali"
       },
       "name": {
        "ko": "문진서",
-       "en": "Moon Jinseo"
+       "en": "Moon Jinseo",
+       "tl": "Moon Jinseo"
       },
       "role": {
        "ko": "예원교회 · 통역",
-       "en": "Yewon Church · Interpreter"
+       "en": "Yewon Church · Interpreter",
+       "tl": "Yewon Church · Interpreter"
       },
       "src": "videos/munjinseo.mp4",
       "poster": "images/ch2/munjinseo-poster.jpg",
@@ -331,7 +383,8 @@
       "h": 720,
       "text": {
        "ko": "<p>\"요한복음 15:5 나는 포도나무요 너희는 가지라\" 말씀 붙잡고 간 민도로 의료선교 🍇❤</p><p>하나님의 은혜로 예수 그리스도를 믿고 구원받았음에 감사, 선교를 위해 세워진 예원교회에서 통역으로 선교에 동참하게 하심에 감사, 의료선교회와 후속선교까지 인도받음에 참 감사드립니다!</p><p>의료선교 중 학교영접부터 진료영접, 일일성경학교, 포도나무교육관 설립식, 망얀교회 예배, 세례식, 찬양집회, 그리고 선교의 꽃인 포럼까지. 예원교회와 민도로·라구나 예원교회 동역자들과 함께하는 최고의 순간들을, 다는 아니지만 짧고 재밌게 담아봤습니다 🫶🏻</p>",
-       "en": "<p>A mission to Mindoro, holding on to John 15:5: \"I am the vine; you are the branches.\" 🍇❤</p><p>I am thankful that by God's grace I believe in Jesus Christ and am saved, that I could join the mission as an interpreter at Yewon Church, which was built for mission, and that I was led to the medical mission and the follow-up mission.</p><p>From welcoming students at the school and patients at the clinic, to the one-day Bible class, the opening of the Vine Education Center, worship at the Mangyan church, the baptism, the praise festival, and the forum, the flower of the mission: here are some of the best moments with our partners at Yewon Church and Mindoro and Laguna Yewon Church, short and fun. 🫶🏻</p>"
+       "en": "<p>A mission to Mindoro, holding on to John 15:5: \"I am the vine; you are the branches.\" 🍇❤</p><p>I am thankful that by God's grace I believe in Jesus Christ and am saved, that I could join the mission as an interpreter at Yewon Church, which was built for mission, and that I was led to the medical mission and the follow-up mission.</p><p>From welcoming students at the school and patients at the clinic, to the one-day Bible class, the opening of the Vine Education Center, worship at the Mangyan church, the baptism, the praise festival, and the forum, the flower of the mission: here are some of the best moments with our partners at Yewon Church and Mindoro and Laguna Yewon Church, short and fun. 🫶🏻</p>",
+       "tl": "<p>Isang misyon sa Mindoro, hawak ang Juan 15:5: \"Ako ang puno ng ubas; kayo ang mga sanga.\" 🍇❤</p><p>Nagpapasalamat ako na sa biyaya ng Diyos ay sumasampalataya ako kay Jesu-Cristo at ligtas, na nakasama ako sa misyon bilang interpreter sa Yewon Church na itinayo para sa misyon, at na naakay ako sa medical mission at sa follow-up mission.</p><p>Mula sa pagsalubong sa mga estudyante sa paaralan at sa mga pasyente sa clinic, sa one-day Bible class, sa pagbubukas ng Vine Education Center, sa pagsamba sa Mangyan church, sa bautismo, sa praise festival, hanggang sa forum na siyang bulaklak ng misyon: narito ang ilan sa pinakamagagandang sandali kasama ang aming mga katuwang sa Yewon Church at Mindoro at Laguna Yewon Church, maikli at masaya. 🫶🏻</p>"
       }
      },
      {
@@ -340,13 +393,16 @@
       "src": "manuscript/essays/lee-jeongeun.json",
       "name": {
        "ko": "이정은 집사",
-       "en": "Deaconess Lee Jeongeun"
+       "en": "Deaconess Lee Jeongeun",
+       "tl": "Deaconess Lee Jeongeun"
       },
       "role": {
        "ko": "학생검진팀장",
-       "en": "Leader, student check-up team"
+       "en": "Leader, student check-up team",
+       "tl": "Lider, student check-up team"
       },
-      "titleEn": "Student Check-ups in God's Big Picture"
+      "titleEn": "Student Check-ups in God's Big Picture",
+      "titleTl": "Ang Student Check-up sa Malaking Plano ng Diyos"
      },
      {
       "k": "essay",
@@ -354,15 +410,18 @@
       "src": "manuscript/essays/yoon-seongwon.json",
       "name": {
        "ko": "윤성원",
-       "en": "Yoon Seongwon"
+       "en": "Yoon Seongwon",
+       "tl": "Yoon Seongwon"
       },
       "role": {
        "ko": "소아과팀",
-       "en": "Pediatrics team"
+       "en": "Pediatrics team",
+       "tl": "Pediatrics team"
       },
       "title": {
        "ko": "첫 선교",
-       "en": "My First Mission"
+       "en": "My First Mission",
+       "tl": "Ang Una Kong Misyon"
       }
      }
     ]

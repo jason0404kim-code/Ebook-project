@@ -1,0 +1,25 @@
+{
+ "parts": {
+  "1": { "no": "Bahagi 1", "title": "Ang Bunga ng Buhay", "verse": "Manatili kayo sa akin (Juan 15:4)",
+   "intro": "Hindi mabubuhay ang sanga nang mag-isa. Dumadaloy lamang ang dagta kapag nananatili ito sa puno ng ubas. Tinitipon ng Bahagi 1 ang mga kuwento ng unang pagkakilala kay Jesus, ng pagpapabautismo, at ng sabay na pagbukas ng pinto ng simbahan kasama ang pamilya. Mga sandali kung kailan idinudugtong sa puno ng ubas ang mga bagong sanga." },
+  "2": { "no": "Bahagi 2", "title": "Ang Bunga ng Pagiging Alagad", "verse": "Sa gayon ay mapapatunayan ninyong kayo'y mga alagad ko (Juan 15:8)",
+   "intro": "Ang registration desk, ang pharmacy, ang dental team, ang physical therapy, ang mga kalye at eskinita, ang Bible school na puno ng mga bata. Tinitipon ng Bahagi 2 ang mga kuwento ng paglilingkod saan man inilagay ang bawat isa: pagharap sa takot at kahinaan, at pagkatuto sa sariling katawan na “kung hiwalay kayo sa akin ay wala kayong magagawa.”" },
+  "3": { "no": "Bahagi 3", "title": "Ang Bunga ng Misyon", "verse": "Kayo'y aking pinili at hinirang (Juan 15:16)",
+   "intro": "Tinawag tayo ni Jesus na mga kaibigan, hindi mga alipin, at isinugo upang humayo at mamunga. Tinitipon ng Bahagi 3 ang mga kuwento ng papuri at pagsamba, ng komunidad na sama-samang naglingkod, at ng tawag na nagpapatuloy pagkatapos ng misyon. Ang huling akda ay patotoo ng isang dalagang nawalan ng ama sa panahon ng misyon." }
+ },
+ "titles": {
+  "w02": "Higit pa sa Pagkabasa",
+  "w07": "Gamot na Nagpapagaling sa Katawan",
+  "w08": "Iisang Direksyon",
+  "w16": "Mga Ubas sa Mukha ng mga Bata",
+  "w24": "Ang Bunga ng Mabubuting Gawa",
+  "w25": "Tulad ng Punong Ubas na Patuloy na Namumunga",
+  "w26": "Kapag Nagbigay Tayo ng Kahit Maliit"
+ },
+ "roles": [
+  ["Mindoro Next Generation", "Mindoro Next Generation"],
+  ["Middle school student", "Estudyante sa high school (junior)"],
+  ["High school student", "Estudyante sa high school"],
+  ["College student", "Estudyante sa kolehiyo"]
+ ]
+}

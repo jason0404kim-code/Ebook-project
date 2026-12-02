@@ -21,24 +21,31 @@
       book: 'The Fruit on the Branches', sub: '2026 Mindoro Medical Mission · Works of the Next Generation',
       end: '2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church',
       trTl: 'Translated from Tagalog', transcribed: 'Transcribed from handwriting', design: 'Design',
-      trKo: 'Translated from Korean', koOnly: 'This team record is in Korean. Tap the page to enlarge.', essayKo: 'Written in Korean', pending: 'This work is coming soon.' },
-    tl: { origEn: 'Orihinal na nakasulat sa Ingles (walang bersyong Tagalog)', transcribed: 'Kinopya mula sa sulat-kamay', cont: 'karugtong',
-      trKo: 'Isinalin sa Ingles mula sa Koreano', koOnly: 'Nasa wikang Koreano ang talang ito. Pindutin ang pahina para lumaki.', essayKo: 'Nakasulat sa wikang Koreano', pending: 'Malapit nang idagdag ang gawang ito.' }
+      trKo: 'Translated from Korean', koOnly: 'Tap the page to read this team record in English.', essayKo: 'Translated from Korean', pending: 'This work is coming soon.',
+      msg: 'Message', verseRef: 'John 15:5', transTitle: 'English translation' },
+    tl: { back: '‹ Tungkol', one: '1 pahina', two: '2 pahina', prev: '‹ Bumalik', next: 'Susunod ›', close: 'Isara ✕',
+      hint: 'Pindutin ang pahina para lumaki · i-swipe para lumipat', cover: 'Pabalat', contents: 'Nilalaman', cont: 'karugtong',
+      book: 'Ang Bunga sa mga Sanga', sub: '2026 Mindoro Medical Mission · Mga Gawa ng Next Generation',
+      end: '2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church',
+      trEn: 'Isinalin mula sa Ingles', trTl: '', transcribed: 'Kinopya mula sa sulat-kamay', design: 'Disenyo',
+      trKo: 'Isinalin mula sa Koreano', koOnly: 'Pindutin ang pahina para mabasa ang talang ito sa Tagalog.', essayKo: 'Isinalin mula sa Koreano', pending: 'Malapit nang idagdag ang gawang ito.',
+      msg: 'Mensahe', verseRef: 'Juan 15:5', transTitle: 'Salin sa Tagalog' }
   };
   var lang = 'ko';
   function ui(k) {
-    if (lang === 'tl' && UI.tl[k]) return UI.tl[k];
+    if (lang === 'tl' && k in UI.tl) return UI.tl[k];
     return UI[lang === 'ko' ? 'ko' : 'en'][k] || '';
   }
-  function tx(o) { if (!o) return ''; return lang === 'ko' ? o.ko : (o.en || o.ko); }
+  function tx(o) { if (!o) return ''; if (lang === 'ko') return o.ko; if (lang === 'tl') return o.tl || o.en || o.ko; return o.en || o.ko; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   var VERSE_KO = '나는 포도나무요 너희는 가지라.<br>그가 내 안에, 내가 그 안에 거하면<br>사람이 열매를 많이 맺나니<br>나를 떠나서는 너희가 아무 것도 할 수 없음이라.';
   var VERSE_EN = 'I am the vine; you are the branches.<br>If you remain in me and I in you,<br>you will bear much fruit;<br>apart from me you can do nothing.';
+  var VERSE_TL = 'Ako ang puno ng ubas, kayo ang mga sanga.<br>Ang nananatili sa akin at ako sa kanya<br>ay mamumunga nang sagana,<br>sapagkat hindi kayo makagagawa ng anuman<br>kung kayo\'y hiwalay sa akin.';
 
   /* ---------- 작품 쪽의 조각들 ---------- */
   function workParts(p, artH) {
-    var imgs = lang === 'ko' ? p.img.ko : p.img.orig;
+    var imgs = lang === 'ko' ? p.img.ko : (lang === 'tl' && p.img.tl) || p.img.orig;
     var text, note = '';
     if (lang === 'ko') text = p.text.ko;
     else if (lang === 'en') {
@@ -46,8 +53,8 @@
       if (p.orig === 'tl') note = ui('trTl') + (p.transcribed ? ' · ' + UI.en.transcribed : '');
       if (p.orig === 'ko') note = ui('trKo');
     } else {
-      text = p.text.orig;
-      if (p.orig === 'en') note = ui('origEn'); else if (p.orig === 'ko') note = ui('trKo'); else if (p.transcribed) note = ui('transcribed');
+      text = p.text.tl || p.text.orig;
+      if (p.orig === 'en') note = ui('trEn'); else if (p.orig === 'ko') note = ui('trKo'); else if (p.transcribed) note = ui('transcribed');
     }
     var n = imgs.length;
     var land = n === 2 && imgs.every(function (im) { return im.w > im.h; });
@@ -100,7 +107,7 @@
         return '<div class="page pg-cover"><img src="images/cover-' + (root.dataset.design || 'a') + '.jpg" alt="표지: I am the vine, you are the branches. 나는 포도나무요, 너희는 가지라 (요15장 5절). 2026.9.24-28 예원 민도로 의료선교" draggable="false"></div>';
       case 'title':
         return '<div class="page title"><div class="title-mark" aria-hidden="true"></div><p class="kicker">' + esc(ui('sub')) + '</p><h1>' + esc(ui('book')) + '</h1>' +
-          '<blockquote><p>' + (lang === 'ko' ? VERSE_KO : VERSE_EN) + '</p><cite>' + (lang === 'ko' ? '요한복음 15장 5절' : 'John 15:5') + '</cite></blockquote>' +
+          '<blockquote><p>' + (lang === 'ko' ? VERSE_KO : lang === 'tl' ? VERSE_TL : VERSE_EN) + '</p><cite>' + (lang === 'ko' ? '요한복음 15장 5절' : ui('verseRef')) + '</cite></blockquote>' +
           '<p class="title-foot">' + esc(ui('end')) + '</p>' + folio + '</div>';
       case 'mission':
         var m = p.data;
@@ -116,7 +123,7 @@
         return '<div class="page messages"><div class="fitbox"><p class="kicker">' + esc(tx(g.kicker)) + '</p><h2>' + esc(tx(g.title)) + '</h2><p class="lead">' + esc(tx(g.lead)) + '</p>' +
           '<ol class="msgs">' + g.items.map(function (it) {
             return '<li class="msg msg-' + it.no + '"><span class="msg-no" aria-hidden="true"><i></i></span><div><p class="msg-title"><span>' +
-              (lang === 'ko' ? it.no + '강' : 'Message ' + it.no) + '</span>' + esc(tx(it.title)) + '</p><p class="msg-verse">“' + esc(tx(it.verse)) + '” <span>' + esc(tx(it.ref)) + '</span></p><p class="msg-key">' + esc(tx(it.key)) + '</p></div></li>';
+              (lang === 'ko' ? it.no + '강' : ui('msg') + ' ' + it.no) + '</span>' + esc(tx(it.title)) + '</p><p class="msg-verse">“' + esc(tx(it.verse)) + '” <span>' + esc(tx(it.ref)) + '</span></p><p class="msg-key">' + esc(tx(it.key)) + '</p></div></li>';
           }).join('') + '</ol></div>' + folio + '</div>';
       case 'toc':
         return '<div class="page toc">' + tocHtml(p.n) + folio + '</div>';
@@ -137,6 +144,8 @@
         if (item.part === 'text') return '<div class="page essay text-only" style="' + est + '"><p class="kicker">' + esc(tx(p.title)) + ' · ' + esc(ui('cont')) + '</p><div class="work-text">' + item.html + '</div>' + folio + '</div>';
         return '<div class="page essay first" style="' + est + '"><header class="work-head"><h3>' + esc(tx(p.title)) + '</h3><p class="byline"><b>' + esc(tx(p.name)) + '</b>' + esc(tx(p.role)) + '</p>' +
           '<p class="lang-note"' + (lang === 'ko' ? ' style="visibility:hidden"' : '') + '>' + esc(ui('essayKo') || '·') + '</p></header><div class="work-text">' + (item.html || '') + '</div>' + folio + '</div>';
+      case 'doctrans':
+        return '<div class="page essay first doc-trans"><header class="work-head"><h3>' + esc(tx(p.title)) + '</h3><p class="byline"><b>' + esc(tx(p.by)) + '</b></p><p class="lang-note">' + esc(ui('transTitle')) + '</p></header><div class="work-text">' + tx(p.trans) + '</div></div>';
       case 'video':
         return '<div class="page video-pg"><header class="work-head"><h3>' + esc(tx(p.title)) + '</h3><p class="byline"><b>' + esc(tx(p.name)) + '</b>' + esc(tx(p.role)) + '</p></header>' +
           '<div class="video-box' + (p.w > p.h ? ' wide' : '') + '"><video src="' + esc(p.src) + '" poster="' + esc(p.poster) + '" controls playsinline preload="none" width="' + p.w + '" height="' + p.h + '"></video></div>' +
@@ -147,6 +156,7 @@
         return '<div class="page end"><div class="end-mark" aria-hidden="true"></div><p class="end-verse">' + pick(e.verse) + '</p><p class="end-ref">' + esc(pick(e.ref)) + '</p>' +
           '<p class="end-glory">' + esc(pick(e.glory)) + '</p><p class="end-credit">' + esc(tx(e.credit)) + '</p></div>';
       case 'work':
+        if (item.part === 'fill') return '<div class="page fill"><div class="fill-mark" aria-hidden="true"></div>' + folio + '</div>';
         var w = workParts(p, item.part === 'text' ? 0 : (item.art || 260));
         var style = (item.fs ? 'font-size:' + item.fs + 'px;' : '') + (item.art ? '--art:' + item.art + 'px;' : '');
         if (item.part === 'first') return '<div class="page work first" style="' + style + '">' + w.head + w.art + '<div class="work-text">' + item.html + '</div>' + folio + '</div>';
@@ -242,9 +252,30 @@
 
   // 긴 글: 13px 글자로 쪽을 채워 가며 나눕니다. (언어와 상관없이 한국어 원문이라 쪽이 같습니다)
   var ESSAY_FS = 13;
-  function paginateEssay(p) {
-    var U = units(p.html), out = [], cur = [], first = true;
-    function make(list) { return { p: p, part: first ? 'first' : 'text', fs: ESSAY_FS, html: joinUnits(list) }; }
+  // 세 언어 중 가장 쪽이 많은 언어에 맞춰, 쪽이 모자라는 언어는 글자를 키우고 그래도 모자라면 빈 장식 쪽을 붙입니다.
+  var essayCache = {};
+  function paginateEssayEq(p) {
+    var key = (root.dataset.design || 'a') + '|' + p.id;
+    var counts = essayCache[key];
+    if (!counts) {
+      counts = {};
+      ['ko', 'en', 'tl'].forEach(function (l) { counts[l] = withLang(l, function () { return paginateEssay(p, ESSAY_FS).length; }); });
+      essayCache[key] = counts;
+    }
+    var N = Math.max(counts.ko, counts.en, counts.tl);
+    var out = paginateEssay(p, ESSAY_FS);
+    for (var f = ESSAY_FS + 0.5; out.length < N && f <= 16; f += 0.5) {
+      var t = paginateEssay(p, f);
+      if (t.length > N) break;
+      out = t;
+    }
+    while (out.length < N) out.push({ p: { k: 'work', id: p.id + '-fill' + out.length }, part: 'fill' });
+    return out;
+  }
+  function paginateEssay(p, FS) {
+    FS = FS || ESSAY_FS;
+    var U = units(tx(p.html)), out = [], cur = [], first = true;
+    function make(list) { return { p: p, part: first ? 'first' : 'text', fs: FS, html: joinUnits(list) }; }
     function fits(list) { meas.innerHTML = itemHtml(make(list), 1); return !over(meas.firstChild); }
     U.forEach(function (u) {
       cur.push(u);
@@ -321,7 +352,7 @@
       if (!e) return;
       var p = e.p;
       if (e.fill) { V.push({ p: p, part: 'fill' }); return; }
-      if (p.k === 'essay') { V = V.concat(paginateEssay(p)); return; }
+      if (p.k === 'essay') { V = V.concat(paginateEssayEq(p)); return; }
       if (p.k !== 'work') { V.push({ p: p }); return; }
       ORDER.push(p);
       if (plan[p.id]) V = V.concat(splitWork(p));
@@ -431,7 +462,9 @@
   function openZoom(i) {
     var it = V[i];
     zin.innerHTML = it.p.k === 'work' ? itemHtml({ p: it.p, part: 'full' }, 0)
-      : it.p.k === 'essay' ? itemHtml({ p: it.p, part: 'first', fs: 17, html: it.p.html }, 0) : itemHtml(it, 0);
+      : it.p.k === 'essay' ? itemHtml({ p: it.p, part: 'first', fs: 17, html: tx(it.p.html) }, 0)
+      : it.p.k === 'doc' && lang !== 'ko' && it.p.trans ? itemHtml(it, 0) + itemHtml({ p: { k: 'doctrans', title: it.p.title, by: it.p.by, trans: it.p.trans } }, 0)
+      : itemHtml(it, 0);
     zoom.hidden = false;
     zoom.scrollTop = 0;
     $('#zoom-close').focus();
@@ -518,6 +551,7 @@
     root.lang = l === 'ko' ? 'ko' : (l === 'tl' ? 'tl' : 'en');
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
     document.querySelectorAll('[data-ui]').forEach(function (el) { el.textContent = ui(el.dataset.ui); });
+    document.querySelectorAll('[data-design-btn]').forEach(function (b) { b.textContent = ui('design') + ' ' + b.dataset.designBtn.toUpperCase(); });
     save('book-lang', l);
     rebuild(keepId || currentId());
   }
@@ -567,7 +601,8 @@
       withLang(l, function () {
         SRC.forEach(function (p) {
           if (p.k === 'work') { var w = workParts(p, 0); html += '<div class="page work">' + w.head + '<div class="work-text">' + w.text + '</div><p class="kicker">' + esc(tx(p.title)) + ' · ' + esc(ui('cont')) + '</p></div>'; }
-          else if (p.k === 'essay') html += itemHtml({ p: p, part: 'first', html: p.html }, 1);
+          else if (p.k === 'essay') html += itemHtml({ p: p, part: 'first', html: tx(p.html) }, 1);
+          else if (p.k === 'doc' && p.trans) html += itemHtml({ p: { k: 'doctrans', title: p.title, by: p.by, trans: p.trans } }, 1);
           else if (p.k !== 'cover') html += itemHtml({ p: p }, 1);
         });
       });
@@ -593,7 +628,7 @@
   var relayTimer;
   function relayLater() {
     clearTimeout(relayTimer);
-    relayTimer = setTimeout(function () { if (busy) { relayLater(); return; } vCache = {}; planCache = {}; fullCache = {}; rebuild(currentId()); }, 120);
+    relayTimer = setTimeout(function () { if (busy) { relayLater(); return; } vCache = {}; planCache = {}; fullCache = {}; essayCache = {}; rebuild(currentId()); }, 120);
   }
   if (document.fonts) {
     if (document.fonts.ready) document.fonts.ready.then(relayLater);

@@ -128,6 +128,14 @@ const ROLE_EN = [
   ['대학생', 'College student'],
 ];
 const roleEn = (s) => ROLE_EN.reduce((a, [k, v]) => a.split(k).join(v), s);
+// 타갈로그어: manuscript/tl/ (작품 번역 works-*.json, 부 머리말·제목 book.json)
+const tlBook = JSON.parse(read('manuscript/tl/book.json'));
+const roleTl = (s) => tlBook.roles.reduce((a, [k, v]) => a.split(k).join(v), roleEn(s));
+const tlWorks = {};
+for (let k = 1; existsSync(join(root, `manuscript/tl/works-${k}.json`)); k++) Object.assign(tlWorks, JSON.parse(read(`manuscript/tl/works-${k}.json`)));
+// 팀 문서(그림) 번역: 크게 보기에서 보여 줍니다.
+const docBlocks = (bl) => bl.map((b) => b.h ? `<h4>${esc(b.h)}</h4>` : `<p>${esc(b.p)}</p>`).join('');
+const teamDocs = { en: JSON.parse(read('manuscript/docs/team-docs.en.json')), tl: JSON.parse(read('manuscript/docs/team-docs.tl.json')) };
 
 // ---------- 읽기 ----------
 const ko = chapters(read('manuscript/draft-v1.md'));
@@ -153,7 +161,7 @@ const book2 = JSON.parse(read('manuscript/chapters.json'));
 const chPage = (c) => ({ k: 'chapter', id: c.id, no: c.no, title: c.title, sub: c.sub });
 pages.push(chPage(book2.ch1));
 const jumps = [
-  { id: 'mission', label: { ko: '선교 이야기', en: 'The Mission' } },
+  { id: 'mission', label: { ko: '선교 이야기', en: 'The Mission', tl: 'Ang Misyon' } },
   { id: book2.ch1.id, label: book2.ch1.no },
 ];
 let workNo = 0;
@@ -166,14 +174,15 @@ ko.forEach((ch, ci) => {
     const kp = splitPart(ch.lines), ep = splitPart(ech.lines);
     const emName = ech.title.replace(/^Part \d\.\s*/, '');
     const id = `part-${n}`;
+    const tp = tlBook.parts[n];
     pages.push({
       k: 'part', id, n: +n,
-      no: { ko: `${n}부`, en: `Part ${n}` },
-      title: { ko: part[2], en: emName },
-      verse: { ko: kp.verse, en: ep.verse },
-      html: { ko: blocks(kp.intro), en: blocks(ep.intro) },
+      no: { ko: `${n}부`, en: `Part ${n}`, tl: tp.no },
+      title: { ko: part[2], en: emName, tl: tp.title },
+      verse: { ko: kp.verse, en: ep.verse, tl: tp.verse },
+      html: { ko: blocks(kp.intro), en: blocks(ep.intro), tl: `<p>${esc(tp.intro)}</p>` },
     });
-    jumps.push({ id, label: { ko: `${n}부`, en: `Part ${n}` } });
+    jumps.push({ id, label: { ko: `${n}부`, en: `Part ${n}`, tl: tp.no } });
     for (const wk of kp.works) {
       workNo++;
       const wid = `w${String(workNo).padStart(2, '0')}`;
@@ -198,11 +207,13 @@ ko.forEach((ch, ci) => {
       const isPoem = wid === 'w08';
       const fmt = isPoem ? poem : paras;
       const role = bm ? bm[2] : '';
+      const tw = tlWorks[wid];
+      if (o.lang !== 'tl' && !tw) throw new Error(`${wid} 타갈로그어 번역이 없습니다`);
       const page = {
         k: 'work', id: wid, part: +n,
-        title: { ko: wk.title, en: worksEn[wid].title },
-        name: { ko: bm ? bm[1] : '', en: worksEn[wid].name },
-        role: { ko: role, en: roleEn(role) },
+        title: { ko: wk.title, en: worksEn[wid].title, tl: tw ? tw.title : tlBook.titles[wid] },
+        name: { ko: bm ? bm[1] : '', en: worksEn[wid].name, tl: worksEn[wid].name },
+        role: { ko: role, en: roleEn(role), tl: roleTl(role) },
         img: { ko: imgsKo, orig: imgsOrig },
         orig: o.lang,
         transcribed: !!o.transcribed,
@@ -210,6 +221,7 @@ ko.forEach((ch, ci) => {
           ko: blocks(L),
           orig: fmt(o.paras),
           en: o.lang === 'en' ? fmt(o.paras) : fmt(o.en || []),
+          tl: o.lang === 'tl' ? fmt(o.paras) : fmt(tw.paras),
         },
       };
       pages.push(page);
@@ -225,7 +237,7 @@ for (const sec of c2.sections) {
   pages.push({
     k: 'part', id: sec.id, n: sec.id,
     no: sec.no, title: sec.title, verse: sec.verse,
-    html: { ko: `<p>${esc(sec.intro.ko)}</p>`, en: `<p>${esc(sec.intro.en)}</p>` },
+    html: { ko: `<p>${esc(sec.intro.ko)}</p>`, en: `<p>${esc(sec.intro.en)}</p>`, tl: `<p>${esc(sec.intro.tl)}</p>` },
   });
   for (const it of sec.items) {
     if (it.k === 'doc') {
@@ -235,6 +247,7 @@ for (const sec of c2.sections) {
         pages.push({
           k: 'doc', id: i === 0 ? it.id : `${it.id}-${i + 1}`, group: it.id, n: i + 1, total,
           title: it.title, by: it.by, layout: it.layout,
+          trans: { en: docBlocks(teamDocs.en[it.id]), tl: docBlocks(teamDocs.tl[it.id]) },
           imgs: it.images.slice(i * per, i * per + per).map((f) => img('images/ch2/' + f, '')),
         });
       }
@@ -244,7 +257,8 @@ for (const sec of c2.sections) {
       pages.push({ k: 'video', id: it.id, title: it.title, name: it.name, role: it.role, src: it.src, poster: it.poster, w: it.w, h: it.h, text: it.text });
     } else if (it.k === 'essay') {
       // 긴 글: 문단·소제목·인용·사진을 차례대로. 쪽 나누기는 읽기 화면이 합니다.
-      const e = JSON.parse(read(it.src));
+      const essayHtml = (src) => {
+      const e = JSON.parse(read(src));
       const CW = 352, GAP = 6;
       const html = [];
       let row = [];
@@ -262,16 +276,19 @@ for (const sec of c2.sections) {
         else html.push(`<p>${esc(bl.p)}</p>`);
       }
       flushRow();
-      const title = it.title || { ko: e.title, en: it.titleEn };
-      pages.push({ k: 'essay', id: it.id, title, name: it.name, role: it.role, html: html.join('') });
+      return { title: e.title, html: html.join('') };
+      };
+      const ek = essayHtml(it.src), ee = essayHtml(it.src.replace(/\.json$/, '.en.json')), et = essayHtml(it.src.replace(/\.json$/, '.tl.json'));
+      const title = it.title || { ko: ek.title, en: it.titleEn, tl: it.titleTl };
+      pages.push({ k: 'essay', id: it.id, title, name: it.name, role: it.role, html: { ko: ek.html, en: ee.html, tl: et.html } });
     } else if (it.k === 'work') {
-      const ims = it.images.map((im) => ({ ko: img('images/' + im.src, im.alt.ko), en: img('images/' + im.src, im.alt.en) }));
+      const ims = it.images.map((im) => ({ ko: img('images/' + im.src, im.alt.ko), en: img('images/' + im.src, im.alt.en), tl: img('images/' + im.src, im.alt.tl || im.alt.en) }));
       pages.push({
         k: 'work', id: it.id, part: sec.id,
         title: it.title, name: it.name, role: it.role,
-        img: { ko: ims.map((x) => x.ko), orig: ims.map((x) => x.en) },
+        img: { ko: ims.map((x) => x.ko), orig: ims.map((x) => x.en), tl: ims.map((x) => x.tl) },
         orig: 'ko', transcribed: false,
-        text: { ko: it.text.ko, en: it.text.en, orig: it.text.en },
+        text: { ko: it.text.ko, en: it.text.en, orig: it.text.en, tl: it.text.tl },
       });
     }
   }
