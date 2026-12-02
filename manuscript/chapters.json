@@ -1,0 +1,66 @@
+{
+ "ch1": {
+  "id": "ch-1",
+  "no": { "ko": "1장", "en": "Chapter 1" },
+  "title": { "ko": "민도로·라구나 예원교회", "en": "Mindoro & Laguna Yewon Church" },
+  "sub": { "ko": "현지 다음 세대 스물여덟 명이 그리고 쓴 이야기", "en": "Drawings and words of twenty-eight young people in the Philippines" }
+ },
+ "ch2": {
+  "id": "ch-2",
+  "no": { "ko": "2장", "en": "Chapter 2" },
+  "title": { "ko": "예원교회 의료선교국", "en": "Yewon Church Medical Mission" },
+  "sub": { "ko": "한국에서 함께 간 팀과 다음 세대의 기록", "en": "Records of the teams and children who went from Korea" },
+  "sections": [
+   {
+    "id": "ch2-teams",
+    "no": { "ko": "팀", "en": "Teams" },
+    "title": { "ko": "한 줄기로 섬긴 팀", "en": "Teams on One Vine" },
+    "verse": { "ko": "너희는 서로 사랑하라 (요 15:12)", "en": "Love one another (John 15:12)" },
+    "intro": { "ko": "접수대에서, 무대 위에서, 진료실에서. 각 팀이 선교를 준비하고 섬긴 과정을 직접 엮은 기록입니다.", "en": "At the reception desk, on stage, in the clinic: each team's own record of preparing and serving." },
+    "items": [
+     { "k": "doc", "id": "t-reception", "title": { "ko": "접수팀 선교 작품집", "en": "Reception Desk" }, "by": { "ko": "예원의료선교회 접수팀", "en": "Yewon Medical Mission · Reception team" }, "layout": "one",
+       "images": ["reception-1.jpg", "reception-2.jpg", "reception-3.jpg", "reception-4.jpg", "reception-5.jpg", "reception-6.jpg", "reception-7.jpg", "reception-8.jpg"] },
+     { "k": "doc", "id": "t-praise", "title": { "ko": "말씀과 기도로 채워진 선교 찬양팀", "en": "The Praise Team" }, "by": { "ko": "예원의료선교회 선교찬양팀", "en": "Yewon Medical Mission · Praise team" }, "layout": "two",
+       "images": ["praise-01.jpg", "praise-02.jpg", "praise-03.jpg", "praise-04.jpg", "praise-05.jpg", "praise-06.jpg", "praise-07.jpg", "praise-08.jpg", "praise-09.jpg", "praise-10.jpg", "praise-11.jpg", "praise-12.jpg", "praise-13.jpg", "praise-14.jpg", "praise-15.jpg", "praise-16.jpg"] },
+     { "k": "pending", "id": "t-pediatrics", "title": { "ko": "소아과팀", "en": "Pediatrics team" }, "by": { "ko": "예원의료선교회 소아과팀", "en": "Yewon Medical Mission · Pediatrics team" }, "file": "소아과팀.pdf (35MB)" },
+     { "k": "pending", "id": "t-manna", "title": { "ko": "만나팀 영상", "en": "Manna team video" }, "by": { "ko": "예원의료선교회 만나팀", "en": "Yewon Medical Mission · Manna team" }, "file": "만나팀.mp4 (42MB)" }
+    ]
+   },
+   {
+    "id": "ch2-kids",
+    "no": { "ko": "다음세대", "en": "Next generation" },
+    "title": { "ko": "가장 작은 가지들", "en": "The Smallest Branches" },
+    "verse": { "ko": "나는 포도나무요 너희는 가지라 (요 15:5)", "en": "I am the vine; you are the branches (John 15:5)" },
+    "intro": { "ko": "접수팀에서 차트를 들고 환자를 진료실까지 안내한 예원교회 다음 세대 선교사들의 그림입니다.", "en": "Drawings by the youngest missionaries of Yewon Church, who carried charts and guided patients to the clinic rooms." },
+    "items": [
+     { "k": "work", "id": "k-doyun", "title": { "ko": "하나님 포도나무 농장", "en": "God's Vineyard" }, "name": { "ko": "채도윤", "en": "Chae Doyun" }, "role": { "ko": "예원교회 다음 세대 · 접수팀", "en": "Yewon Church next generation · Reception team" },
+       "images": [{ "src": "ch2/doyun.jpg", "alt": { "ko": "밀짚모자를 쓴 농부가 물뿌리개로 포도나무에 물을 주는 그림. 농부 옆에 '하나님', 작은 나무에 '나'라고 적혀 있다", "en": "A farmer in a straw hat waters a small vine. The farmer is labeled 'God' and the vine 'me'" } }],
+       "text": { "ko": "<p>요한복음 15장 5절<br>나는 포도나무요 너희는 가지라<br>그가 내 안에, 내가 그 안에 거하면<br>사람이 열매를 많이 맺나니<br>나를 떠나서는 너희가 아무 것도 할 수 없음이라</p>", "en": "<p>John 15:5<br>I am the vine; you are the branches.<br>If you remain in me and I in you,<br>you will bear much fruit;<br>apart from me you can do nothing.</p><p>In the drawing, the farmer is labeled \"God\" and the young vine \"me.\"</p>" } },
+     { "k": "work", "id": "k-rahee", "title": { "ko": "나는 포도나무요 너희는 가지라", "en": "I Am the Vine, You Are the Branches" }, "name": { "ko": "문라희", "en": "Moon Rahee" }, "role": { "ko": "예원교회 다음 세대 · 접수팀", "en": "Yewon Church next generation · Reception team" },
+       "images": [{ "src": "ch2/rahee.jpg", "alt": { "ko": "하늘색 바탕에 구름 글씨로 'I AM THE VINE, YOU ARE THE BRANCHES'를 쓴 그림. 위에 'YEWON MEDICAL MISSION FESTIVAL 2026 IN MINDORO'라고 적혀 있다", "en": "Cloud letters on a sky-blue background spell 'I AM THE VINE, YOU ARE THE BRANCHES', under the label 'YEWON MEDICAL MISSION FESTIVAL 2026 IN MINDORO'" } }],
+       "text": { "ko": "<p>선교 티셔츠의 그림 글씨를 하늘과 구름으로 다시 그렸습니다.</p>", "en": "<p>The lettering from the mission T-shirt, redrawn as sky and clouds.</p>" } },
+     { "k": "work", "id": "k-eunseo", "title": { "ko": "가지는 은서", "en": "Eunseo, a Branch" }, "name": { "ko": "김은서", "en": "Kim Eunseo" }, "role": { "ko": "예원교회 다음 세대 · 접수팀", "en": "Yewon Church next generation · Reception team" },
+       "images": [{ "src": "ch2/eunseo-1.jpg", "alt": { "ko": "선교 기간에 한 일과 느낀 점을 번호를 붙여 적은 손글씨 일기와 포도송이 그림", "en": "A handwritten diary listing what she did and felt each day, with grape drawings" } }, { "src": "ch2/eunseo-2.jpg", "alt": { "ko": "'의료선교 제목: 나는 포도나무요 너희는 가지라' 아래 포도알마다 접수, 내과, 소아과, 치과 같은 팀 이름을 적은 포도송이와 '나 주님 선교사야!'라고 말하는 아이 그림", "en": "A grape cluster with a team name on each grape (reception, internal medicine, pediatrics, dental...) and a girl saying 'I'm the Lord's missionary!'" } }],
+       "text": { "ko": "<p>1. 첫째 날 새벽에 예배드리고 출발했어요.<br>2. 짐을 챙기고 정리했어요.<br>3. 예배드리고 환자를 데려다 줬어요.<br>4. 성경학교를 하고 예배를 드리려고 버스 타고 예원교회로 갔어요.</p><p>1. 나는 첫째 날에는 새벽에 예배드리는 것을 느꼈어요.<br>2. 정리하는 게 재밌었어요.<br>3. 환자를 데려다 주는 게 뿌듯했어요.<br>4. 성경학교 할 때 기대했어요.</p><p>민도로 친구 ATHENA도 생겼어요!</p>", "en": "<p>1. On the first day we worshiped at dawn and left.<br>2. I packed and tidied up.<br>3. We worshiped and I took patients to the doctors.<br>4. After Bible school we took the bus to Yewon Church for worship.</p><p>1. On the first day I felt the dawn worship.<br>2. Tidying up was fun.<br>3. Taking patients to the doctors made me proud.<br>4. I was excited during Bible school.</p><p>I made a new friend in Mindoro, ATHENA!</p>" } },
+     { "k": "work", "id": "k-yunsu", "title": { "ko": "생명의 열매", "en": "A Fruit of Life" }, "name": { "ko": "김윤수", "en": "Kim Yunsu" }, "role": { "ko": "예원교회 다음 세대 · 접수팀", "en": "Yewon Church next generation · Reception team" },
+       "images": [{ "src": "ch2/yunsu.jpg", "alt": { "ko": "포도나무로 둘러싸인 민도로 예원교회 그림. 'Puno ng ubas', 'I'm the vine you are the branches. John 15:5', '생명의 열매 A fruits of life'라고 적혀 있다", "en": "Mindoro Yewon Church surrounded by grapevines, labeled 'Puno ng ubas', 'I'm the vine you are the branches. John 15:5' and 'A fruits of life'" } }],
+       "text": { "ko": "<p>포도나무가 둘러싼 민도로 예원교회. 아래에는 손가락이 '천국'을 가리키며 묻습니다. \"천국을 선택하시겠습니까??\"</p>", "en": "<p>Mindoro Yewon Church wrapped in grapevines. Below, a finger points to \"heaven\" and asks: \"Will you choose heaven??\"</p>" } }
+    ]
+   },
+   {
+    "id": "ch2-people",
+    "no": { "ko": "개인", "en": "Personal" },
+    "title": { "ko": "가지마다 맺힌 기록", "en": "Records from Each Branch" },
+    "verse": { "ko": "내가 너희를 택하여 세웠노라 (요 15:16)", "en": "I chose you and appointed you (John 15:16)" },
+    "intro": { "ko": "통역으로, 검진으로, 진료로 섬긴 한 사람 한 사람의 고백입니다.", "en": "Personal testimonies from those who served as interpreters, at the school check-ups, and in the clinic." },
+    "items": [
+     { "k": "video", "id": "p-munjinseo", "title": { "ko": "최고의 순간들", "en": "The Best Moments" }, "name": { "ko": "문진서", "en": "Moon Jinseo" }, "role": { "ko": "예원교회 · 통역", "en": "Yewon Church · Interpreter" },
+       "src": "videos/munjinseo.mp4", "poster": "images/ch2/munjinseo-poster.jpg", "w": 406, "h": 720,
+       "text": { "ko": "<p>\"요한복음 15:5 나는 포도나무요 너희는 가지라\" 말씀 붙잡고 간 민도로 의료선교 🍇❤</p><p>하나님의 은혜로 예수 그리스도를 믿고 구원받았음에 감사, 선교를 위해 세워진 예원교회에서 통역으로 선교에 동참하게 하심에 감사, 의료선교회와 후속선교까지 인도받음에 참 감사드립니다!</p><p>의료선교 중 학교영접부터 진료영접, 일일성경학교, 포도나무교육관 설립식, 망얀교회 예배, 세례식, 찬양집회, 그리고 선교의 꽃인 포럼까지. 예원교회와 민도로·라구나 예원교회 동역자들과 함께하는 최고의 순간들을, 다는 아니지만 짧고 재밌게 담아봤습니다 🫶🏻</p>", "en": "<p>A mission to Mindoro, holding on to John 15:5: \"I am the vine; you are the branches.\" 🍇❤</p><p>I am thankful that by God's grace I believe in Jesus Christ and am saved, that I could join the mission as an interpreter at Yewon Church, which was built for mission, and that I was led to the medical mission and the follow-up mission.</p><p>From welcoming students at the school and patients at the clinic, to the one-day Bible class, the opening of the Vine Education Center, worship at the Mangyan church, the baptism, the praise festival, and the forum, the flower of the mission: here are some of the best moments with our partners at Yewon Church and Mindoro and Laguna Yewon Church, short and fun. 🫶🏻</p>" } },
+     { "k": "pending", "id": "p-leejeongeun", "title": { "ko": "학교검진팀", "en": "School check-up team" }, "by": { "ko": "이정은 집사", "en": "Deaconess Lee Jeongeun" }, "file": "이정은 집사(학교검진팀).hwpx (25MB)" },
+     { "k": "pending", "id": "p-yoonseongwon", "title": { "ko": "소아과팀", "en": "Pediatrics team" }, "by": { "ko": "윤성원", "en": "Yoon Seongwon" }, "file": "윤성원(소아과팀).hwp (140MB)" }
+    ]
+   }
+  ]
+ }
+}

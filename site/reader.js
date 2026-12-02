@@ -15,13 +15,15 @@
     ko: { back: '‹ 소개', one: '1장', two: '2장', prev: '‹ 이전', next: '다음 ›', close: '닫기 ✕',
       hint: '쪽을 누르면 크게 보기 · 옆으로 밀면 넘기기', cover: '표지', contents: '차례', cont: '이어서',
       book: '가지에 맺힌 열매', sub: '2026 민도로 의료선교 작품집', end: '2026 민도로 의료선교 · 민도로 예원교회 · 라구나 예원교회',
-      design: '시안' },
+      design: '시안', pending: '원본 파일이 커서 아직 싣지 못했습니다. 10MB 이하로 줄인 파일을 올려 주시면 이 자리에 넣겠습니다.', koOnly: '' },
     en: { back: '‹ About', one: '1 page', two: '2 pages', prev: '‹ Prev', next: 'Next ›', close: 'Close ✕',
       hint: 'Tap a page to enlarge · swipe to turn', cover: 'Cover', contents: 'Contents', cont: 'continued',
       book: 'The Fruit on the Branches', sub: '2026 Mindoro Medical Mission · Works of the Next Generation',
       end: '2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church',
-      trTl: 'Translated from Tagalog', transcribed: 'Transcribed from handwriting', design: 'Design' },
-    tl: { origEn: 'Orihinal na nakasulat sa Ingles (walang bersyong Tagalog)', transcribed: 'Kinopya mula sa sulat-kamay', cont: 'karugtong' }
+      trTl: 'Translated from Tagalog', transcribed: 'Transcribed from handwriting', design: 'Design',
+      trKo: 'Translated from Korean', koOnly: 'This team record is in Korean. Tap the page to enlarge.', pending: 'This work is coming soon.' },
+    tl: { origEn: 'Orihinal na nakasulat sa Ingles (walang bersyong Tagalog)', transcribed: 'Kinopya mula sa sulat-kamay', cont: 'karugtong',
+      trKo: 'Isinalin sa Ingles mula sa Koreano', koOnly: 'Nasa wikang Koreano ang talang ito. Pindutin ang pahina para lumaki.', pending: 'Malapit nang idagdag ang gawang ito.' }
   };
   var lang = 'ko';
   function ui(k) {
@@ -42,9 +44,10 @@
     else if (lang === 'en') {
       text = p.text.en;
       if (p.orig === 'tl') note = ui('trTl') + (p.transcribed ? ' · ' + UI.en.transcribed : '');
+      if (p.orig === 'ko') note = ui('trKo');
     } else {
       text = p.text.orig;
-      if (p.orig === 'en') note = ui('origEn'); else if (p.transcribed) note = ui('transcribed');
+      if (p.orig === 'en') note = ui('origEn'); else if (p.orig === 'ko') note = ui('trKo'); else if (p.transcribed) note = ui('transcribed');
     }
     var n = imgs.length;
     var land = n === 2 && imgs.every(function (im) { return im.w > im.h; });
@@ -94,7 +97,7 @@
     var folio = folioNo > 0 && p.k !== 'end' ? '<span class="folio">' + folioNo + '</span>' : '';
     switch (p.k) {
       case 'cover':
-        return '<div class="page pg-cover"><img src="images/cover.jpg" alt="표지: I am the vine, you are the branches. 나는 포도나무요, 너희는 가지라 (요15장 5절). 2026.9.24-28 예원 민도로 의료선교" draggable="false"></div>';
+        return '<div class="page pg-cover"><img src="images/cover-' + (root.dataset.design || 'a') + '.jpg" alt="표지: I am the vine, you are the branches. 나는 포도나무요, 너희는 가지라 (요15장 5절). 2026.9.24-28 예원 민도로 의료선교" draggable="false"></div>';
       case 'title':
         return '<div class="page title"><div class="title-mark" aria-hidden="true"></div><p class="kicker">' + esc(ui('sub')) + '</p><h1>' + esc(ui('book')) + '</h1>' +
           '<blockquote><p>' + (lang === 'ko' ? VERSE_KO : VERSE_EN) + '</p><cite>' + (lang === 'ko' ? '요한복음 15장 5절' : 'John 15:5') + '</cite></blockquote>' +
@@ -121,6 +124,18 @@
         return '<div class="page part"><p class="kicker">' + esc(tx(p.no)) + '</p><h2>' + esc(tx(p.title)) + '</h2><p class="verse">' + esc(tx(p.verse)) + '</p>' + tx(p.html) + folio + '</div>';
       case 'text':
         return '<div class="page text">' + (p.title.ko ? '<h2>' + esc(tx(p.title)) + '</h2>' : '') + '<div class="flow">' + tx(p.html) + '</div>' + folio + '</div>';
+      case 'chapter':
+        return '<div class="page chapter-pg"><div class="grape" aria-hidden="true"></div><p class="kicker">' + esc(tx(p.no)) + '</p><h2>' + esc(tx(p.title)) + '</h2><p class="chapter-sub">' + esc(tx(p.sub)) + '</p>' + folio + '</div>';
+      case 'doc':
+        return '<div class="page doc doc-' + p.layout + '"><p class="doc-head"><b>' + esc(tx(p.title)) + '</b><span>' + esc(tx(p.by)) + (p.total > 1 ? ' · ' + p.n + '/' + p.total : '') + '</span></p>' +
+          '<div class="doc-imgs">' + p.imgs.map(function (im) { return '<img src="' + esc(im.src) + '" alt="' + esc(tx(p.title)) + ' ' + p.n + '" width="' + im.w + '" height="' + im.h + '" decoding="async" draggable="false">'; }).join('') + '</div>' +
+          (lang !== 'ko' && p.n === 1 ? '<p class="lang-note">' + esc(ui('koOnly')) + '</p>' : '') + folio + '</div>';
+      case 'pending':
+        return '<div class="page pending"><p class="kicker">' + esc(tx(p.by)) + '</p><h3>' + esc(tx(p.title)) + '</h3><div class="pending-box"><p>' + esc(ui('pending')) + '</p><p class="pending-file">' + esc(p.file) + '</p></div>' + folio + '</div>';
+      case 'video':
+        return '<div class="page video-pg"><header class="work-head"><h3>' + esc(tx(p.title)) + '</h3><p class="byline"><b>' + esc(tx(p.name)) + '</b>' + esc(tx(p.role)) + '</p></header>' +
+          '<div class="video-box"><video src="' + esc(p.src) + '" poster="' + esc(p.poster) + '" controls playsinline preload="none" width="' + p.w + '" height="' + p.h + '"></video></div>' +
+          '<div class="work-text">' + tx(p.text) + '</div>' + folio + '</div>';
       case 'end':
         var e = p.data, el = lang;
         var pick = function (o) { return o[el] || o.en || o.ko; };
@@ -410,7 +425,7 @@
     else if (e.key === 'End') { e.preventDefault(); turn(count() - 1); }
   });
   var x0 = null, y0 = null;
-  stage.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
+  stage.addEventListener('pointerdown', function (e) { if (e.target.closest('video')) { x0 = null; return; } x0 = e.clientX; y0 = e.clientY; });
   stage.addEventListener('pointerup', function (e) {
     if (x0 === null) return;
     var dx = e.clientX - x0, dy = e.clientY - y0;
@@ -421,7 +436,7 @@
     if (go) { goPage(+go.dataset.go); return; }
     [L, R].some(function (el) {
       var r = el.getBoundingClientRect(), i = +el.dataset.i;
-      if (el.style.visibility === 'hidden' || !(i >= 0 && V[i]) || V[i].part === 'fill') return false;
+      if (el.style.visibility === 'hidden' || !(i >= 0 && V[i]) || V[i].part === 'fill' || V[i].p.k === 'video' || V[i].p.k === 'pending') return false;
       if (e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom) {
         if (i === 0) turn(1); else openZoom(i);
         return true;

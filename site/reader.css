@@ -524,17 +524,11 @@ body.reader {
     radial-gradient(circle at 68% 70%, currentColor 0 9px, transparent 10px),
     radial-gradient(circle at 50% 92%, currentColor 0 9px, transparent 10px);
 }
-.title-mark, .end-mark {
-  width: 64px; height: 80px; color: var(--pg-accent); opacity: 0.85; margin-bottom: 26px;
-  background:
-    radial-gradient(circle at 30% 20%, var(--pg-accent) 0 9px, transparent 10px),
-    radial-gradient(circle at 70% 20%, var(--pg-accent) 0 9px, transparent 10px),
-    radial-gradient(circle at 15% 45%, var(--pg-accent) 0 9px, transparent 10px),
-    radial-gradient(circle at 50% 45%, var(--pg-accent) 0 9px, transparent 10px),
-    radial-gradient(circle at 85% 45%, var(--pg-accent) 0 9px, transparent 10px),
-    radial-gradient(circle at 32% 70%, var(--pg-accent) 0 9px, transparent 10px),
-    radial-gradient(circle at 68% 70%, var(--pg-accent) 0 9px, transparent 10px),
-    radial-gradient(circle at 50% 92%, var(--pg-accent) 0 9px, transparent 10px);
+.title-mark, .end-mark, .grape {
+  width: 66px; height: 98px; margin-bottom: 24px;
+  background: var(--pg-accent);
+  -webkit-mask: url(images/grape-mask.png) center / contain no-repeat;
+  mask: url(images/grape-mask.png) center / contain no-repeat;
 }
 .page.title .title-foot {
   position: absolute; left: 28px; right: 28px; bottom: 40px; margin: 0;
@@ -609,3 +603,40 @@ body.reader {
 :root[data-design="c"] .msg { background: #fff; box-shadow: 0 1px 5px rgb(0 0 0 / 0.12); }
 :root[data-design="c"] .msg:nth-child(2) { transform: rotate(0.6deg); }
 :root[data-design="c"] .msg:nth-child(1), :root[data-design="c"] .msg:nth-child(3) { transform: rotate(-0.5deg); }
+
+
+/* =====================================================================
+   1장·2장 표지, 팀 작품 쪽, 영상 쪽, 준비 중인 쪽
+   ===================================================================== */
+.page.chapter-pg { justify-content: center; background: var(--pg-tint); }
+.page.chapter-pg .grape { width: 120px; height: 178px; margin-bottom: 30px; opacity: 0.9; }
+.page.chapter-pg .kicker { font-size: 13px; }
+.page.chapter-pg h2 { font-size: 34px; line-height: 1.25; margin: 0 0 14px; }
+.chapter-sub { font-family: var(--font-sans); font-size: 13px; line-height: 1.5; color: var(--pg-soft); margin: 0; }
+:root[data-design="b"] .page.chapter-pg { background: #FF6A00; color: #2A1458; --pg-accent: #4E24B0; }
+:root[data-design="b"] .page.chapter-pg .kicker, :root[data-design="b"] .page.chapter-pg .chapter-sub, :root[data-design="b"] .page.chapter-pg .folio { color: #3A1C80; }
+:root[data-design="b"] .page.chapter-pg h2 { font-family: var(--display); font-weight: 400; font-size: 42px; }
+:root[data-design="c"] .page.chapter-pg h2 { font-family: var(--hand); font-weight: 400; font-size: 52px; line-height: 1.05; color: var(--pg-accent); }
+
+.page.doc { padding: 16px 16px 26px; gap: 8px; }
+.doc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0; font-family: var(--font-sans); font-size: 10.5px; line-height: 1.35; color: var(--pg-soft); }
+.doc-head b { color: var(--pg-ink); font-weight: 600; font-size: 12px; }
+.doc-head span { text-align: right; flex: none; }
+.doc-imgs { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; }
+.doc-imgs img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; box-shadow: 0 1px 5px rgb(0 0 0 / 0.16); background: #fff; }
+.doc-two .doc-imgs img { max-height: calc(50% - 4px); }
+.page.doc .lang-note { margin: 0; text-align: center; }
+.zoom-in .page.doc { padding: 16px; }
+.zoom-in .doc-imgs img { width: 100%; max-height: none; }
+
+.page.video-pg { padding: 22px 24px 30px; gap: 8px; }
+.video-box { flex: none; display: flex; justify-content: center; }
+.video-box video { display: block; height: 300px; width: auto; max-width: 100%; border-radius: 8px; background: #000; }
+.page.video-pg .work-text p { margin: 0 0 0.55em; }
+.zoom-in .video-box video { height: auto; width: 100%; max-height: 70vh; }
+
+.page.pending { justify-content: center; }
+.page.pending h3 { font-size: 22px; margin: 0 0 16px; }
+.pending-box { border: 1.5px dashed var(--pg-line); border-radius: 10px; padding: 18px; font-family: var(--font-sans); font-size: 12.5px; line-height: 1.6; color: var(--pg-soft); }
+.pending-box p { margin: 0; }
+.pending-file { margin-top: 8px !important; font-size: 11px; color: var(--pg-accent); }

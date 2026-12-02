@@ -148,7 +148,14 @@ const pages = [
   { k: 'mission', id: 'mission', data: mission.mission },
   { k: 'messages', id: 'messages', data: mission.messages },
 ];
-const jumps = [{ id: 'mission', label: { ko: '선교 이야기', en: 'The Mission' } }];
+// 1장(민도로·라구나 예원교회) 아래에 1·2·3부, 2장(예원교회 의료선교국)은 manuscript/chapters.json
+const book2 = JSON.parse(read('manuscript/chapters.json'));
+const chPage = (c) => ({ k: 'chapter', id: c.id, no: c.no, title: c.title, sub: c.sub });
+pages.push(chPage(book2.ch1));
+const jumps = [
+  { id: 'mission', label: { ko: '선교 이야기', en: 'The Mission' } },
+  { id: book2.ch1.id, label: book2.ch1.no },
+];
 let workNo = 0;
 
 ko.forEach((ch, ci) => {
@@ -209,6 +216,44 @@ ko.forEach((ch, ci) => {
     }
   }
 });
+// ---------- 2장 ----------
+const c2 = book2.ch2;
+pages.push(chPage(c2));
+jumps.push({ id: c2.id, label: c2.no });
+const pick = (o, l) => (o && (o[l] || o.ko)) || '';
+for (const sec of c2.sections) {
+  pages.push({
+    k: 'part', id: sec.id, n: sec.id,
+    no: sec.no, title: sec.title, verse: sec.verse,
+    html: { ko: `<p>${esc(sec.intro.ko)}</p>`, en: `<p>${esc(sec.intro.en)}</p>` },
+  });
+  for (const it of sec.items) {
+    if (it.k === 'doc') {
+      const per = it.layout === 'two' ? 2 : 1;
+      const total = Math.ceil(it.images.length / per);
+      for (let i = 0; i < total; i++) {
+        pages.push({
+          k: 'doc', id: i === 0 ? it.id : `${it.id}-${i + 1}`, group: it.id, n: i + 1, total,
+          title: it.title, by: it.by, layout: it.layout,
+          imgs: it.images.slice(i * per, i * per + per).map((f) => img('images/ch2/' + f, '')),
+        });
+      }
+    } else if (it.k === 'pending') {
+      pages.push({ k: 'pending', id: it.id, title: it.title, by: it.by, file: it.file });
+    } else if (it.k === 'video') {
+      pages.push({ k: 'video', id: it.id, title: it.title, name: it.name, role: it.role, src: it.src, poster: it.poster, w: it.w, h: it.h, text: it.text });
+    } else if (it.k === 'work') {
+      const ims = it.images.map((im) => ({ ko: img('images/' + im.src, im.alt.ko), en: img('images/' + im.src, im.alt.en) }));
+      pages.push({
+        k: 'work', id: it.id, part: sec.id,
+        title: it.title, name: it.name, role: it.role,
+        img: { ko: ims.map((x) => x.ko), orig: ims.map((x) => x.en) },
+        orig: 'ko', transcribed: false,
+        text: { ko: it.text.ko, en: it.text.en, orig: it.text.en },
+      });
+    }
+  }
+}
 pages.push({ k: 'end', id: 'end', data: mission.end });
 
 const book = { pages, jumps };
