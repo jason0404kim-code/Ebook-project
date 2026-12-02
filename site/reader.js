@@ -252,24 +252,19 @@
 
   // 긴 글: 13px 글자로 쪽을 채워 가며 나눕니다. (언어와 상관없이 한국어 원문이라 쪽이 같습니다)
   var ESSAY_FS = 13;
-  // 세 언어 중 가장 쪽이 많은 언어에 맞춰, 쪽이 모자라는 언어는 글자를 키우고 그래도 모자라면 빈 장식 쪽을 붙입니다.
+  // 한국어판(13px) 쪽 수에 맞춰, 다른 언어는 글자를 줄여 같은 쪽 수에 넣습니다.
   var essayCache = {};
   function paginateEssayEq(p) {
     var key = (root.dataset.design || 'a') + '|' + p.id;
-    var counts = essayCache[key];
-    if (!counts) {
-      counts = {};
-      ['ko', 'en', 'tl'].forEach(function (l) { counts[l] = withLang(l, function () { return paginateEssay(p, ESSAY_FS).length; }); });
-      essayCache[key] = counts;
+    var N = essayCache[key] || (essayCache[key] = withLang('ko', function () { return paginateEssay(p, ESSAY_FS).length; }));
+    if (lang === 'ko') return paginateEssay(p, ESSAY_FS);
+    var out = null;
+    for (var f = ESSAY_FS; f >= 8; f -= 0.25) {
+      out = paginateEssay(p, f);
+      if (out.length <= N) break;
     }
-    var N = Math.max(counts.ko, counts.en, counts.tl);
-    var out = paginateEssay(p, ESSAY_FS);
-    for (var f = ESSAY_FS + 0.5; out.length < N && f <= 16; f += 0.5) {
-      var t = paginateEssay(p, f);
-      if (t.length > N) break;
-      out = t;
-    }
-    while (out.length < N) out.push({ p: { k: 'work', id: p.id + '-fill' + out.length }, part: 'fill' });
+    // 글자를 줄였더니 쪽이 오히려 모자라면 마지막 쪽 뒤를 비워 둡니다(장식 쪽 아님).
+    while (out.length < N) out.push({ p: p, part: 'text', fs: out[out.length - 1].fs, html: '' });
     return out;
   }
   function paginateEssay(p, FS) {
