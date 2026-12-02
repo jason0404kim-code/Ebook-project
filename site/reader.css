@@ -668,3 +668,18 @@ body.reader {
   .bars > .bar:first-child > .group:nth-child(2) { order: 3; border-left: 0; margin-left: 0; padding-left: 0; }
   .bars > .bar:first-child > .group:nth-child(3) { order: 2; }
 }
+
+/* 상단 바 숨기기 */
+.bars-hide { margin-left: 10px; }
+body.bars-hidden .bars, body.bars-hidden .hint { display: none; }
+.bars-show {
+  position: fixed; z-index: 20;
+  top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px));
+  opacity: 0.72; box-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+.bars-show:hover, .bars-show:focus-visible { opacity: 1; }
+.bars-show[hidden] { display: none; }
+body.bars-hidden .stage { padding-top: 6px; }
+@media (max-width: 640px) {
+  .bars-hide { margin-left: 4px; }
+}

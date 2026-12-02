@@ -12,18 +12,18 @@
 
   /* ---------- 화면 글자 ---------- */
   var UI = {
-    ko: { back: '‹ 소개', one: '한 쪽', two: '두 쪽', gDesign: '테마', gLang: '언어', gMode: '보기', gJump: '바로가기', prev: '‹ 이전', next: '다음 ›', close: '닫기 ✕',
+    ko: { back: '‹ 소개', one: '한 쪽', two: '두 쪽', gDesign: '테마', gLang: '언어', gMode: '보기', gJump: '바로가기', hideBars: '▴ 숨기기', showBars: '☰ 메뉴', prev: '‹ 이전', next: '다음 ›', close: '닫기 ✕',
       hint: '쪽을 누르면 크게 보기 · 옆으로 밀면 넘기기', cover: '표지', contents: '차례', cont: '이어서',
       book: '가지에 맺힌 열매', sub: '2026 민도로 의료선교 작품집', end: '2026 민도로 의료선교 · 민도로 예원교회 · 라구나 예원교회',
       design: '시안', pending: '원본 파일이 커서 아직 싣지 못했습니다. 10MB 이하로 줄인 파일을 올려 주시면 이 자리에 넣겠습니다.', koOnly: '', essayKo: '' },
-    en: { back: '‹ About', one: '1 page', two: '2 pages', gDesign: 'Theme', gLang: 'Language', gMode: 'View', gJump: 'Go to', prev: '‹ Prev', next: 'Next ›', close: 'Close ✕',
+    en: { back: '‹ About', one: '1 page', two: '2 pages', gDesign: 'Theme', gLang: 'Language', gMode: 'View', gJump: 'Go to', hideBars: '▴ Hide', showBars: '☰ Menu', prev: '‹ Prev', next: 'Next ›', close: 'Close ✕',
       hint: 'Tap a page to enlarge · swipe to turn', cover: 'Cover', contents: 'Contents', cont: 'continued',
       book: 'The Fruit on the Branches', sub: '2026 Mindoro Medical Mission · Works of the Next Generation',
       end: '2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church',
       trTl: 'Translated from Tagalog', transcribed: 'Transcribed from handwriting', design: 'Design',
       trKo: 'Translated from Korean', koOnly: 'Tap the page to read this team record in English.', essayKo: 'Translated from Korean', pending: 'This work is coming soon.',
       msg: 'Message', verseRef: 'John 15:5', transTitle: 'English translation' },
-    tl: { back: '‹ Tungkol', one: '1 pahina', two: '2 pahina', gDesign: 'Tema', gLang: 'Wika', gMode: 'Tingnan', gJump: 'Pumunta sa', prev: '‹ Bumalik', next: 'Susunod ›', close: 'Isara ✕',
+    tl: { back: '‹ Tungkol', one: '1 pahina', two: '2 pahina', gDesign: 'Tema', gLang: 'Wika', gMode: 'Tingnan', gJump: 'Pumunta sa', hideBars: '▴ Itago', showBars: '☰ Menu', prev: '‹ Bumalik', next: 'Susunod ›', close: 'Isara ✕',
       hint: 'Pindutin ang pahina para lumaki · i-swipe para lumipat', cover: 'Pabalat', contents: 'Nilalaman', cont: 'karugtong',
       book: 'Ang Bunga sa mga Sanga', sub: '2026 Mindoro Medical Mission · Mga Gawa ng Next Generation',
       end: '2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church',
@@ -591,6 +591,17 @@
   document.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { setMode(+b.dataset.mode); }); });
 
   window.addEventListener('resize', layout);
+
+  /* ---------- 상단 바 숨기기: 책을 더 크게 ---------- */
+  function setBars(hidden) {
+    document.body.classList.toggle('bars-hidden', hidden);
+    $('#bars-show').hidden = !hidden;
+    save('book-bars', hidden ? 'hidden' : 'shown');
+    layout();
+  }
+  $('#bars-hide').addEventListener('click', function () { setBars(true); $('#bars-show').focus(); });
+  $('#bars-show').addEventListener('click', function () { setBars(false); $('#bars-hide').focus(); });
+  if (load('book-bars') === 'hidden') setBars(true);
   window.addEventListener('hashchange', function () { var i = vIndexOf(decodeURIComponent(location.hash.slice(1))); if (i >= 0) goPage(i); });
 
   /* ---------- 시작 ---------- */
