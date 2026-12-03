@@ -644,7 +644,8 @@ body.reader {
 .vplay-btn { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgb(0 0 0 / 0.55); box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85); }
 .vplay-btn::after { content: ""; position: absolute; left: 25px; top: 19px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff; }
 .vplay:hover .vplay-btn, .vplay:focus-visible .vplay-btn { background: rgb(0 0 0 / 0.75); }
-.vplayer { display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 100px); }
+.vplayer { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; min-height: calc(100vh - 100px); }
+.vmsg { margin: 0; color: #fff; font-size: 15px; text-align: center; }
 .vplayer video { display: block; max-width: 100%; max-height: calc(100vh - 100px); width: auto; height: auto; background: #000; border-radius: 6px; }
 .page.video-pg .work-text p { margin: 0 0 0.55em; }
 

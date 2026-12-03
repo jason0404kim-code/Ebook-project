@@ -15,20 +15,20 @@
     ko: { back: '‹ 소개', one: '한 쪽', two: '두 쪽', gDesign: '테마', gLang: '언어', gMode: '보기', gJump: '바로가기', hideBars: '▴ 숨기기', showBars: '☰ 메뉴', prev: '‹ 이전', next: '다음 ›', close: '닫기 ✕',
       hint: '쪽을 누르면 크게 보기 · 옆으로 밀면 넘기기', cover: '표지', contents: '차례', cont: '이어서',
       book: '가지에 맺힌 열매', sub: '2026 민도로 의료선교 작품집', end: '2026 민도로 의료선교 · 민도로 예원교회 · 라구나 예원교회',
-      design: '시안', pending: '원본 파일이 커서 아직 싣지 못했습니다. 10MB 이하로 줄인 파일을 올려 주시면 이 자리에 넣겠습니다.', koOnly: '', essayKo: '', play: '영상 재생' },
+      design: '시안', pending: '원본 파일이 커서 아직 싣지 못했습니다. 10MB 이하로 줄인 파일을 올려 주시면 이 자리에 넣겠습니다.', koOnly: '', essayKo: '', play: '영상 재생', vload: '영상을 불러오는 중입니다… (잠시만 기다려 주세요)', vtap: '▶ 버튼을 눌러 재생하세요', verr: '영상을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.' },
     en: { back: '‹ About', one: '1 page', two: '2 pages', gDesign: 'Theme', gLang: 'Language', gMode: 'View', gJump: 'Go to', hideBars: '▴ Hide', showBars: '☰ Menu', prev: '‹ Prev', next: 'Next ›', close: 'Close ✕',
       hint: 'Tap a page to enlarge · swipe to turn', cover: 'Cover', contents: 'Contents', cont: 'continued',
       book: 'The Fruit on the Branches', sub: '2026 Mindoro Medical Mission · Works of the Next Generation',
       end: '2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church',
       trTl: 'Translated from Tagalog', transcribed: 'Transcribed from handwriting', design: 'Design',
-      trKo: 'Translated from Korean', koOnly: 'Tap the page to read this team record in English.', essayKo: 'Translated from Korean', pending: 'This work is coming soon.', play: 'Play video',
+      trKo: 'Translated from Korean', koOnly: 'Tap the page to read this team record in English.', essayKo: 'Translated from Korean', pending: 'This work is coming soon.', play: 'Play video', vload: 'Loading the video… please wait', vtap: 'Tap ▶ to play', verr: 'The video could not be loaded. Please check your connection.',
       msg: 'Message', verseRef: 'John 15:5', transTitle: 'English translation' },
     tl: { back: '‹ Tungkol', one: '1 pahina', two: '2 pahina', gDesign: 'Tema', gLang: 'Wika', gMode: 'Tingnan', gJump: 'Pumunta sa', hideBars: '▴ Itago', showBars: '☰ Menu', prev: '‹ Bumalik', next: 'Susunod ›', close: 'Isara ✕',
       hint: 'Pindutin ang pahina para lumaki · i-swipe para lumipat', cover: 'Pabalat', contents: 'Nilalaman', cont: 'karugtong',
       book: 'Ang Bunga sa mga Sanga', sub: '2026 Mindoro Medical Mission · Mga Gawa ng Next Generation',
       end: '2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church',
       trEn: 'Isinalin mula sa Ingles', trTl: '', transcribed: 'Kinopya mula sa sulat-kamay', design: 'Disenyo',
-      trKo: 'Isinalin mula sa Koreano', koOnly: 'Pindutin ang pahina para mabasa ang talang ito sa Tagalog.', essayKo: 'Isinalin mula sa Koreano', pending: 'Malapit nang idagdag ang gawang ito.', play: 'I-play ang video',
+      trKo: 'Isinalin mula sa Koreano', koOnly: 'Pindutin ang pahina para mabasa ang talang ito sa Tagalog.', essayKo: 'Isinalin mula sa Koreano', pending: 'Malapit nang idagdag ang gawang ito.', play: 'I-play ang video', vload: 'Nilo-load ang video… sandali lang', vtap: 'Pindutin ang ▶ para i-play', verr: 'Hindi ma-load ang video. Pakisuri ang koneksyon.',
       msg: 'Mensahe', verseRef: 'Juan 15:5', transTitle: 'Salin sa Tagalog' }
   };
   var lang = 'ko';
@@ -474,14 +474,40 @@
     $('#zoom-close').focus();
   }
   /* 영상은 3D로 넘기는 책 안에서는 iPad(사파리)가 재생하지 못하므로, 책 밖의 덮개 화면에서 재생 */
+  /* 아이폰·아이패드는 영상 서버가 '나눠 받기(Range)'를 지원해야 바로 재생한다.
+     여기 서버는 그게 보장되지 않아, 애플 기기에선 영상을 통째로 받아 기기 안에서 재생한다. */
+  var IOS = /iP(ad|hone|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var vUrl = null, vJob = 0;
   function openVideo(b) {
-    zin.innerHTML = '<div class="vplayer"><video src="' + esc(b.dataset.play) + '" poster="' + esc(b.dataset.poster) + '" controls playsinline autoplay preload="auto" width="' + b.dataset.w + '" height="' + b.dataset.h + '"></video></div>';
+    var src = b.dataset.play, job = ++vJob;
+    zin.innerHTML = '<div class="vplayer"><video poster="' + esc(b.dataset.poster) + '" controls playsinline preload="auto" width="' + b.dataset.w + '" height="' + b.dataset.h + '"></video><p class="vmsg" hidden></p></div>';
     zoom.hidden = false;
     zoom.scrollTop = 0;
-    var v = zin.querySelector('video'), pr = v.play && v.play();
-    if (pr && pr.catch) pr.catch(function () {});
+    var v = zin.querySelector('video'), msg = zin.querySelector('.vmsg'), tried = false;
+    function say(t) { msg.textContent = t; msg.hidden = !t; }
+    function play() { var pr = v.play && v.play(); if (pr && pr.catch) pr.catch(function () { say(ui('vtap')); }); }
+    function whole() {
+      if (tried) { say(ui('verr')); return; }
+      tried = true;
+      say(ui('vload'));
+      fetch(src).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (bl) {
+        if (job !== vJob) return;
+        vUrl = URL.createObjectURL(bl.type ? bl : new Blob([bl], { type: 'video/mp4' }));
+        v.src = vUrl;
+        say('');
+        play();
+      }).catch(function () { if (job === vJob) say(ui('verr')); });
+    }
+    v.addEventListener('error', whole);
+    v.addEventListener('playing', function () { say(''); });
+    if (IOS) whole(); else { v.src = src; play(); }
   }
-  function closeZoom() { var v = zin.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } zin.innerHTML = ''; zoom.hidden = true; }
+  function closeZoom() {
+    vJob++;
+    var v = zin.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+    if (vUrl) { URL.revokeObjectURL(vUrl); vUrl = null; }
+    zin.innerHTML = ''; zoom.hidden = true;
+  }
   $('#zoom-close').addEventListener('click', closeZoom);
   zoom.addEventListener('click', function (e) {
     var a = e.target.closest('[data-go]');
