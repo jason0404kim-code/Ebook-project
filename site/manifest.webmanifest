@@ -1,0 +1,15 @@
+{
+  "name": "가지에 맺힌 열매",
+  "short_name": "가지에 맺힌 열매",
+  "description": "2026 민도로 의료선교 작품집",
+  "lang": "ko",
+  "start_url": "read.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#D8DED5",
+  "theme_color": "#2F6B3A",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
