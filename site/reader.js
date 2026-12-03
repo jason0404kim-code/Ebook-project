@@ -15,20 +15,20 @@
     ko: { back: '‹ 소개', one: '한 쪽', two: '두 쪽', gDesign: '테마', gLang: '언어', gMode: '보기', gJump: '바로가기', hideBars: '▴ 숨기기', showBars: '☰ 메뉴', prev: '‹ 이전', next: '다음 ›', close: '닫기 ✕',
       hint: '쪽을 누르면 크게 보기 · 옆으로 밀면 넘기기', cover: '표지', contents: '차례', cont: '이어서',
       book: '가지에 맺힌 열매', sub: '2026 민도로 의료선교 작품집', end: '2026 민도로 의료선교 · 민도로 예원교회 · 라구나 예원교회',
-      design: '시안', pending: '원본 파일이 커서 아직 싣지 못했습니다. 10MB 이하로 줄인 파일을 올려 주시면 이 자리에 넣겠습니다.', koOnly: '', essayKo: '' },
+      design: '시안', pending: '원본 파일이 커서 아직 싣지 못했습니다. 10MB 이하로 줄인 파일을 올려 주시면 이 자리에 넣겠습니다.', koOnly: '', essayKo: '', play: '영상 재생' },
     en: { back: '‹ About', one: '1 page', two: '2 pages', gDesign: 'Theme', gLang: 'Language', gMode: 'View', gJump: 'Go to', hideBars: '▴ Hide', showBars: '☰ Menu', prev: '‹ Prev', next: 'Next ›', close: 'Close ✕',
       hint: 'Tap a page to enlarge · swipe to turn', cover: 'Cover', contents: 'Contents', cont: 'continued',
       book: 'The Fruit on the Branches', sub: '2026 Mindoro Medical Mission · Works of the Next Generation',
       end: '2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church',
       trTl: 'Translated from Tagalog', transcribed: 'Transcribed from handwriting', design: 'Design',
-      trKo: 'Translated from Korean', koOnly: 'Tap the page to read this team record in English.', essayKo: 'Translated from Korean', pending: 'This work is coming soon.',
+      trKo: 'Translated from Korean', koOnly: 'Tap the page to read this team record in English.', essayKo: 'Translated from Korean', pending: 'This work is coming soon.', play: 'Play video',
       msg: 'Message', verseRef: 'John 15:5', transTitle: 'English translation' },
     tl: { back: '‹ Tungkol', one: '1 pahina', two: '2 pahina', gDesign: 'Tema', gLang: 'Wika', gMode: 'Tingnan', gJump: 'Pumunta sa', hideBars: '▴ Itago', showBars: '☰ Menu', prev: '‹ Bumalik', next: 'Susunod ›', close: 'Isara ✕',
       hint: 'Pindutin ang pahina para lumaki · i-swipe para lumipat', cover: 'Pabalat', contents: 'Nilalaman', cont: 'karugtong',
       book: 'Ang Bunga sa mga Sanga', sub: '2026 Mindoro Medical Mission · Mga Gawa ng Next Generation',
       end: '2026 Mindoro Medical Mission · Mindoro Yewon Church · Laguna Yewon Church',
       trEn: 'Isinalin mula sa Ingles', trTl: '', transcribed: 'Kinopya mula sa sulat-kamay', design: 'Disenyo',
-      trKo: 'Isinalin mula sa Koreano', koOnly: 'Pindutin ang pahina para mabasa ang talang ito sa Tagalog.', essayKo: 'Isinalin mula sa Koreano', pending: 'Malapit nang idagdag ang gawang ito.',
+      trKo: 'Isinalin mula sa Koreano', koOnly: 'Pindutin ang pahina para mabasa ang talang ito sa Tagalog.', essayKo: 'Isinalin mula sa Koreano', pending: 'Malapit nang idagdag ang gawang ito.', play: 'I-play ang video',
       msg: 'Mensahe', verseRef: 'Juan 15:5', transTitle: 'Salin sa Tagalog' }
   };
   var lang = 'ko';
@@ -148,7 +148,7 @@
         return '<div class="page essay first doc-trans"><header class="work-head"><h3>' + esc(tx(p.title)) + '</h3><p class="byline"><b>' + esc(tx(p.by)) + '</b></p><p class="lang-note">' + esc(ui('transTitle')) + '</p></header><div class="work-text">' + tx(p.trans) + '</div></div>';
       case 'video':
         return '<div class="page video-pg"><header class="work-head"><h3>' + esc(tx(p.title)) + '</h3><p class="byline"><b>' + esc(tx(p.name)) + '</b>' + esc(tx(p.role)) + '</p></header>' +
-          '<div class="video-box' + (p.w > p.h ? ' wide' : '') + '"><video src="' + esc(p.src) + '" poster="' + esc(p.poster) + '" controls playsinline preload="none" width="' + p.w + '" height="' + p.h + '"></video></div>' +
+          '<div class="video-box' + (p.w > p.h ? ' wide' : '') + '"><button type="button" class="vplay" data-play="' + esc(p.src) + '" data-poster="' + esc(p.poster) + '" data-w="' + p.w + '" data-h="' + p.h + '" aria-label="' + esc(ui('play')) + '"><img src="' + esc(p.poster) + '" alt="" width="' + p.w + '" height="' + p.h + '"><span class="vplay-btn" aria-hidden="true"></span></button></div>' +
           '<div class="work-text">' + tx(p.text) + '</div>' + folio + '</div>';
       case 'end':
         var e = p.data, el = lang;
@@ -473,7 +473,15 @@
     zoom.scrollTop = 0;
     $('#zoom-close').focus();
   }
-  function closeZoom() { zoom.hidden = true; }
+  /* 영상은 3D로 넘기는 책 안에서는 iPad(사파리)가 재생하지 못하므로, 책 밖의 덮개 화면에서 재생 */
+  function openVideo(b) {
+    zin.innerHTML = '<div class="vplayer"><video src="' + esc(b.dataset.play) + '" poster="' + esc(b.dataset.poster) + '" controls playsinline autoplay preload="auto" width="' + b.dataset.w + '" height="' + b.dataset.h + '"></video></div>';
+    zoom.hidden = false;
+    zoom.scrollTop = 0;
+    var v = zin.querySelector('video'), pr = v.play && v.play();
+    if (pr && pr.catch) pr.catch(function () {});
+  }
+  function closeZoom() { var v = zin.querySelector('video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); } zin.innerHTML = ''; zoom.hidden = true; }
   $('#zoom-close').addEventListener('click', closeZoom);
   zoom.addEventListener('click', function (e) {
     var a = e.target.closest('[data-go]');
@@ -492,7 +500,7 @@
     else if (e.key === 'End') { e.preventDefault(); turn(count() - 1); }
   });
   var x0 = null, y0 = null;
-  stage.addEventListener('pointerdown', function (e) { if (e.target.closest('video')) { x0 = null; return; } x0 = e.clientX; y0 = e.clientY; });
+  stage.addEventListener('pointerdown', function (e) { if (e.target.closest('.vplay')) { x0 = null; return; } x0 = e.clientX; y0 = e.clientY; });
   stage.addEventListener('pointerup', function (e) {
     if (x0 === null) return;
     var dx = e.clientX - x0, dy = e.clientY - y0;
@@ -511,7 +519,11 @@
       return false;
     });
   });
-  stage.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+  stage.addEventListener('click', function (e) {
+    var b = e.target.closest('.vplay');
+    if (b) { e.preventDefault(); if (!busy) openVideo(b); return; }
+    if (e.target.closest('a[href^="#"]')) e.preventDefault();
+  });
 
   /* ---------- 바로가기, 언어, 펼침, 시안 ---------- */
   var jumps = $('#jumps');

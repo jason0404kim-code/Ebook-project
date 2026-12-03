@@ -638,9 +638,15 @@ body.reader {
 
 .page.video-pg { padding: 22px 24px 30px; gap: 8px; }
 .video-box { flex: none; display: flex; justify-content: center; }
-.video-box video { display: block; height: 300px; width: auto; max-width: 100%; border-radius: 8px; background: #000; }
+.vplay { position: relative; display: block; padding: 0; border: 0; background: #000; border-radius: 8px; overflow: hidden; cursor: pointer; max-width: 100%; }
+.vplay img { display: block; height: 300px; width: auto; max-width: 100%; object-fit: cover; }
+.video-box.wide .vplay, .video-box.wide .vplay img { width: 100%; height: auto; }
+.vplay-btn { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgb(0 0 0 / 0.55); box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85); }
+.vplay-btn::after { content: ""; position: absolute; left: 25px; top: 19px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #fff; }
+.vplay:hover .vplay-btn, .vplay:focus-visible .vplay-btn { background: rgb(0 0 0 / 0.75); }
+.vplayer { display: flex; justify-content: center; align-items: center; min-height: calc(100vh - 100px); }
+.vplayer video { display: block; max-width: 100%; max-height: calc(100vh - 100px); width: auto; height: auto; background: #000; border-radius: 6px; }
 .page.video-pg .work-text p { margin: 0 0 0.55em; }
-.zoom-in .video-box video { height: auto; width: 100%; max-height: 70vh; }
 
 .page.pending { justify-content: center; }
 .page.pending h3 { font-size: 22px; margin: 0 0 16px; }
@@ -659,7 +665,6 @@ body.reader {
 .page.essay.text-only .kicker { margin-bottom: 12px; }
 .zoom-in .page.essay .ess-imgs img { width: auto !important; height: auto !important; flex: 1; min-width: 0; }
 :root[data-design="c"] .page.essay .work-text h4 { font-family: var(--hand); font-weight: 400; font-size: 1.5em; }
-.video-box.wide video { width: 100%; height: auto; }
 
 /* 좁은 화면: 테마·언어·보기 묶음을 여러 줄로 */
 @media (max-width: 640px) {
