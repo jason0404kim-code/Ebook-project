@@ -1,0 +1,41 @@
+// 이북 앱: ../../site 폴더(웹 이북)를 그대로 앱 안에 넣어 보여줍니다.
+plugins { id 'com.android.application' }
+
+def ks = file(System.getenv('EBOOK_KEYSTORE') ?: "${rootDir}/ebook-release.jks")
+
+android {
+    namespace 'kr.yewon.ebook'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'kr.yewon.mindoro.ebook2026'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    sourceSets {
+        main { assets.srcDirs = ['../../site'] }
+    }
+    aaptOptions {
+        noCompress 'mp4'
+        ignoreAssetsPattern '!og-src.html:!icon-src.html:!.*'
+    }
+    signingConfigs {
+        release {
+            storeFile ks
+            storePassword System.getenv('EBOOK_KEYSTORE_PASS')
+            keyAlias 'ebook'
+            keyPassword System.getenv('EBOOK_KEYSTORE_PASS')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks.exists() ? signingConfigs.release : null
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
