@@ -134,7 +134,7 @@ const roleTl = (s) => tlBook.roles.reduce((a, [k, v]) => a.split(k).join(v), rol
 const tlWorks = {};
 for (let k = 1; existsSync(join(root, `manuscript/tl/works-${k}.json`)); k++) Object.assign(tlWorks, JSON.parse(read(`manuscript/tl/works-${k}.json`)));
 // 팀 문서(그림) 번역: 크게 보기에서 보여 줍니다.
-const docBlocks = (bl) => bl.map((b) => b.h ? `<h4>${esc(b.h)}</h4>` : `<p>${esc(b.p)}</p>`).join('');
+const docBlocks = (bl) => bl.map((b) => b.h ? `<h4>${esc(b.h)}</h4>` : b.q ? `<p><b>${esc(b.q)}</b></p>` : `<p>${esc(b.p)}</p>`).join('');
 const teamDocs = { en: JSON.parse(read('manuscript/docs/team-docs.en.json')), tl: JSON.parse(read('manuscript/docs/team-docs.tl.json')) };
 
 // ---------- 읽기 ----------

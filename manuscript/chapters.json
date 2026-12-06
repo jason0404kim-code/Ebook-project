@@ -138,6 +138,34 @@
       ]
      },
      {
+      "k": "doc",
+      "id": "t-education",
+      "title": {
+       "ko": "교육팀 선교작품: 비젼멘토링 & 성경학교",
+       "en": "Education Team: Vision Mentoring & Bible School",
+       "tl": "Education Team: Vision Mentoring at Bible School"
+      },
+      "by": {
+       "ko": "예원의료선교회 교육팀",
+       "en": "Yewon Medical Mission · Education team",
+       "tl": "Yewon Medical Mission · Education team"
+      },
+      "layout": "one",
+      "images": [
+       "education-01.jpg",
+       "education-02.jpg",
+       "education-03.jpg",
+       "education-04.jpg",
+       "education-05.jpg",
+       "education-06.jpg",
+       "education-07.jpg",
+       "education-08.jpg",
+       "education-09.jpg",
+       "education-10.jpg",
+       "education-11.jpg"
+      ]
+     },
+     {
       "k": "video",
       "id": "t-manna",
       "title": {
