@@ -166,6 +166,23 @@
       ]
      },
      {
+      "k": "essay",
+      "id": "p-leejeongeun",
+      "src": "manuscript/essays/lee-jeongeun.json",
+      "name": {
+       "ko": "이정은 집사",
+       "en": "Deaconess Lee Jeongeun",
+       "tl": "Deaconess Lee Jeongeun"
+      },
+      "role": {
+       "ko": "학생검진팀장",
+       "en": "Leader, student check-up team",
+       "tl": "Lider, student check-up team"
+      },
+      "titleEn": "Student Check-ups in God's Big Picture",
+      "titleTl": "Ang Student Check-up sa Malaking Plano ng Diyos"
+     },
+     {
       "k": "video",
       "id": "t-manna",
       "title": {
@@ -238,27 +255,35 @@
       },
       "images": [
        {
-        "src": "ch2/doyun.jpg",
+        "src": "ch2/doyun-art.jpg",
         "alt": {
-         "ko": "밀짚모자를 쓴 농부가 물뿌리개로 포도나무에 물을 주는 그림. 농부 옆에 '하나님', 작은 나무에 '나'라고 적혀 있다",
-         "en": "A farmer in a straw hat waters a small vine. The farmer is labeled 'God' and the vine 'me'",
-         "tl": "Isang magsasakang naka-straw hat na dinidilig ang maliit na puno ng ubas. Nakasulat ang 'Diyos' sa magsasaka at 'ako' sa puno"
+         "ko": "밀짚모자를 쓴 농부가 물뿌리개로 작은 포도나무에 물을 주는 그림. 하늘에는 '하나님', 작은 나무에는 '나'라고 적혀 있고, 왼쪽에 요한복음 15장 5절이 쓰여 있다",
+         "en": "A farmer in a straw hat waters a small vine with a watering can. The sky is labelled 'God' and the small vine 'me', with John 15:5 written on the left",
+         "tl": "Isang magsasakang naka-sombrerong dayami na dinidilig ang maliit na puno ng ubas. May nakasulat na 'Diyos' sa langit at 'ako' sa maliit na puno, at Juan 15:5 sa kaliwa"
+        }
+       },
+       {
+        "src": "ch2/doyun-photo.jpg",
+        "alt": {
+         "ko": "나무 위에 올라앉아 손가락으로 브이를 하는 채도윤",
+         "en": "Chae Doyun sitting up in a tree, making a V sign",
+         "tl": "Si Chae Doyun na nakaupo sa puno, naka-peace sign"
         }
        }
       ],
       "text": {
-       "ko": "<p>요한복음 15장 5절<br>나는 포도나무요 너희는 가지라<br>그가 내 안에, 내가 그 안에 거하면<br>사람이 열매를 많이 맺나니<br>나를 떠나서는 너희가 아무 것도 할 수 없음이라</p>",
-       "en": "<p>John 15:5<br>I am the vine; you are the branches.<br>If you remain in me and I in you,<br>you will bear much fruit;<br>apart from me you can do nothing.</p><p>In the drawing, the farmer is labeled \"God\" and the young vine \"me.\"</p>",
-       "tl": "<p>Juan 15:5<br>Ako ang puno ng ubas, kayo ang mga sanga.<br>Ang nananatili sa akin at ako sa kanya<br>ay mamumunga nang sagana,<br>sapagkat hindi kayo makagagawa ng anuman kung kayo'y hiwalay sa akin.</p><p>Sa guhit, ang magsasaka ay may nakasulat na \"Diyos\" at ang batang puno ng ubas ay \"ako.\"</p>"
+       "ko": "<p>농부되신 하나님이 포도나무되신 예수님과 그 가지인 나에게 물을 주고 돌보아 주시는 모습을 표현했어요.</p><p>나무에 꼭 붙어서 탐스러운 열매를 맺는 예수님의 가지가 되고 싶어요.</p>",
+       "en": "<p>I drew God, the gardener, watering and caring for Jesus, the vine, and for me, His branch.</p><p>I want to be Jesus’ branch, holding tight to the vine and bearing rich, ripe fruit.</p>",
+       "tl": "<p>Iginuhit ko ang Diyos, ang magsasaka, na dinidilig at inaalagaan si Jesus, ang puno ng ubas, at ako, ang Kanyang sanga.</p><p>Gusto kong maging sanga ni Jesus, mahigpit na nakakapit sa puno at namumunga ng hinog at masaganang bunga.</p>"
       }
      },
      {
       "k": "work",
       "id": "k-rahee",
       "title": {
-       "ko": "나는 포도나무요 너희는 가지라",
-       "en": "I Am the Vine, You Are the Branches",
-       "tl": "Ako ang Puno ng Ubas, Kayo ang mga Sanga"
+       "ko": "선교는 끝나도 말씀은 계속 함께!",
+       "en": "The Mission Ends, but the Word Stays With Us!",
+       "tl": "Tapos na ang Misyon, pero Kasama pa rin ang Salita!"
       },
       "name": {
        "ko": "문라희",
@@ -281,18 +306,18 @@
        }
       ],
       "text": {
-       "ko": "<p>선교 티셔츠의 그림 글씨를 하늘과 구름으로 다시 그려, 선교지로 가는 비행기 창밖 풍경으로 담았습니다.</p>",
-       "en": "<p>The lettering from the mission T-shirt, redrawn as sky and clouds and set in the window of the plane to the mission field.</p>",
-       "tl": "<p>Ang sulat sa T-shirt ng misyon, iginuhit muli bilang langit at mga ulap, at inilagay sa bintana ng eroplanong papunta sa misyon.</p>"
+       "ko": "<p>4박 5일의 민도로 선교가 끝나고 한국으로 돌아올 때에 비행기 창문 밖을 바라보았습니다.</p><p>2026년 주제 말씀인 ‘I am the vine, you are the branches.’라는 말씀이 창밖으로 보이는 것 같았습니다. 선교가 끝나더라도 계속 말씀이 함께하는 것을 그림을 통해 표현하고자 했습니다.</p>",
+       "en": "<p>When the five days of the Mindoro mission were over and we were flying back to Korea, I looked out of the airplane window.</p><p>It felt as if the 2026 theme verse, ‘I am the vine, you are the branches,’ was written in the sky outside. I wanted my drawing to show that even when the mission ends, the Word stays with us.</p>",
+       "tl": "<p>Nang matapos ang limang araw ng misyon sa Mindoro at pauwi na kami sa Korea, tumingin ako sa bintana ng eroplano.</p><p>Para bang nakasulat sa langit sa labas ang tema ng 2026, ‘I am the vine, you are the branches.’ Gusto kong ipakita sa aking guhit na kahit tapos na ang misyon, kasama pa rin natin ang Salita.</p>"
       }
      },
      {
       "k": "work",
       "id": "k-eunseo",
       "title": {
-       "ko": "가지는 은서",
-       "en": "Eunseo, a Branch",
-       "tl": "Si Eunseo, Isang Sanga"
+       "ko": "예수님은 포도나무! 가지는 은서! 나도 큰 선교사야!",
+       "en": "Jesus Is the Vine! Eunseo Is a Branch! I’m a Big Missionary Too!",
+       "tl": "Si Jesus ang Puno ng Ubas! Sanga si Eunseo! Malaking Misyonero na rin Ako!"
       },
       "name": {
        "ko": "김은서",
@@ -300,32 +325,40 @@
        "tl": "Kim Eunseo"
       },
       "role": {
-       "ko": "예원교회 다음 세대 · 접수팀",
-       "en": "Yewon Church next generation · Reception team",
-       "tl": "Next generation ng Yewon Church · Reception team"
+       "ko": "예원교회 유치부 다음 세대 · 접수팀",
+       "en": "Yewon Church kindergarten, next generation · Reception team",
+       "tl": "Kindergarten ng Yewon Church, next generation · Reception team"
       },
       "images": [
        {
-        "src": "ch2/eunseo-1.jpg",
+        "src": "ch2/eunseo-photo.jpg",
         "alt": {
-         "ko": "선교 기간에 한 일과 느낀 점을 번호를 붙여 적은 손글씨 일기와 포도송이 그림",
-         "en": "A handwritten diary listing what she did and felt each day, with grape drawings",
-         "tl": "Isang sulat-kamay na diary ng mga ginawa at naramdaman niya bawat araw, may mga guhit na ubas"
+         "ko": "선교 티셔츠를 입은 김은서가 민도로 친구와 나란히 서 있는 사진",
+         "en": "Kim Eunseo in her mission T-shirt standing next to a friend from Mindoro",
+         "tl": "Si Kim Eunseo, suot ang T-shirt ng misyon, nakatayo katabi ng isang kaibigan mula sa Mindoro"
         }
        },
        {
-        "src": "ch2/eunseo-2.jpg",
+        "src": "ch2/eunseo-art1.jpg",
         "alt": {
-         "ko": "'의료선교 제목: 나는 포도나무요 너희는 가지라' 아래 포도알마다 접수, 내과, 소아과, 치과 같은 팀 이름을 적은 포도송이와 '나 주님 선교사야!'라고 말하는 아이 그림",
-         "en": "A grape cluster with a team name on each grape (reception, internal medicine, pediatrics, dental...) and a girl saying 'I'm the Lord's missionary!'",
-         "tl": "Isang kumpol ng ubas na may pangalan ng team sa bawat ubas (reception, internal medicine, pediatrics, dental...) at batang babaeng nagsasabing 'Misyonero ako ng Panginoon!'"
+         "ko": "'의료선교 제목 나는 포도나무요' 글씨 아래 팀 이름이 적힌 포도송이와 '나도 큰 선교사야!'라고 말하는 여자아이 그림",
+         "en": "A bunch of grapes with team names written on it under the words 'Medical mission: I am the vine', and a girl saying 'I’m a big missionary too!'",
+         "tl": "Isang kumpol ng ubas na may mga pangalan ng team sa ilalim ng 'Medical mission: Ako ang puno ng ubas', at isang batang babaeng nagsasabing 'Malaking misyonero na rin ako!'"
+        }
+       },
+       {
+        "src": "ch2/eunseo-art2.jpg",
+        "alt": {
+         "ko": "'가지는 은서' 제목과 함께 선교에서 한 일과 느낀 점을 손글씨로 적고 하트와 포도로 꾸민 그림",
+         "en": "Handwritten notes titled 'Eunseo is a branch' about what she did and felt on the mission, decorated with hearts and grapes",
+         "tl": "Sulat-kamay na may pamagat na 'Sanga si Eunseo' tungkol sa ginawa at naramdaman niya sa misyon, may mga puso at ubas"
         }
        }
       ],
       "text": {
-       "ko": "<p>1. 첫째 날 새벽에 예배드리고 출발했어요.<br>2. 짐을 챙기고 정리했어요.<br>3. 예배드리고 환자를 데려다 줬어요.<br>4. 성경학교를 하고 예배를 드리려고 버스 타고 예원교회로 갔어요.</p><p>1. 나는 첫째 날에는 새벽에 예배드리는 것을 느꼈어요.<br>2. 정리하는 게 재밌었어요.<br>3. 환자를 데려다 주는 게 뿌듯했어요.<br>4. 성경학교 할 때 기대했어요.</p><p>민도로 친구 ATHENA도 생겼어요!</p>",
-       "en": "<p>1. On the first day we worshiped at dawn and left.<br>2. I packed and tidied up.<br>3. We worshiped and I took patients to the doctors.<br>4. After Bible school we took the bus to Yewon Church for worship.</p><p>1. On the first day I felt the dawn worship.<br>2. Tidying up was fun.<br>3. Taking patients to the doctors made me proud.<br>4. I was excited during Bible school.</p><p>I made a new friend in Mindoro, ATHENA!</p>",
-       "tl": "<p>1. Sa unang araw, sumamba kami sa madaling-araw at umalis.<br>2. Nag-impake ako at nag-ayos.<br>3. Sumamba kami at inihatid ko ang mga pasyente sa mga doktor.<br>4. Pagkatapos ng Bible school, sumakay kami ng bus papuntang Yewon Church para sumamba.</p><p>1. Sa unang araw, naramdaman ko ang pagsamba sa madaling-araw.<br>2. Masaya ang mag-ayos.<br>3. Ipinagmalaki ko ang paghahatid ng mga pasyente sa mga doktor.<br>4. Sabik ako noong Bible school.</p><p>Nagkaroon ako ng bagong kaibigan sa Mindoro, si ATHENA!</p>"
+       "ko": "<p><b>은서가 한 일</b><br>1. 첫째 날 새벽에 예배드리고 출발했어요.<br>2. 짐을 챙기고 정리했어요.<br>3. 예배드리고 환자를 데려다 줬어요.<br>4. 성경학교를 하고 예배를 드리려고 버스 타고 예원교회로 갔어요.</p><p><b>은서가 느낀 점</b><br>1. 나는 첫째 날에는 새벽에 예배드리는 것을 느꼈어요.<br>2. 정리하는 게 재밌었어요.<br>3. 환자를 데려다 주는 게 뿌듯했어요.<br>4. 성경학교 할 때 기대했어요.</p><p>민도로 친구 ATHENA도 생겼어요!</p>",
+       "en": "<p><b>What Eunseo did</b><br>1. On the first day we worshiped at dawn and left.<br>2. I packed and tidied up.<br>3. We worshiped and I took patients to the doctors.<br>4. After Bible school we took the bus to Yewon Church for worship.</p><p><b>What Eunseo felt</b><br>1. On the first day I felt the dawn worship.<br>2. Tidying up was fun.<br>3. Taking patients to the doctors made me proud.<br>4. I was excited during Bible school.</p><p>I made a new friend in Mindoro, ATHENA!</p>",
+       "tl": "<p><b>Ang ginawa ni Eunseo</b><br>1. Sa unang araw, sumamba kami sa madaling-araw at umalis.<br>2. Nag-impake ako at nag-ayos.<br>3. Sumamba kami at inihatid ko ang mga pasyente sa mga doktor.<br>4. Pagkatapos ng Bible school, sumakay kami ng bus papuntang Yewon Church para sumamba.</p><p><b>Ang naramdaman ni Eunseo</b><br>1. Sa unang araw, naramdaman ko ang pagsamba sa madaling-araw.<br>2. Masaya ang mag-ayos.<br>3. Ipinagmalaki ko ang paghahatid ng mga pasyente sa mga doktor.<br>4. Sabik ako noong Bible school.</p><p>Nagkaroon ako ng bagong kaibigan sa Mindoro, si ATHENA!</p>"
       }
      },
      {
@@ -348,18 +381,26 @@
       },
       "images": [
        {
-        "src": "ch2/yunsu.jpg",
+        "src": "ch2/yunsu-art.jpg",
         "alt": {
-         "ko": "포도나무로 둘러싸인 민도로 예원교회 그림. 'Puno ng ubas', 'I'm the vine you are the branches. John 15:5', '생명의 열매 A fruits of life'라고 적혀 있다",
-         "en": "Mindoro Yewon Church surrounded by grapevines, labeled 'Puno ng ubas', 'I'm the vine you are the branches. John 15:5' and 'A fruits of life'",
-         "tl": "Ang Mindoro Yewon Church na napapalibutan ng mga puno ng ubas, may nakasulat na 'Puno ng ubas', 'I'm the vine you are the branches. John 15:5' at 'A fruits of life'"
+         "ko": "포도나무가 둘러싼 'mindoro yewon church'를 가운데 둔 게임 화면 같은 그림. 아래에서 손가락이 노란 버튼을 가리키며 '무엇을 선택하시겠습니까??'라고 묻고, 오른쪽 아래에 '생명의 열매 A fruits of life'라고 적혀 있다",
+         "en": "A drawing like a game screen, with 'mindoro yewon church' in the middle, surrounded by grapevines. At the bottom a finger points at a yellow button asking 'What will you choose??', and 'A fruits of life' is written at the lower right",
+         "tl": "Isang guhit na parang screen ng laro, may 'mindoro yewon church' sa gitna na napapalibutan ng mga puno ng ubas. Sa ibaba, may daliring nakaturo sa dilaw na button na nagtatanong 'Ano ang pipiliin mo??', at 'A fruits of life' sa kanang ibaba"
+        }
+       },
+       {
+        "src": "ch2/yunsu-photo.jpg",
+        "alt": {
+         "ko": "선교 현장에서 김윤수가 봉사자들과 함께 종이를 들여다보는 사진",
+         "en": "Kim Yunsu looking over a paper with volunteers during the mission",
+         "tl": "Si Kim Yunsu na tinitingnan ang isang papel kasama ang mga volunteer sa misyon"
         }
        }
       ],
       "text": {
-       "ko": "<p>포도나무가 둘러싼 민도로 예원교회. 아래에는 손가락이 '천국'을 가리키며 묻습니다. \"천국을 선택하시겠습니까??\"</p>",
-       "en": "<p>Mindoro Yewon Church wrapped in grapevines. Below, a finger points to \"heaven\" and asks: \"Will you choose heaven??\"</p>",
-       "tl": "<p>Ang Mindoro Yewon Church na binalot ng mga puno ng ubas. Sa ibaba, may daliring nakaturo sa \"langit\" at nagtatanong: \"Pipiliin mo ba ang langit??\"</p>"
+       "ko": "<p>포도나무가 둘러싼 민도로 예원교회를 중심으로 2026 민도로 선교를 게임으로 표현했습니다. 아래에는 손가락이 ‘천국 버튼’을 가리키며 묻습니다. “무엇을 선택하시겠습니까?”</p>",
+       "en": "<p>I turned the 2026 Mindoro mission into a game, centred on Mindoro Yewon Church surrounded by grapevines. At the bottom a finger points at the ‘Heaven button’ and asks: “What will you choose?”</p>",
+       "tl": "<p>Ginawa kong laro ang 2026 Mindoro mission, na nakasentro sa Mindoro Yewon Church na napapalibutan ng mga puno ng ubas. Sa ibaba, may daliring nakaturo sa ‘Heaven button’ at nagtatanong: “Ano ang pipiliin mo?”</p>"
       }
      }
     ]
@@ -382,9 +423,9 @@
      "tl": "Kayo'y aking pinili at hinirang (Juan 15:16)"
     },
     "intro": {
-     "ko": "통역으로, 검진으로, 진료로 섬긴 한 사람 한 사람의 고백입니다.",
-     "en": "Personal testimonies from those who served as interpreters, at the school check-ups, and in the clinic.",
-     "tl": "Mga personal na patotoo ng mga naglingkod bilang interpreter, sa check-up ng mga estudyante, at sa clinic."
+     "ko": "통역으로, 진료실에서, 간호로 섬긴 한 사람 한 사람의 고백입니다.",
+     "en": "Personal testimonies from those who served as interpreters, in the clinic, and as nurses.",
+     "tl": "Mga personal na patotoo ng mga naglingkod bilang interpreter, sa clinic, at bilang nurse."
     },
     "items": [
      {
@@ -417,23 +458,6 @@
      },
      {
       "k": "essay",
-      "id": "p-leejeongeun",
-      "src": "manuscript/essays/lee-jeongeun.json",
-      "name": {
-       "ko": "이정은 집사",
-       "en": "Deaconess Lee Jeongeun",
-       "tl": "Deaconess Lee Jeongeun"
-      },
-      "role": {
-       "ko": "학생검진팀장",
-       "en": "Leader, student check-up team",
-       "tl": "Lider, student check-up team"
-      },
-      "titleEn": "Student Check-ups in God's Big Picture",
-      "titleTl": "Ang Student Check-up sa Malaking Plano ng Diyos"
-     },
-     {
-      "k": "essay",
       "id": "p-yoonseongwon",
       "src": "manuscript/essays/yoon-seongwon.json",
       "name": {
@@ -451,6 +475,23 @@
        "en": "My First Mission",
        "tl": "Ang Una Kong Misyon"
       }
+     },
+     {
+      "k": "essay",
+      "id": "p-parkeunsun",
+      "src": "manuscript/essays/park-eunsun.json",
+      "name": {
+       "ko": "박은선",
+       "en": "Park Eunsun",
+       "tl": "Park Eunsun"
+      },
+      "role": {
+       "ko": "내과팀 · 간호사",
+       "en": "Internal medicine team · Nurse",
+       "tl": "Internal medicine team · Nurse"
+      },
+      "titleEn": "I Came to Know That God Loves Me",
+      "titleTl": "Natiyak Kong Mahal Ako ng Diyos"
      }
     ]
    }

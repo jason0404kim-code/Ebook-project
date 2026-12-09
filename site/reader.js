@@ -57,12 +57,12 @@
       if (p.orig === 'en') note = ui('trEn'); else if (p.orig === 'ko') note = ui('trKo'); else if (p.transcribed) note = ui('transcribed');
     }
     var n = imgs.length;
-    var land = n === 2 && imgs.every(function (im) { return im.w > im.h; });
+    var land = (n === 2 || n === 3) && imgs.every(function (im) { return im.w > im.h; });
     var cls = 'art' + (n > 1 ? ' many n' + n : '') + (land ? ' stack' : '');
     // 그림 칸 크기를 숫자로 미리 정해 둡니다. 그림이 다 내려받아지기 전에도 쪽 나누기가 같도록.
     var CW = 340, GAP = 6;
     var maxW = n === 1 || land ? CW : (CW - GAP) / 2;
-    var maxH = artH ? (land || n === 4 ? (artH - GAP) / 2 : artH) : 0;
+    var maxH = artH ? (land ? (artH - GAP * (n - 1)) / n : n === 4 ? (artH - GAP) / 2 : artH) : 0;
     var art = '<div class="' + cls + '" style="--n:' + n + '">' + imgs.map(function (im) {
       var size = '';
       if (artH) {

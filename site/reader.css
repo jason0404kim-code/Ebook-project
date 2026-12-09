@@ -281,7 +281,7 @@ body.reader {
 }
 .art.many img { max-width: calc((100% - 6px * (var(--n) - 1)) / var(--n)); }
 .art.many.stack { flex-direction: column; }
-.art.many.stack img { max-width: 100%; max-height: calc((var(--art, 260px) - 6px) / 2); }
+.art.many.stack img { max-width: 100%; max-height: calc((var(--art, 260px) - 6px * (var(--n) - 1)) / var(--n)); }
 .art.n4 { flex-wrap: wrap; }
 .art.n4 img { max-width: calc(50% - 3px); max-height: calc((var(--art, 260px) - 6px) / 2); }
 .work-text { flex: none; }
