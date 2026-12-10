@@ -402,6 +402,23 @@
        "en": "<p>I turned the 2026 Mindoro mission into a game, centred on Mindoro Yewon Church surrounded by grapevines. At the bottom a finger points at the ‘Heaven button’ and asks: “What will you choose?”</p>",
        "tl": "<p>Ginawa kong laro ang 2026 Mindoro mission, na nakasentro sa Mindoro Yewon Church na napapalibutan ng mga puno ng ubas. Sa ibaba, may daliring nakaturo sa ‘Heaven button’ at nagtatanong: “Ano ang pipiliin mo?”</p>"
       }
+     },
+     {
+      "k": "essay",
+      "id": "k-yunsu-note",
+      "src": "manuscript/essays/kim-yunsu.json",
+      "name": {
+       "ko": "김윤수",
+       "en": "Kim Yunsu",
+       "tl": "Kim Yunsu"
+      },
+      "role": {
+       "ko": "예원교회 다음 세대 · 접수팀",
+       "en": "Yewon Church next generation · Reception team",
+       "tl": "Next generation ng Yewon Church · Reception team"
+      },
+      "titleEn": "A Fruit of Life · About My Drawing",
+      "titleTl": "Isang Bunga ng Buhay · Tungkol sa Aking Guhit"
      }
     ]
    },
