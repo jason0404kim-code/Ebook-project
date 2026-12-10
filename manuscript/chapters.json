@@ -331,14 +331,6 @@
       },
       "images": [
        {
-        "src": "ch2/eunseo-photo.jpg",
-        "alt": {
-         "ko": "선교 티셔츠를 입은 김은서가 민도로 친구와 나란히 서 있는 사진",
-         "en": "Kim Eunseo in her mission T-shirt standing next to a friend from Mindoro",
-         "tl": "Si Kim Eunseo, suot ang T-shirt ng misyon, nakatayo katabi ng isang kaibigan mula sa Mindoro"
-        }
-       },
-       {
         "src": "ch2/eunseo-art1.jpg",
         "alt": {
          "ko": "'의료선교 제목 나는 포도나무요' 글씨 아래 팀 이름이 적힌 포도송이와 '나도 큰 선교사야!'라고 말하는 여자아이 그림",
@@ -356,10 +348,11 @@
        }
       ],
       "text": {
-       "ko": "<p><b>은서가 한 일</b><br>1. 첫째 날 새벽에 예배드리고 출발했어요.<br>2. 짐을 챙기고 정리했어요.<br>3. 예배드리고 환자를 데려다 줬어요.<br>4. 성경학교를 하고 예배를 드리려고 버스 타고 예원교회로 갔어요.</p><p><b>은서가 느낀 점</b><br>1. 나는 첫째 날에는 새벽에 예배드리는 것을 느꼈어요.<br>2. 정리하는 게 재밌었어요.<br>3. 환자를 데려다 주는 게 뿌듯했어요.<br>4. 성경학교 할 때 기대했어요.</p><p>민도로 친구 ATHENA도 생겼어요!</p>",
-       "en": "<p><b>What Eunseo did</b><br>1. On the first day we worshiped at dawn and left.<br>2. I packed and tidied up.<br>3. We worshiped and I took patients to the doctors.<br>4. After Bible school we took the bus to Yewon Church for worship.</p><p><b>What Eunseo felt</b><br>1. On the first day I felt the dawn worship.<br>2. Tidying up was fun.<br>3. Taking patients to the doctors made me proud.<br>4. I was excited during Bible school.</p><p>I made a new friend in Mindoro, ATHENA!</p>",
-       "tl": "<p><b>Ang ginawa ni Eunseo</b><br>1. Sa unang araw, sumamba kami sa madaling-araw at umalis.<br>2. Nag-impake ako at nag-ayos.<br>3. Sumamba kami at inihatid ko ang mga pasyente sa mga doktor.<br>4. Pagkatapos ng Bible school, sumakay kami ng bus papuntang Yewon Church para sumamba.</p><p><b>Ang naramdaman ni Eunseo</b><br>1. Sa unang araw, naramdaman ko ang pagsamba sa madaling-araw.<br>2. Masaya ang mag-ayos.<br>3. Ipinagmalaki ko ang paghahatid ng mga pasyente sa mga doktor.<br>4. Sabik ako noong Bible school.</p><p>Nagkaroon ako ng bagong kaibigan sa Mindoro, si ATHENA!</p>"
-      }
+       "ko": "<p><b>은서가 한 일</b><br>1. 첫째 날 새벽에 예배드리고 출발했어요.<br>2. 짐을 챙기고 정리했어요.<br>3. 예배드리고 환자를 데려다 줬어요.<br>4. 성경학교를 하고 예배를 드리려고 버스 타고 예원교회로 갔어요.</p><p><b>은서가 느낀 점</b><br>1. 나는 첫째 날에는 새벽에 예배드리는 것을 느꼈어요.<br>2. 정리하는 게 재밌었어요.<br>3. 환자를 데려다 주는 게 뿌듯했어요.<br>4. 성경학교 할 때 기대했어요.</p><figure class=\"wt-fig\"><img src=\"images/ch2/eunseo-photo.jpg\" width=\"843\" height=\"477\" alt=\"선교 현장에서 김은서가 민도로 친구와 함께 서 있는 사진\"></figure><p>민도로 친구 ATHENA도 생겼어요!</p>",
+       "en": "<p><b>What Eunseo did</b><br>1. On the first day we worshiped at dawn and left.<br>2. I packed and tidied up.<br>3. We worshiped and I took patients to the doctors.<br>4. After Bible school we took the bus to Yewon Church for worship.</p><p><b>What Eunseo felt</b><br>1. On the first day I felt the dawn worship.<br>2. Tidying up was fun.<br>3. Taking patients to the doctors made me proud.<br>4. I was excited during Bible school.</p><figure class=\"wt-fig\"><img src=\"images/ch2/eunseo-photo.jpg\" width=\"843\" height=\"477\" alt=\"Kim Eunseo standing with a friend in Mindoro during the mission\"></figure><p>I made a new friend in Mindoro, ATHENA!</p>",
+       "tl": "<p><b>Ang ginawa ni Eunseo</b><br>1. Sa unang araw, sumamba kami sa madaling-araw at umalis.<br>2. Nag-impake ako at nag-ayos.<br>3. Sumamba kami at inihatid ko ang mga pasyente sa mga doktor.<br>4. Pagkatapos ng Bible school, sumakay kami ng bus papuntang Yewon Church para sumamba.</p><p><b>Ang naramdaman ni Eunseo</b><br>1. Sa unang araw, naramdaman ko ang pagsamba sa madaling-araw.<br>2. Masaya ang mag-ayos.<br>3. Ipinagmalaki ko ang paghahatid ng mga pasyente sa mga doktor.<br>4. Sabik ako noong Bible school.</p><figure class=\"wt-fig\"><img src=\"images/ch2/eunseo-photo.jpg\" width=\"843\" height=\"477\" alt=\"Si Kim Eunseo na nakatayo kasama ang isang kaibigan sa Mindoro sa misyon\"></figure><p>Nagkaroon ako ng bagong kaibigan sa Mindoro, si ATHENA!</p>"
+      },
+      "layout": "artFirst"
      },
      {
       "k": "work",
@@ -387,38 +380,14 @@
          "en": "A drawing like a game screen, with 'mindoro yewon church' in the middle, surrounded by grapevines. At the bottom a finger points at a yellow button asking 'What will you choose??', and 'A fruits of life' is written at the lower right",
          "tl": "Isang guhit na parang screen ng laro, may 'mindoro yewon church' sa gitna na napapalibutan ng mga puno ng ubas. Sa ibaba, may daliring nakaturo sa dilaw na button na nagtatanong 'Ano ang pipiliin mo??', at 'A fruits of life' sa kanang ibaba"
         }
-       },
-       {
-        "src": "ch2/yunsu-photo.jpg",
-        "alt": {
-         "ko": "선교 현장에서 김윤수가 봉사자들과 함께 종이를 들여다보는 사진",
-         "en": "Kim Yunsu looking over a paper with volunteers during the mission",
-         "tl": "Si Kim Yunsu na tinitingnan ang isang papel kasama ang mga volunteer sa misyon"
-        }
        }
       ],
       "text": {
-       "ko": "<p>포도나무가 둘러싼 민도로 예원교회를 중심으로 2026 민도로 선교를 게임으로 표현했습니다. 아래에는 손가락이 ‘천국 버튼’을 가리키며 묻습니다. “무엇을 선택하시겠습니까?”</p>",
-       "en": "<p>I turned the 2026 Mindoro mission into a game, centred on Mindoro Yewon Church surrounded by grapevines. At the bottom a finger points at the ‘Heaven button’ and asks: “What will you choose?”</p>",
-       "tl": "<p>Ginawa kong laro ang 2026 Mindoro mission, na nakasentro sa Mindoro Yewon Church na napapalibutan ng mga puno ng ubas. Sa ibaba, may daliring nakaturo sa ‘Heaven button’ at nagtatanong: “Ano ang pipiliin mo?”</p>"
-      }
-     },
-     {
-      "k": "essay",
-      "id": "k-yunsu-note",
-      "src": "manuscript/essays/kim-yunsu.json",
-      "name": {
-       "ko": "김윤수",
-       "en": "Kim Yunsu",
-       "tl": "Kim Yunsu"
+       "ko": "<figure class=\"wt-fig left\"><img src=\"images/ch2/yunsu-note.jpg\" width=\"740\" height=\"644\" alt=\"김윤수의 그림 설명: 교회와 포도나무 교육관에 하늘색 테두리, 고양이와 십자가에 손글씨 표시\"></figure><p>이번 선교 주제인 ‘나는 포도나무요 너희는 가지라(요 15:5)’ 말씀을 민도로 예원교회 안에 영어로 적어 보았습니다. 민도로 예원교회에 선교 주제 말씀이 그대로 성취되어 좋은 포도나무 열매가 가득한 모습을 그렸습니다. 교회 왼쪽에 파란 지붕 건물은 포도나무 교육관입니다. 따갈로그어로 Puno ng ubas라고 해서 교육관을 표기했고요. 저 파란 지붕 아래 2층에 가 봤었는데, 의자 아래에서 제가 직접 만났던 고양이도 그렸습니다.</p><div class=\"wt-clear\"></div><p>민도로 교회 위에는 십자가가 선명하게 보일 텐데요, 교회 위에 있는 십자가는 초림하신 예수 그리스도의 십자가를 생각하며 그렸습니다. 그리고 그림의 중앙에 보시면 빨간색과 노란색으로 색칠을 했는데, 보라색 선을 보시면 숨은 큰 십자가가 있습니다. 이건 재림하실 예수님을 생각하며 그렸습니다. 재림하실 예수님은 언제 오실지 알 수 없어서 십자가의 크기도 가늠할 수 없이 크다는 의미로 크게 그렸습니다.</p><p>오른쪽 위에 노란색 부분은 천국을 생각한 건데요, 천국은 성경을 읽기도 하고 행복하고 여유로워 보이는 사람들의 모습이 보이지만, 왼쪽 회색 부분은 지옥을 표현했는데요, 여긴 사람의 모습이 보이지 않습니다. 흑암에 가려져서 안 보이는 거예요.</p><figure class=\"wt-fig right-f\"><img src=\"images/ch2/yunsu-cross.jpg\" width=\"887\" height=\"690\" alt=\"김윤수의 그림에 보라색 선으로 숨은 큰 십자가를 표시한 설명 그림\"></figure><p>민도로 교회 앞쪽에 천국 버튼은 밝게 빛나고 활성화되어 있고, 그 옆에 빨간 버튼은 지옥인데 글씨조차 보이지 않습니다. 왜냐면 저는 구원받은 생명의 열매를 가졌으니까 지옥 버튼은 아예 잠금 처리된 거예요.</p><p>처음에 그릴 때는 민도로 교회와 교육관을 그리고 포도 열매를 그리는 것까지만 했었는데, 그림을 그리다 보니까 더 많은 아이디어들이 나와서 한 장에 표현해 봤습니다.</p>",
+       "en": "<figure class=\"wt-fig left\"><img src=\"images/ch2/yunsu-note.jpg\" width=\"740\" height=\"644\" alt=\"Kim Yunsu's notes on the drawing: the church and the Vine education hall outlined in light blue, with handwritten labels for the cat and the cross\"></figure><p>Inside Mindoro Yewon Church I wrote this mission’s theme verse in English: ‘I am the vine; you are the branches (John 15:5).’ I drew Mindoro Yewon Church full of good grapes, as if the theme verse had come true there. The building with the blue roof on the left of the church is the Vine education hall. I labelled it in Tagalog, Puno ng ubas. I went up to the second floor under that blue roof, and I also drew the cat I met there under a chair.</p><div class=\"wt-clear\"></div><p>You can see a clear cross on top of Mindoro church. I drew that cross thinking of the cross of Jesus Christ, who came the first time. In the middle of the picture I coloured red and yellow, and if you follow the purple lines there is a big hidden cross. I drew it thinking of Jesus, who will come again. No one knows when He will come again, so I made the cross very big, to mean it is too big to measure.</p><p>The yellow part at the top right is heaven. In heaven you can see people reading the Bible, happy and at ease. The grey part on the left is hell, and there you can’t see any people. They are hidden in the darkness, so you can’t see them.</p><figure class=\"wt-fig right-f\"><img src=\"images/ch2/yunsu-cross.jpg\" width=\"887\" height=\"690\" alt=\"Kim Yunsu's drawing with the hidden large cross traced in purple lines\"></figure><p>In front of Mindoro church the Heaven button is shining brightly and switched on. The red button next to it is hell, and you can’t even read the words on it. That’s because I have the fruit of life, I am saved, so the hell button is locked for good.</p><p>When I started, I was only going to draw Mindoro church, the education hall and the grapes. But as I kept drawing, more and more ideas came, so I put them all on one page.</p>",
+       "tl": "<figure class=\"wt-fig left\"><img src=\"images/ch2/yunsu-note.jpg\" width=\"740\" height=\"644\" alt=\"Mga tala ni Kim Yunsu sa guhit: ang simbahan at ang Vine education hall na may balangkas na mapusyaw na asul, at sulat-kamay na marka sa pusa at sa krus\"></figure><p>Sa loob ng Mindoro Yewon Church, isinulat ko sa Ingles ang talata ng tema ng misyong ito: ‘Ako ang puno ng ubas; kayo ang mga sanga (Juan 15:5).’ Iginuhit ko ang Mindoro Yewon Church na puno ng magagandang bunga ng ubas, na parang natupad doon ang talata ng tema. Ang gusaling may asul na bubong sa kaliwa ng simbahan ay ang Vine education hall. Nilagyan ko ito ng pangalang Tagalog, Puno ng ubas. Umakyat ako sa ikalawang palapag sa ilalim ng asul na bubong na iyon, at iginuhit ko rin ang pusang nakilala ko roon sa ilalim ng upuan.</p><div class=\"wt-clear\"></div><p>Makikita ninyo ang malinaw na krus sa ibabaw ng Mindoro church. Iginuhit ko ang krus na iyon habang iniisip ang krus ni Jesu-Cristo na dumating sa unang pagkakataon. Sa gitna ng larawan, kinulayan ko ng pula at dilaw, at kung susundan ninyo ang mga linyang lila, may malaking nakatagong krus. Iginuhit ko ito habang iniisip si Jesus na muling darating. Walang nakaaalam kung kailan Siya muling darating, kaya ginawa kong napakalaki ang krus, ibig sabihin ay hindi ito masusukat.</p><p>Ang dilaw na bahagi sa kanang itaas ay ang langit. Sa langit, makikita ang mga taong nagbabasa ng Biblia, masaya at panatag. Ang kulay-abong bahagi sa kaliwa ay ang impiyerno, at doon ay walang makikitang tao. Natatakpan sila ng kadiliman kaya hindi sila makita.</p><figure class=\"wt-fig right-f\"><img src=\"images/ch2/yunsu-cross.jpg\" width=\"887\" height=\"690\" alt=\"Ang guhit ni Kim Yunsu na may malaking nakatagong krus na minarkahan ng mga linyang lila\"></figure><p>Sa harap ng Mindoro church, maliwanag na kumikinang at nakabukas ang Heaven button. Ang pulang button sa tabi nito ay impiyerno, at hindi man lang mabasa ang nakasulat dito. Dahil mayroon akong bunga ng buhay at ligtas na ako, kaya tuluyan nang naka-lock ang button ng impiyerno.</p><p>Noong nagsimula ako, ang balak ko lang ay iguhit ang Mindoro church, ang education hall at ang mga ubas. Pero habang gumuguhit ako, dumami nang dumami ang mga ideya, kaya isinama ko silang lahat sa isang pahina.</p>"
       },
-      "role": {
-       "ko": "예원교회 다음 세대 · 접수팀",
-       "en": "Yewon Church next generation · Reception team",
-       "tl": "Next generation ng Yewon Church · Reception team"
-      },
-      "titleEn": "A Fruit of Life · About My Drawing",
-      "titleTl": "Isang Bunga ng Buhay · Tungkol sa Aking Guhit"
+      "layout": "artFirst"
      }
     ]
    },

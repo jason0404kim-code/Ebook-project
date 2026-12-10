@@ -287,7 +287,7 @@ for (const sec of c2.sections) {
     } else if (it.k === 'work') {
       const ims = it.images.map((im) => ({ ko: img('images/' + im.src, im.alt.ko), en: img('images/' + im.src, im.alt.en), tl: img('images/' + im.src, im.alt.tl || im.alt.en) }));
       pages.push({
-        k: 'work', id: it.id, part: sec.id,
+        k: 'work', id: it.id, part: sec.id, layout: it.layout,
         title: it.title, name: it.name, role: it.role,
         img: { ko: ims.map((x) => x.ko), orig: ims.map((x) => x.en), tl: ims.map((x) => x.tl) },
         orig: 'ko', transcribed: false,

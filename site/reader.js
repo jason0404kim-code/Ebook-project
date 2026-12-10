@@ -159,6 +159,7 @@
         if (item.part === 'fill') return '<div class="page fill"><div class="fill-mark" aria-hidden="true"></div>' + folio + '</div>';
         var w = workParts(p, item.part === 'text' ? 0 : (item.art || 260));
         var style = (item.fs ? 'font-size:' + item.fs + 'px;' : '') + (item.art ? '--art:' + item.art + 'px;' : '');
+        if (item.part === 'artonly') return '<div class="page work art-first" style="' + style + '">' + w.head + w.art + folio + '</div>';
         if (item.part === 'first') return '<div class="page work first" style="' + style + '">' + w.head + w.art + '<div class="work-text">' + item.html + '</div>' + folio + '</div>';
         if (item.part === 'text') return '<div class="page work text-only" style="' + style + '"><p class="kicker">' + esc(tx(p.title)) + ' · ' + esc(ui('cont')) + '</p><div class="work-text">' + item.html + '</div>' + folio + '</div>';
         if (item.part === 'fill') return '<div class="page fill"><div class="fill-mark" aria-hidden="true"></div>' + folio + '</div>';
@@ -216,7 +217,24 @@
     return html;
   }
 
+  // 첫 장 = 제목 + 그림만(쪽에 들어가는 한 크게), 둘째 장 = 글 전부(글 사이 사진 포함). 글자는 들어가는 한 크게.
+  function splitArtFirst(p) {
+    var art = 240, fs = 6;
+    for (var a = 640; a >= 240; a -= 10) {
+      meas.innerHTML = itemHtml({ p: p, part: 'artonly', art: a }, 1);
+      var pg = meas.firstChild, ar = pg.querySelector('.art').getBoundingClientRect(), pr = pg.getBoundingClientRect();
+      if (!over(pg) && ar.bottom <= pr.bottom - parseFloat(getComputedStyle(pg).paddingBottom) - 6) { art = a; break; }
+    }
+    var html = workParts(p, 0).text;
+    for (var f = 14; f >= 6; f -= 0.25) {
+      meas.innerHTML = itemHtml({ p: p, part: 'text', fs: f, html: html }, 1);
+      if (!over(meas.firstChild)) { fs = f; break; }
+    }
+    return [{ p: p, part: 'artonly', art: art }, { p: p, part: 'text', fs: fs, html: html }];
+  }
+
   function splitWork(p) {
+    if (p.layout === 'artFirst') return splitArtFirst(p);
     var U = units(workParts(p, 0).text);
     // 글자 크기 fs, 그림 높이 art로 2장이 되는지. 되면 첫 장에 넣을 조각 수를 돌려줍니다.
     function tryFit(fs, art) {
@@ -298,6 +316,7 @@
     SRC.forEach(function (p) {
       if (p.k !== 'work') return;
       var need = false;
+      if (p.layout === 'artFirst') { plan[p.id] = true; return; }
       ['ko', 'en', 'tl'].forEach(function (l) {
         var it = withLang(l, function () { return fitsFull(p); });
         fullCache[key + '|' + l + '|' + p.id] = it;

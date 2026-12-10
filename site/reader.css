@@ -689,3 +689,12 @@ body.bars-hidden .stage { padding-top: 6px; }
 @media (max-width: 640px) {
   .bars-hide { margin-left: 4px; }
 }
+
+/* 그림 먼저(art-first): 첫 장은 제목 + 그림만, 둘째 장은 글과 글 사이 사진 */
+.page.work.art-first .art { flex: none; margin: auto 0; }
+.page.work.art-first .art.many.stack { gap: 10px; }
+.work-text .wt-fig { margin: 0.2em 0 0.7em; }
+.work-text .wt-fig img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.work-text .wt-fig.left { float: left; width: 40%; margin: 0.15em 0.9em 0.4em 0; }
+.work-text .wt-fig.right-f { float: right; width: 52%; margin: 0.3em 0 0.3em 0.9em; }
+.work-text .wt-clear { clear: both; }
