@@ -156,15 +156,15 @@ const pages = [
   { k: 'mission', id: 'mission', data: mission.mission },
   { k: 'messages', id: 'messages', data: mission.messages },
 ];
-// 1장(민도로·라구나 예원교회) 아래에 1·2·3부, 2장(예원교회 의료선교국)은 manuscript/chapters.json
+// 책의 짜임(1·2·3부와 그 안의 묶음)은 manuscript/chapters.json.
+// 민도로·라구나 작품(w01~w28)은 원고에서 읽어 두었다가 chapters.json이 부르는 자리에 넣습니다.
 const book2 = JSON.parse(read('manuscript/chapters.json'));
 const chPage = (c) => ({ k: 'chapter', id: c.id, no: c.no, title: c.title, sub: c.sub });
-pages.push(chPage(book2.ch1));
 const jumps = [
   { id: 'mission', label: { ko: '선교 이야기', en: 'The Mission', tl: 'Ang Misyon' } },
-  { id: book2.ch1.id, label: book2.ch1.no, children: [] },
 ];
 let workNo = 0;
+const localWorks = {};
 
 ko.forEach((ch, ci) => {
   const ech = en[ci];
@@ -175,14 +175,6 @@ ko.forEach((ch, ci) => {
     const emName = ech.title.replace(/^Part \d\.\s*/, '');
     const id = `part-${n}`;
     const tp = tlBook.parts[n];
-    pages.push({
-      k: 'part', id, n: +n,
-      no: { ko: `${n}부`, en: `Part ${n}`, tl: tp.no },
-      title: { ko: part[2], en: emName, tl: tp.title },
-      verse: { ko: kp.verse, en: ep.verse, tl: tp.verse },
-      html: { ko: blocks(kp.intro), en: blocks(ep.intro), tl: `<p>${esc(tp.intro)}</p>` },
-    });
-    jumps[1].children.push({ id, label: { ko: `${n}. ${part[2]}`, en: `${n}. ${emName}`, tl: `${n}. ${tp.title}` } });
     for (const wk of kp.works) {
       workNo++;
       const wid = `w${String(workNo).padStart(2, '0')}`;
@@ -224,26 +216,50 @@ ko.forEach((ch, ci) => {
           tl: o.lang === 'tl' ? fmt(o.paras) : fmt(tw.paras),
         },
       };
-      pages.push(page);
+      localWorks[wid] = page;
     }
   }
 });
-// ---------- 2장 ----------
-const c2 = book2.ch2;
-pages.push(chPage(c2));
-const ch2Jump = { id: c2.id, label: c2.no, children: [] };
-jumps.push(ch2Jump);
+// ---------- 1·2·3부 ----------
 const pick = (o, l) => (o && (o[l] || o.ko)) || '';
+const usedWorks = new Set();
+for (const c2 of book2.parts) {
+pages.push(chPage(c2));
+const ch2Jump = { id: c2.id, label: { ko: `${c2.no.ko} ${c2.title.ko}`, en: `${c2.no.en} · ${c2.title.en}`, tl: `${c2.no.tl} · ${c2.title.tl}` }, children: [] };
+jumps.push(ch2Jump);
 for (const sec of c2.sections) {
   const sn = ch2Jump.children.length + 1;
-  ch2Jump.children.push({ id: sec.id, label: { ko: `${sn}. ${sec.no.ko}`, en: `${sn}. ${sec.no.en}`, tl: `${sn}. ${sec.no.tl}` } });
+  if (c2.sections.length > 1) ch2Jump.children.push({ id: sec.id, label: { ko: `${sn}. ${sec.no.ko}`, en: `${sn}. ${sec.no.en}`, tl: `${sn}. ${sec.no.tl}` } });
   pages.push({
     k: 'part', id: sec.id, n: sec.id,
     no: sec.no, title: sec.title, verse: sec.verse,
     html: { ko: `<p>${esc(sec.intro.ko)}</p>`, en: `<p>${esc(sec.intro.en)}</p>`, tl: `<p>${esc(sec.intro.tl)}</p>` },
   });
   for (const it of sec.items) {
-    if (it.k === 'doc') {
+    if (it.k === 'w') {
+      const w = localWorks[it.id];
+      if (!w) throw new Error(`${it.id} 작품이 원고에 없습니다`);
+      usedWorks.add(it.id);
+      pages.push({ ...w, part: sec.id });
+    } else if (it.k === 'poster') {
+      // 라구나 작품: 직접 꾸민 쪽을 그대로(한국어판 그림 / 영어 원본 그림), 따로 글은 넣지 않음
+      const w = localWorks[it.work];
+      if (!w) throw new Error(`${it.work} 작품이 원고에 없습니다`);
+      usedWorks.add(it.work);
+      const per = it.layout === 'two' ? 2 : 1;
+      const total = Math.ceil(it.images.length / per);
+      const by = { ko: `${w.name.ko} · ${w.role.ko}`, en: `${w.name.en} · ${w.role.en}`, tl: `${w.name.tl} · ${w.role.tl}` };
+      for (let i = 0; i < total; i++) {
+        pages.push({
+          k: 'doc', id: i === 0 ? it.work : `${it.work}-${i + 1}`, group: it.work, n: i + 1, total,
+          title: w.title, by, layout: it.layout, poster: true,
+          imgs: {
+            ko: it.images.slice(i * per, i * per + per).map((f) => img('images/' + f, '')),
+            orig: it.imagesOrig.slice(i * per, i * per + per).map((f) => img('images/' + f, '')),
+          },
+        });
+      }
+    } else if (it.k === 'doc') {
       const per = it.layout === 'two' ? 2 : 1;
       const total = Math.ceil(it.images.length / per);
       for (let i = 0; i < total; i++) {
@@ -296,6 +312,9 @@ for (const sec of c2.sections) {
     }
   }
 }
+}
+const missing = Object.keys(localWorks).filter((k) => !usedWorks.has(k));
+if (missing.length) throw new Error(`책에 넣지 않은 작품: ${missing.join(', ')}`);
 pages.push({ k: 'end', id: 'end', data: mission.end });
 
 const book = { pages, jumps };

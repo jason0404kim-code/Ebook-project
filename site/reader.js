@@ -135,8 +135,8 @@
         return '<div class="page chapter-pg"><div class="grape" aria-hidden="true"></div><p class="kicker">' + esc(tx(p.no)) + '</p><h2>' + esc(tx(p.title)) + '</h2><p class="chapter-sub">' + esc(tx(p.sub)) + '</p>' + folio + '</div>';
       case 'doc':
         return '<div class="page doc doc-' + p.layout + '"><p class="doc-head"><b>' + esc(tx(p.title)) + '</b><span>' + esc(tx(p.by)) + (p.total > 1 ? ' · ' + p.n + '/' + p.total : '') + '</span></p>' +
-          '<div class="doc-imgs">' + p.imgs.map(function (im) { return '<img src="' + esc(im.src) + '" alt="' + esc(tx(p.title)) + ' ' + p.n + '" width="' + im.w + '" height="' + im.h + '" decoding="async" draggable="false">'; }).join('') + '</div>' +
-          (lang !== 'ko' && p.n === 1 ? '<p class="lang-note">' + esc(ui('koOnly')) + '</p>' : '') + folio + '</div>';
+          '<div class="doc-imgs">' + (p.imgs.ko ? (lang === 'ko' ? p.imgs.ko : p.imgs.orig) : p.imgs).map(function (im) { return '<img src="' + esc(im.src) + '" alt="' + esc(tx(p.title)) + ' ' + p.n + '" width="' + im.w + '" height="' + im.h + '" decoding="async" draggable="false">'; }).join('') + '</div>' +
+          (lang !== 'ko' && p.n === 1 && !p.poster ? '<p class="lang-note">' + esc(ui('koOnly')) + '</p>' : '') + folio + '</div>';
       case 'pending':
         return '<div class="page pending"><p class="kicker">' + esc(tx(p.by)) + '</p><h3>' + esc(tx(p.title)) + '</h3><div class="pending-box"><p>' + esc(ui('pending')) + '</p><p class="pending-file">' + esc(p.file) + '</p></div>' + folio + '</div>';
       case 'essay':

@@ -77,9 +77,9 @@
      "tl": "Pag-alis"
     },
     "text": {
-     "ko": "인천 → 마닐라 → 배를 타고 깔라판",
-     "en": "Incheon → Manila → ferry to Calapan",
-     "tl": "Incheon → Manila → barko papuntang Calapan"
+     "ko": "인천 → 마닐라 → 배를 타고 깔라판 → 피나말라얀",
+     "en": "Incheon → Manila → ferry to Calapan → Pinamalayan",
+     "tl": "Incheon → Manila → barko papuntang Calapan → Pinamalayan"
     }
    },
    {
@@ -90,14 +90,14 @@
      "tl": "Biy"
     },
     "title": {
-     "ko": "지역전도 · 성경학교",
-     "en": "Evangelism · Bible class",
-     "tl": "Ebanghelismo · Bible class"
+     "ko": "지역전도 · 성경학교 · 학생 건강검진 · 교육관 개관식",
+     "en": "Evangelism · Bible class · Student check-ups · Education center opening",
+     "tl": "Ebanghelismo · Bible class · Check-up ng mga estudyante · Pagbubukas ng education center"
     },
     "text": {
-     "ko": "가가호호 전도, 포도나무 교육관 개관, 일일 성경학교",
-     "en": "House-to-house evangelism, Vine Education Center opening, one-day Bible class",
-     "tl": "Bahay-bahay na ebanghelismo, pagbubukas ng Vine Education Center, one-day Bible class"
+     "ko": "가가호호 전도, 포도나무 교육관 일일 성경학교",
+     "en": "House-to-house evangelism, one-day Bible class at the Vine Education Center",
+     "tl": "Bahay-bahay na ebanghelismo, one-day Bible class sa Vine Education Center"
     }
    },
    {
@@ -108,14 +108,14 @@
      "tl": "Sab"
     },
     "title": {
-     "ko": "의료선교 · 찬양축제",
-     "en": "Medical mission · Praise Festival",
-     "tl": "Medical mission · Praise Festival"
+     "ko": "지역민 대상 의료선교 · 찬양축제",
+     "en": "Medical mission for the community · Praise Festival",
+     "tl": "Medical mission para sa komunidad · Praise Festival"
     },
     "text": {
-     "ko": "학생 검진, 진료·치과·약국·물리치료, 저녁 찬양축제",
-     "en": "Student check-ups, medical, dental, pharmacy, therapy; evening Praise Festival",
-     "tl": "Check-up ng mga estudyante, medical, dental, pharmacy, therapy; Praise Festival sa gabi"
+     "ko": "진료과별 진료, 교육과 영접, 지역민 초청 찬양축제",
+     "en": "Care by department, teaching and receiving Christ, Praise Festival for the community",
+     "tl": "Paggamot ayon sa departamento, pagtuturo at pagtanggap kay Cristo, Praise Festival para sa komunidad"
     }
    },
    {
@@ -127,13 +127,13 @@
     },
     "title": {
      "ko": "주일예배 · 세례식",
-     "en": "Worship · Baptism",
-     "tl": "Pagsamba · Bautismo"
+     "en": "Sunday worship · Baptism",
+     "tl": "Pagsamba sa Linggo · Bautismo"
     },
     "text": {
-     "ko": "망얀교회와 민도로 예원교회 예배, 세례식",
-     "en": "Worship at Mangyan church and Mindoro Yewon Church, baptism",
-     "tl": "Pagsamba sa Mangyan church at Mindoro Yewon Church, bautismo"
+     "ko": "망얀교회, 민도로교회 예배와 세례식",
+     "en": "Worship and baptism at Mangyan Church and Mindoro Church",
+     "tl": "Pagsamba at bautismo sa Mangyan Church at Mindoro Church"
     }
    },
    {
@@ -163,14 +163,14 @@
    "tl": "Juan 15"
   },
   "title": {
-   "ko": "세 편의 말씀",
+   "ko": "3강의 말씀",
    "en": "Three Messages",
    "tl": "Tatlong Mensahe"
   },
   "lead": {
-   "ko": "저녁마다 요한복음 15장을 세 번에 나누어 들었습니다. 이 책의 세 부분은 이 말씀의 순서를 따릅니다.",
-   "en": "Each evening we heard John 15 in three parts. The three parts of this book follow them.",
-   "tl": "Tuwing gabi ay pinakinggan namin ang Juan 15 sa tatlong bahagi. Sinusundan ng tatlong bahagi ng aklat na ito ang mga mensaheng iyon."
+   "ko": "민도로에서의 3일간 밤마다 요한복음 15장의 말씀을 받았습니다. 본 작품집의 세 부분은 이 말씀의 순서를 따릅니다.",
+   "en": "For three nights in Mindoro we received the Word from John 15. The three parts of this collection follow the order of these messages.",
+   "tl": "Sa tatlong gabi sa Mindoro, tinanggap namin ang Salita mula sa Juan 15. Sinusundan ng tatlong bahagi ng koleksiyong ito ang pagkakasunod-sunod ng mga mensaheng iyon."
   },
   "items": [
    {
