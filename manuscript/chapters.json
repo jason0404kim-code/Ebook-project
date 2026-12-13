@@ -543,12 +543,10 @@
        "work": "w12",
        "layout": "one",
        "images": [
-        "w12a.jpg",
-        "w12b.jpg"
+        "w12a.jpg"
        ],
        "imagesOrig": [
-        "w12a-o.jpg",
-        "w12b-o.jpg"
+        "w12a-o.jpg"
        ]
       },
       {
@@ -586,6 +584,32 @@
        "imagesOrig": [
         "w13a-o.jpg",
         "w13b-o.jpg"
+       ]
+      },
+      {
+       "k": "poster",
+       "id": "w12-bernadette",
+       "layout": "one",
+       "title": {
+        "ko": "짖는 개들을 지나",
+        "en": "Past the Barking Dogs",
+        "tl": "Lampas sa mga Tumatahol na Aso"
+       },
+       "name": {
+        "ko": "버나뎃",
+        "en": "Bernadette",
+        "tl": "Bernadette"
+       },
+       "role": {
+        "ko": "라구나 예원교회",
+        "en": "Laguna Yewon Church",
+        "tl": "Laguna Yewon Church"
+       },
+       "images": [
+        "w12b.jpg"
+       ],
+       "imagesOrig": [
+        "w12b-o.jpg"
        ]
       }
      ]

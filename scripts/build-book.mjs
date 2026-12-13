@@ -243,15 +243,17 @@ for (const sec of c2.sections) {
       pages.push({ ...w, part: sec.id });
     } else if (it.k === 'poster') {
       // 라구나 작품: 직접 꾸민 쪽을 그대로(한국어판 그림 / 영어 원본 그림), 따로 글은 넣지 않음
-      const w = localWorks[it.work];
+      // work가 없으면(원고에 따로 없는 작품) chapters.json에 적은 제목·이름·소속을 씁니다.
+      const w = it.work ? localWorks[it.work] : { title: it.title, name: it.name, role: it.role };
       if (!w) throw new Error(`${it.work} 작품이 원고에 없습니다`);
-      usedWorks.add(it.work);
+      if (it.work) usedWorks.add(it.work);
+      const pid = it.work || it.id;
       const per = it.layout === 'two' ? 2 : 1;
       const total = Math.ceil(it.images.length / per);
       const by = { ko: `${w.name.ko} · ${w.role.ko}`, en: `${w.name.en} · ${w.role.en}`, tl: `${w.name.tl} · ${w.role.tl}` };
       for (let i = 0; i < total; i++) {
         pages.push({
-          k: 'doc', id: i === 0 ? it.work : `${it.work}-${i + 1}`, group: it.work, n: i + 1, total,
+          k: 'doc', id: i === 0 ? pid : `${pid}-${i + 1}`, group: pid, n: i + 1, total,
           title: w.title, by, layout: it.layout, poster: true,
           imgs: {
             ko: it.images.slice(i * per, i * per + per).map((f) => img('images/' + f, '')),
