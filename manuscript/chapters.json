@@ -551,6 +551,32 @@
       },
       {
        "k": "poster",
+       "id": "w12-bernadette",
+       "layout": "one",
+       "title": {
+        "ko": "짖는 개들을 지나",
+        "en": "Past the Barking Dogs",
+        "tl": "Lampas sa mga Tumatahol na Aso"
+       },
+       "name": {
+        "ko": "버나뎃",
+        "en": "Bernadette",
+        "tl": "Bernadette"
+       },
+       "role": {
+        "ko": "라구나 예원교회 / 대학생",
+        "en": "Laguna Yewon Church / College student",
+        "tl": "Laguna Yewon Church / Estudyante sa kolehiyo"
+       },
+       "images": [
+        "w12b.jpg"
+       ],
+       "imagesOrig": [
+        "w12b-o.jpg"
+       ]
+      },
+      {
+       "k": "poster",
        "work": "w11",
        "layout": "one",
        "images": [
@@ -584,32 +610,6 @@
        "imagesOrig": [
         "w13a-o.jpg",
         "w13b-o.jpg"
-       ]
-      },
-      {
-       "k": "poster",
-       "id": "w12-bernadette",
-       "layout": "one",
-       "title": {
-        "ko": "짖는 개들을 지나",
-        "en": "Past the Barking Dogs",
-        "tl": "Lampas sa mga Tumatahol na Aso"
-       },
-       "name": {
-        "ko": "버나뎃",
-        "en": "Bernadette",
-        "tl": "Bernadette"
-       },
-       "role": {
-        "ko": "라구나 예원교회",
-        "en": "Laguna Yewon Church",
-        "tl": "Laguna Yewon Church"
-       },
-       "images": [
-        "w12b.jpg"
-       ],
-       "imagesOrig": [
-        "w12b-o.jpg"
        ]
       }
      ]
