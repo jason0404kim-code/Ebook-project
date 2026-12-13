@@ -192,6 +192,34 @@
         "en": "<p>A three-minute video of the mission by the Manna team.</p>",
         "tl": "<p>Tatlong-minutong video ng misyon na gawa ng Manna team.</p>"
        }
+      },
+      {
+       "k": "doc",
+       "id": "t-pharmacy",
+       "title": {
+        "ko": "2026 민도로선교 약국팀",
+        "en": "Pharmacy Team",
+        "tl": "Pharmacy Team"
+       },
+       "by": {
+        "ko": "예원의료선교회 약국팀",
+        "en": "Yewon Medical Mission · Pharmacy team",
+        "tl": "Yewon Medical Mission · Pharmacy team"
+       },
+       "layout": "one",
+       "images": [
+        "pharmacy-01.jpg",
+        "pharmacy-02.jpg",
+        "pharmacy-03.jpg",
+        "pharmacy-04.jpg",
+        "pharmacy-05.jpg",
+        "pharmacy-06.jpg",
+        "pharmacy-07.jpg",
+        "pharmacy-08.jpg",
+        "pharmacy-09.jpg",
+        "pharmacy-10.jpg",
+        "pharmacy-11.jpg"
+       ]
       }
      ]
     }
@@ -318,9 +346,9 @@
        "k": "work",
        "id": "k-eunseo",
        "title": {
-        "ko": "예수님은 포도나무! 가지는 은서! 나도 큰 선교사야!",
-        "en": "Jesus Is the Vine! Eunseo Is a Branch! I’m a Big Missionary Too!",
-        "tl": "Si Jesus ang Puno ng Ubas! Sanga si Eunseo! Malaking Misyonero na rin Ako!"
+        "ko": "예수님은 포도나무! 가지는 은서!",
+        "en": "Jesus Is the Vine! Eunseo Is a Branch!",
+        "tl": "Si Jesus ang Puno ng Ubas! Sanga si Eunseo!"
        },
        "name": {
         "ko": "김은서",
@@ -397,9 +425,9 @@
     {
      "id": "ch2-people",
      "no": {
-      "ko": "성인",
-      "en": "Adults",
-      "tl": "Mga nasa hustong gulang"
+      "ko": "개인",
+      "en": "Individuals",
+      "tl": "Mga Indibidwal"
      },
      "title": {
       "ko": "가지마다 맺힌 기록",
